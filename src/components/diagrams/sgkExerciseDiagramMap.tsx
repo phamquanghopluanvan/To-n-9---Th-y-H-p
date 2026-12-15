@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderToan9Chuong1Diagram } from './chuong1Diagrams';
 import {
   ExactCombinatoricsProbSVG,
   ExactCoordinatePlaneSVG,
@@ -19,6 +20,10 @@ export function renderSgkExerciseDiagram(
   compact = false
 ): React.ReactNode | null {
   const num = exerciseNumber.trim();
+
+  /* ===================== CHƯƠNG I: PHƯƠNG TRÌNH & HỆ PT BẬC NHẤT 2 ẨN ===================== */
+  const chuong1Diagram = renderToan9Chuong1Diagram(num, compact);
+  if (chuong1Diagram) return chuong1Diagram;
 
   /* ===================== CHƯƠNG II: BẤT PHƯƠNG TRÌNH BẬC NHẤT 1 ẨN ===================== */
   if (num === 'Bài 2.13 SGK') {
