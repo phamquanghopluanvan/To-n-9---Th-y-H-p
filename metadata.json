@@ -1,0 +1,10 @@
+{
+  "name": "Remix Toán 10 KNTT - Thầy Phạm Quang Hợp",
+  "description": "Hệ thống Kiến thức & Ôn luyện Toán 9 chuẩn Chương trình GDPT 2018 (Kết nối tri thức với cuộc sống).",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

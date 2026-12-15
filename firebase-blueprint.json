@@ -1,0 +1,606 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Account profile with 3-tier RBAC role (admin, teacher, student) stored under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "studentClass": { "type": "string", "maxLength": 30 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "managedClasses": { "type": "array" },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "TeacherInvite": {
+      "title": "TeacherInvite",
+      "description": "Admin-approved Google email allowlist granting teacher privileges and optional pre-assigned classes and branding metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 200 },
+        "managedClasses": { "type": "array" },
+        "invitedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "managedClasses", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "TeacherBranding": {
+      "title": "TeacherBranding",
+      "description": "Non-PII public teacher institutional branding (name, school, department, workplace address, managedClasses) readable by students and guests.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "workplaceAddress": { "type": "string", "maxLength": 200 },
+        "managedClasses": { "type": "array" },
+        "role": { "type": "string", "enum": ["admin", "teacher"] },
+        "status": { "type": "string", "enum": ["active"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "managedClasses", "role", "status", "updatedAt"]
+    },
+    "ClassRoster": {
+      "title": "ClassRoster",
+      "description": "Non-PII mapping of a normalized class code (e.g., 10A1) to the UIDs of teachers managing that class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "teacherUids": { "type": "array" },
+        "teacherNames": { "type": "array" },
+        "status": { "type": "string", "enum": ["active"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "className", "teacherUids", "status", "updatedAt"]
+    },
+    "ExamSubmissionRecord": {
+      "title": "ExamSubmissionRecord",
+      "description": "Persisted student exam result summary synced to Firestore and scoped to managing teachers via teacherIds.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentClass": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "examCode": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "examTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "chapterFilterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "submittedAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "durationSeconds": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "mcqScore": { "type": "number" },
+        "tfScore": { "type": "number" },
+        "shortScore": { "type": "number" },
+        "essayScore": { "type": "number" },
+        "violationCount": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "clientKey": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["completed", "locked"] },
+        "teacherIds": { "type": "array" },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "teacherAddress": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "studentName",
+        "studentClass",
+        "studentId",
+        "examCode",
+        "examTitle",
+        "chapterFilterName",
+        "submittedAt",
+        "durationSeconds",
+        "maxScore",
+        "totalScore",
+        "mcqScore",
+        "tfScore",
+        "shortScore",
+        "essayScore",
+        "violationCount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual AI Tutor chat turn owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "text", "model", "createdAt"]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "High score entry for the Math Arena leaderboard (no PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 30 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "modeLabel": { "type": "string", "maxLength": 80 },
+        "playedAt": { "type": "string", "maxLength": 60 },
+        "score": { "type": "number" },
+        "maxCombo": { "type": "number" },
+        "levelReached": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "playerName", "score", "maxCombo", "levelReached", "accuracy", "createdAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Default and teacher-created Grade 10 classrooms synced across devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "schoolYear": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 300 },
+        "isDefault": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "className", "isDefault", "ownerId", "status", "createdAt", "updatedAt"]
+    },
+    "ClassStudent": {
+      "title": "ClassStudent",
+      "description": "Student roster entry per class with hashed default password for cross-device student authentication (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "orderNumber": { "type": "number" },
+        "passwordHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "passwordMode": { "type": "string", "enum": ["123456", "studentId", "custom"] },
+        "passwordChangedByStudent": { "type": "boolean" },
+        "joinedAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "className", "studentId", "fullName", "passwordHash", "passwordMode", "joinedAt", "ownerId", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin role marker document.",
+      "type": "object",
+      "properties": {
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantedAt"]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Shared teacher-imported Grade 10 math question extracted from Google Drive or uploaded files and merged into exams, practice, study guides, and games.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "lessonId": { "type": "string", "maxLength": 64 },
+        "chapterTitle": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "short_answer", "essay"] },
+        "difficulty": { "type": "string", "enum": ["NB", "TH", "VD", "VDC"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "options": { "type": "array" },
+        "correctOptionIndex": { "type": "number" },
+        "tfStatements": { "type": "array" },
+        "shortAnswerKey": { "type": "string", "maxLength": 200 },
+        "shortAnswerTolerance": { "type": "number" },
+        "essaySolution": { "type": "string", "maxLength": 8000 },
+        "explanation": { "type": "string", "maxLength": 8000 },
+        "defaultPoints": { "type": "number" },
+        "sourceTitle": { "type": "string", "maxLength": 240 },
+        "sourceUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["published"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "chapterId",
+        "type",
+        "difficulty",
+        "prompt",
+        "explanation",
+        "defaultPoints",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SavedExamTemplate": {
+      "title": "SavedExamTemplate",
+      "description": "Teacher-saved exam configuration template reusable for online exam rooms or paper exports.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "chapterFilter": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "lessonFilter": { "type": "string", "maxLength": 64 },
+        "lessonTitle": { "type": "string", "maxLength": 160 },
+        "examCode": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "durationMinutes": { "type": "number" },
+        "mcqCount": { "type": "number" },
+        "mcqPoints": { "type": "number" },
+        "tfCount": { "type": "number" },
+        "tfPoints": { "type": "number" },
+        "shortCount": { "type": "number" },
+        "shortPoints": { "type": "number" },
+        "essayCount": { "type": "number" },
+        "essayPoints": { "type": "number" },
+        "maxViolations": { "type": "number" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "chapterFilter",
+        "examCode",
+        "durationMinutes",
+        "mcqCount",
+        "mcqPoints",
+        "tfCount",
+        "tfPoints",
+        "shortCount",
+        "shortPoints",
+        "essayCount",
+        "essayPoints",
+        "maxViolations",
+        "shuffleQuestions",
+        "shuffleOptions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamRoom": {
+      "title": "ExamRoom",
+      "description": "Timed online exam room with a 6-character code, scheduling or manual start mode, anti-cheat toggle, and institutional teacher branding.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "teacherAddress": { "type": "string", "maxLength": 200 },
+        "targetClasses": { "type": "array" },
+        "durationMinutes": { "type": "number" },
+        "startMode": { "type": "string", "enum": ["scheduled", "manual"] },
+        "roomStatus": { "type": "string", "enum": ["waiting", "active", "ended"] },
+        "openAtMs": { "type": "number" },
+        "closeAtMs": { "type": "number" },
+        "startedAtMs": { "type": "number" },
+        "antiCheatEnabled": { "type": "boolean" },
+        "maxViolations": { "type": "number" },
+        "allowAnswerReview": { "type": "boolean" },
+        "chapterFilter": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "lessonFilter": { "type": "string", "maxLength": 64 },
+        "lessonTitle": { "type": "string", "maxLength": 160 },
+        "examCode": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "variantCodes": { "type": "array" },
+        "hasCustomSource": { "type": "boolean" },
+        "mcqCount": { "type": "number" },
+        "mcqPoints": { "type": "number" },
+        "tfCount": { "type": "number" },
+        "tfPoints": { "type": "number" },
+        "shortCount": { "type": "number" },
+        "shortPoints": { "type": "number" },
+        "essayCount": { "type": "number" },
+        "essayPoints": { "type": "number" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode",
+        "ownerId",
+        "title",
+        "targetClasses",
+        "durationMinutes",
+        "startMode",
+        "roomStatus",
+        "openAtMs",
+        "closeAtMs",
+        "startedAtMs",
+        "antiCheatEnabled",
+        "maxViolations",
+        "chapterFilter",
+        "examCode",
+        "mcqCount",
+        "mcqPoints",
+        "tfCount",
+        "tfPoints",
+        "shortCount",
+        "shortPoints",
+        "essayCount",
+        "essayPoints",
+        "shuffleQuestions",
+        "shuffleOptions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamRoomParticipant": {
+      "title": "ExamRoomParticipant",
+      "description": "Live participant status, assigned shuffled variant code, progress, tab violation count, and graded score inside an ExamRoom.",
+      "type": "object",
+      "properties": {
+        "participantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "clientKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentClass": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "assignedVariantCode": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["waiting", "in_progress", "submitted", "locked"] },
+        "answeredCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "violationCount": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "mcqScore": { "type": "number" },
+        "tfScore": { "type": "number" },
+        "shortScore": { "type": "number" },
+        "essayScore": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "joinedAtMs": { "type": "number" },
+        "startedAtMs": { "type": "number" },
+        "submittedAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantId",
+        "roomCode",
+        "teacherUid",
+        "ownerUid",
+        "clientKey",
+        "studentName",
+        "studentClass",
+        "status",
+        "answeredCount",
+        "totalQuestions",
+        "violationCount",
+        "totalScore",
+        "maxScore",
+        "mcqScore",
+        "tfScore",
+        "shortScore",
+        "essayScore",
+        "durationSeconds",
+        "joinedAtMs",
+        "startedAtMs",
+        "submittedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamRoomSourceData": {
+      "title": "ExamRoomSourceData",
+      "description": "Custom study-guide extracted source question pool bound to an ExamRoom for deterministic multi-variant online testing.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active"] },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "ownerId", "status", "questions", "createdAt", "updatedAt"]
+    },
+    "ReferenceDocument": {
+      "title": "ReferenceDocument",
+      "description": "Admin-uploaded reference study guide or sample exam with period classifications (gk1, ck1, gk2, ck2) and formatting-preserved HTML/text preview plus Word/PDF chunk references.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "kind": { "type": "string", "enum": ["study_guide", "exam"] },
+        "examPeriods": { "type": "array" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "scopeSummary": { "type": "string", "maxLength": 300 },
+        "schoolYear": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "durationMinutes": { "type": "number" },
+        "examCode": { "type": "string", "maxLength": 40 },
+        "hasWordFile": { "type": "boolean" },
+        "wordFileName": { "type": "string", "maxLength": 240 },
+        "wordMimeType": { "type": "string", "maxLength": 160 },
+        "wordSizeBytes": { "type": "number" },
+        "wordChunkCount": { "type": "number" },
+        "hasPdfFile": { "type": "boolean" },
+        "pdfFileName": { "type": "string", "maxLength": 240 },
+        "pdfMimeType": { "type": "string", "maxLength": 160 },
+        "pdfSizeBytes": { "type": "number" },
+        "pdfChunkCount": { "type": "number" },
+        "previewHtml": { "type": "string", "maxLength": 250000 },
+        "plainText": { "type": "string", "maxLength": 120000 },
+        "status": { "type": "string", "enum": ["published"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "kind",
+        "examPeriods",
+        "title",
+        "schoolYear",
+        "durationMinutes",
+        "hasWordFile",
+        "hasPdfFile",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReferenceFileChunk": {
+      "title": "ReferenceFileChunk",
+      "description": "Base64-encoded binary slice of an Admin-uploaded original Word (.docx) or PDF (.pdf) reference document stored in a subcollection to preserve verbatim file formatting.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "docId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fileType": { "type": "string", "enum": ["word", "pdf"] },
+        "chunkIndex": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "docId", "ownerId", "fileType", "chunkIndex", "data", "createdAt"]
+    },
+    "TeacherAccount": {
+      "title": "TeacherAccount",
+      "description": "Admin-managed teacher account with username and SHA-256 hashed password (no Gmail required), supporting teacher self-password-change and Admin password reset.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "workplaceAddress": { "type": "string", "maxLength": 200 },
+        "managedClasses": { "type": "array" },
+        "passwordHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "passwordMode": { "type": "string", "enum": ["123456", "username", "custom"] },
+        "passwordChangedByTeacher": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "disabled"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "username",
+        "displayName",
+        "managedClasses",
+        "passwordHash",
+        "passwordMode",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with 3-tier RBAC role (admin, teacher, student) and managedClasses, accessible only to the owner or admin."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private AI Tutor conversation messages owned by the parent user."
+    },
+    "/teacherInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/TeacherInvite" },
+      "description": "Admin-managed Google email allowlist for granting or revoking teacher roles."
+    },
+    "/classRosters/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoster" },
+      "description": "Class-to-teacher UID mapping (no PII) enabling teacher-scoped scoreboards and class teacher branding lookup."
+    },
+    "/teacherBrandings/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherBranding" },
+      "description": "Non-PII teacher institutional branding profiles (displayName, schoolName, department, workplaceAddress) readable for personalized headers and exports."
+    },
+    "/examSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmissionRecord" },
+      "description": "Student exam submission records accessible to the owning student, managing teachers of that class, and admin."
+    },
+    "/gameScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Math game leaderboard scores without PII."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role registry."
+    },
+    "/customQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Shared published Grade 10 math questions readable for exams/practice and writable by verified teachers and admins."
+    },
+    "/savedExams/{examId}": {
+      "schema": { "$ref": "#/entities/SavedExamTemplate" },
+      "description": "Teacher-saved exam configuration templates."
+    },
+    "/examRooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/ExamRoom" },
+      "description": "Live online exam rooms identified by a 6-character code, controlled by teachers and joinable by students knowing the code."
+    },
+    "/examRooms/{roomCode}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/ExamRoomParticipant" },
+      "description": "Real-time student participation, progress, violation count, and final scores for an exam room."
+    },
+    "/examRooms/{roomCode}/examData/{docId}": {
+      "schema": { "$ref": "#/entities/ExamRoomSourceData" },
+      "description": "Custom extracted question pool attached to a specific online exam room."
+    },
+    "/classrooms/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Default and teacher-created Grade 10 classrooms synced across devices."
+    },
+    "/classStudents/{studentDocId}": {
+      "schema": { "$ref": "#/entities/ClassStudent" },
+      "description": "Student roster records per class with SHA-256 hashed default password for cross-device student login."
+    },
+    "/referenceDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/ReferenceDocument" },
+      "description": "Admin-uploaded reference study guides and sample exams (gk1, ck1, gk2, ck2), readable by verified teachers and writable only by admins."
+    },
+    "/referenceDocuments/{docId}/fileChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ReferenceFileChunk" },
+      "description": "Chunked verbatim Word/PDF file payload belonging to a ReferenceDocument."
+    },
+    "/teacherAccounts/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherAccount" },
+      "description": "Admin-provisioned teacher accounts authenticated via username and SHA-256 hashed password."
+    }
+  }
+}
