@@ -1,9 +1,11 @@
 import { Question } from '../types/math';
 import { TOAN9_BANK_HK1 } from './toan9BankHK1';
 import { TOAN9_BANK_HK2 } from './toan9BankHK2';
+import { TOAN9_CHAPTER1_BANK } from './chapter1PdfBank';
 
 export const QUESTION_BANK: Question[] = [
-  ...TOAN9_BANK_HK1,
+  ...TOAN9_CHAPTER1_BANK,
+  ...TOAN9_BANK_HK1.filter((q) => q.chapterId !== 'chuong-1'),
   ...TOAN9_BANK_HK2,
 ];
 
