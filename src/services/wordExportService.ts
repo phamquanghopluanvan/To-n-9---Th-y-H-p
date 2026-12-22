@@ -1,4 +1,5 @@
 import JSZip from 'jszip';
+import { resolveBankAssetImage } from './bankAssetImage';
 import {
   AlignmentType,
   BorderStyle,
@@ -309,6 +310,9 @@ function decodeDataUrlBytes(dataUrl: string): Uint8Array | null {
 }
 
 async function prepareSingleWordImage(img: QuestionImage): Promise<PreparedWordImage | null> {
+  if (img?.dataUrl?.startsWith('/assets/ck1-an-giang-2627/')) {
+    img = { ...img, dataUrl: await resolveBankAssetImage(img.dataUrl) };
+  }
   const oleAsset = img?.oleAssetId ? getPreservedOleAsset(img.oleAssetId) : undefined;
   const isInline = img?.inline !== false;
 
