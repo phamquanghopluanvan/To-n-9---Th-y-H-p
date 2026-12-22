@@ -1,0 +1,20 @@
+{
+  "input": 334,
+  "added": 332,
+  "excludedDuplicates": 2,
+  "existing": 93,
+  "total": 425,
+  "formulas": 1871,
+  "types": {
+    "mcq": 172,
+    "true_false": 44,
+    "short_answer": 68,
+    "essay": 48
+  },
+  "levels": {
+    "NB": 137,
+    "TH": 96,
+    "VD": 99
+  },
+  "errors": []
+}

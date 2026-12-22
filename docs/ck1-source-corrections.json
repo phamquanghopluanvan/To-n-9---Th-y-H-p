@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ag2627-de06-cau04",
+    "reason": "Phương án B gốc cũng giữ nguyên chiều như C, làm câu hỏi có hai đáp án. Thay B bằng một phép biến đổi sai."
+  },
+  {
+    "id": "ag2627-de06-cau10",
+    "reason": "Bỏ câu dẫn “đường tròn lớn nhất” sai về khái niệm; giữ câu hỏi về tâm đối xứng."
+  },
+  {
+    "id": "ag2627-de10-cau13",
+    "reason": "Ý d đúng, đáp án gốc ghi sai. Không ép số ý đúng/sai bằng nhau khi điều đó làm sai toán học."
+  },
+  {
+    "id": "ag2627-de05-bai04",
+    "reason": "Lời giải gốc nhận sai phần giao của tam giác ACD với hình tròn. Đáp số đúng: 18√3 − 6π cm²."
+  },
+  {
+    "id": "ag2627-de06-bai04",
+    "reason": "Viết diện tích tam giác bằng đáy nhân chiều cao, tránh dùng sin 120° ngoài giới hạn góc nhọn."
+  },
+  {
+    "id": "ag2627-de08-cau17",
+    "reason": "Làm rõ hai điểm quan sát cùng phía với chân tháp để loại cách hiểu cho hai điểm ở hai phía."
+  }
+]

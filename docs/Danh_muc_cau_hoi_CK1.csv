@@ -1,0 +1,429 @@
+﻿ID,Nguồn,Câu gốc,Chương,Bài,Loại,Mức độ toàn câu,Điểm,Đề bài,Đáp án,Hình
+ag2627-de01-cau01,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Nghiệm của phương trình $(x - 5)(x + 2) = 0$ là:,A,0
+ag2627-de01-cau02,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Cặp số nào sau đây là nghiệm của phương trình 3x − y = 4?,C,0
+ag2627-de01-cau03,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} x + 2y = 7 \\ x - y = 1 \end{matrix} \right.$ có nghiệm duy nhất là:,B,0
+ag2627-de01-cau04,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Cho a > b. Khẳng định nào sau đây sai?,D,0
+ag2627-de01-cau05,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình 3x − 9 < 0 là:,A,0
+ag2627-de01-cau06,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của biểu thức $\sqrt{49} + \sqrt[3]{- 8}$ bằng:,C,0
+ag2627-de01-cau07,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của căn thức $\sqrt{x + 4}$ là:,D,0
+ag2627-de01-cau08,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Cho tam giác MNP vuông tại M. Tỉ số lượng giác cos N bằng:,B,0
+ag2627-de01-cau09,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,Cho tam giác ABC vuông tại A có BC = 10 cm và ∠C = 30°. Độ dài cạnh AB bằng:,A,0
+ag2627-de01-cau10,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Cho hai đường tròn (O; 6 cm) và (O'; 2 cm). Nếu OO' = 10 cm thì hai đường tròn:,D,0
+ag2627-de01-cau11,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Hai đường tròn (O; 7 cm) và (O'; R) với R < 7 cm tiếp xúc trong khi OO' = 3 cm. Giá trị của R là:,B,0
+ag2627-de01-cau12,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Cho hai điểm A, B thuộc đường tròn (O) sao cho số đo cung nhỏ AB bằng 110°. Số đo góc ở tâm ∠AOB bằng:",C,0
+ag2627-de01-cau13,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,"Cho hai số thực m, n thỏa mãn m ≤ n và bất phương trình 4x − 8 > 0. Xét tính đúng sai của các khẳng định sau:",a Đ; b S; c Đ; d S,0
+ag2627-de01-cau14,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 3 cm) và đường thẳng d có khoảng cách từ tâm O đến d bằng h. Xét tính đúng sai của các khẳng định sau:,a S; b Đ; c Đ; d S,0
+ag2627-de01-cau15,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{36} - \sqrt{9} + \sqrt[3]{27}$.,6,0
+ag2627-de01-cau16,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(4 - \sqrt{7})}^{2}} + \sqrt{7}$.,4,0
+ag2627-de01-cau17,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,Một cột cờ AB đứng vuông góc với mặt đất có bóng AC trên mặt đất dài 10 m khi tia nắng mặt trời tạo với mặt đất góc 50° (hình vẽ). Tính chiều cao của cột cờ theo mét (làm tròn đến hàng phần mười).,"11,9",1
+ag2627-de01-cau18,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một bồn hoa hình vành khuyên giới hạn bởi hai đường tròn đồng tâm có bán kính R = 5 m và r = 3 m (hình vẽ). Tính diện tích bồn hoa theo m² (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","50,2",1
+ag2627-de01-bai01,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(2x - 6)(x + 4) = 0$.,"• 2x − 6 = 0 ⇔ x = 3 (0,2đ).
+• x + 4 = 0 ⇔ x = −4 (0,2đ).
+• Kết luận: Phương trình có nghiệm x = 3 hoặc x = −4 (0,1đ).",0
+ag2627-de01-bai02,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{x - 4}{\sqrt{x} + 2} - \sqrt{x}$ (với x ≥ 0), rồi tính giá trị của P khi x = 25.","$x-4=(\sqrt x-2)(\sqrt x+2)$, $\sqrt x+2>0$. Do đó $P=\sqrt x-2-\sqrt x=-2$. Tại $x=25$, $P=-2$.",0
+ag2627-de01-bai03,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Bạn Minh mua 5 quyển vở và 3 chiếc bút hết 62 000 đồng. Bạn Lan mua 3 quyển vở và 2 chiếc bút cùng loại hết 38 000 đồng. Tính giá tiền mỗi quyển vở và mỗi chiếc bút.,"• Gọi x, y (đồng) là giá 1 quyển vở và 1 chiếc bút (x, y > 0) (0,2đ).
+• Lập hệ: 5x + 3y = 62 000 và 3x + 2y = 38 000 (0,3đ).
+• Giải hệ: x = 10 000; y = 4 000 (TMĐK) (0,35đ).
+• Kết luận: Mỗi quyển vở giá 10 000 đồng, mỗi chiếc bút giá 4 000 đồng (0,15đ).",0
+ag2627-de01-bai04,Đề ôn tập số 1 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 4 cm) và điểm M nằm ngoài đường tròn sao cho OM = 8 cm. Kẻ hai tiếp tuyến MA, MB với (O) (A, B là các tiếp điểm).
+a) (0,5 điểm) Chứng minh OM là đường trung trực của đoạn thẳng AB và tính số đo góc ∠AOB.
+b) (0,5 điểm) Tính diện tích phần hình phẳng (phần tô đậm trên hình vẽ) giới hạn bởi hai tiếp tuyến MA, MB và cung nhỏ AB (kết quả viết theo π và căn thức).","a) OA = OB = R và MA = MB ⇒ OM là trung trực của AB (0,25đ). Tam giác vuông OAM có cos(∠AOM) = OA/OM = 4/8 = 1/2 ⇒ ∠AOM = 60° ⇒ ∠AOB = 120° (0,25đ).
+b) MA = √(8² − 4²) = 4√3 cm ⇒ S_OAMB = 2 · (1/2 · 4 · 4√3) = 16√3 (cm²) (0,2đ). S_quạt OAB = (π · 4² · 120)/360 = 16π/3 (cm²) (0,15đ). Diện tích phần tô đậm: S = 16√3 − 16π/3 (cm²) (0,15đ).",1
+ag2627-de02-cau01,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Điều kiện xác định của phương trình $\frac{x + 1}{x - 3} = 2$ là:,B,0
+ag2627-de02-cau02,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?,D,0
+ag2627-de02-cau03,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} 2x + y = 4 \\ 4x + 2y = 5 \end{matrix} \right.$ có bao nhiêu nghiệm?,A,0
+ag2627-de02-cau04,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Giá trị x = 3 là một nghiệm của bất phương trình nào sau đây?,C,0
+ag2627-de02-cau05,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình −4x + 12 ≥ 0 là:,B,0
+ag2627-de02-cau06,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-7,mcq,NB,0.25,Căn bậc ba của −64 bằng:,D,0
+ag2627-de02-cau07,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của căn thức $\sqrt{5 - x}$ là:,A,0
+ag2627-de02-cau08,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,"Trong tam giác vuông, tỉ số giữa cạnh đối và cạnh kề của góc nhọn α là:",C,0
+ag2627-de02-cau09,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác DEF vuông tại D có DE = 8 cm, ∠E = 45°. Độ dài cạnh DF bằng:",D,0
+ag2627-de02-cau10,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Hai đường tròn (O; 5 cm) và (O'; 4 cm) có OO' = 6 cm. Vị trí tương đối của chúng là:,A,0
+ag2627-de02-cau11,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Hai đường tròn (O; 5 cm) và (O'; 3 cm) tiếp xúc ngoài nhau. Khoảng cách hai tâm OO' bằng:,C,0
+ag2627-de02-cau12,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O), hai điểm C, D tạo thành cung nhỏ CD có số đo 70°. Số đo cung lớn CD bằng:",B,0
+ag2627-de02-cau13,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho x < y và xét bất phương trình 5 − x > 2. Xét tính đúng sai của các khẳng định sau:,a S; b Đ; c S; d Đ,0
+ag2627-de02-cau14,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 6 cm) và tiếp tuyến AB tại tiếp điểm B sao cho OA = 10 cm. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c S; d Đ,0
+ag2627-de02-cau15,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{81} - \sqrt[3]{125}$.,4,0
+ag2627-de02-cau16,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(\sqrt{10} - 3)}^{2}} - \sqrt{10}$.,-3,0
+ag2627-de02-cau17,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,Một con thuyền cách chân ngọn hải đăng 150 m. Từ thuyền nhìn lên đỉnh ngọn hải đăng theo góc nâng 25° (hình vẽ). Tính chiều cao ngọn hải đăng theo mét (làm tròn đến hàng đơn vị).,70,1
+ag2627-de02-cau18,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Kim phút của một đồng hồ dài 12 cm. Khi kim phút quay một góc 150° (hình vẽ), đầu kim phút vạch nên một cung tròn dài bao nhiêu cm? (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","31,4",1
+ag2627-de02-bai01,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $\frac{x + 2}{x - 1} = 2$.,"• ĐKXĐ: x ≠ 1 (0,15đ).
+• Quy đồng khử mẫu: x + 2 = 2(x − 1) ⇔ x = 4 (TMĐK) (0,25đ).
+• Kết luận: Nghiệm của phương trình là x = 4 (0,1đ).",0
+ag2627-de02-bai02,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{x - 9}{\sqrt{x} - 3} - 3$ (với x ≥ 0, x ≠ 9), rồi tính giá trị của P khi x = 16.","$P=\frac{(\sqrt x-3)(\sqrt x+3)}{\sqrt x-3}-3=\sqrt x$. Tại $x=16$ thỏa điều kiện, $P=4$.",0
+ag2627-de02-bai03,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Một mảnh vườn hình chữ nhật có chu vi là 60 m. Nếu tăng chiều dài thêm 5 m và giảm chiều rộng đi 3 m thì diện tích mảnh vườn giảm đi 25 m². Tính chiều dài và chiều rộng ban đầu của mảnh vườn.,"• Gọi chiều dài x, chiều rộng y (m; x > y > 3) (0,2đ).
+• Lập hệ: x + y = 30 và (x + 5)(y − 3) = xy − 25 ⇔ −3x + 5y = −10 (0,3đ).
+• Giải hệ: x = 20; y = 10 (TMĐK) (0,35đ).
+• Kết luận: Chiều dài 20 m, chiều rộng 10 m (0,15đ).",0
+ag2627-de02-bai04,Đề ôn tập số 2 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 6 cm) và điểm A nằm ngoài (O) sao cho OA = 6√2 cm. Từ A kẻ hai tiếp tuyến AB, AC đến (O) (B, C là các tiếp điểm).
+a) (0,5 điểm) Chứng minh tứ giác OBAC là hình vuông.
+b) (0,5 điểm) Tính diện tích hình viên phân (phần tô đậm trên hình vẽ) giới hạn bởi dây BC và cung nhỏ BC (kết quả viết theo π).","a) Xét ΔOBA vuông tại B: cos(∠AOB) = OB/OA = 6/(6√2) = √2/2 ⇒ ∠AOB = 45°. Tương tự ∠AOC = 45° ⇒ ∠BOC = 90°. Tứ giác OBAC có ∠OBA = ∠OCA = ∠BOC = 90° và OB = OC = R nên là hình vuông (0,5đ).
+b) S_quạt OBC = (π · 6² · 90)/360 = 9π (cm²) (0,2đ). S_ΔOBC = 1/2 · OB · OC = 18 (cm²) (0,15đ). Diện tích hình viên phân: S = 9π − 18 (cm²) (0,15đ).",1
+ag2627-de03-cau01,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Tập nghiệm của phương trình x(x − 4) = 0 là:,C,0
+ag2627-de03-cau02,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Nghiệm tổng quát của phương trình 2x − y = 5 là:,A,0
+ag2627-de03-cau03,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Cặp số (2; −1) là nghiệm của hệ phương trình nào sau đây?,D,0
+ag2627-de03-cau04,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Bất đẳng thức nào sau đây đúng với mọi số thực a?,B,0
+ag2627-de03-cau05,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình 5x − 2 ≤ 3x + 6 là:,C,0
+ag2627-de03-cau06,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của $\sqrt{100} - \sqrt[3]{1}$ bằng:,A,0
+ag2627-de03-cau07,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Căn thức $\sqrt{3x - 12}$ xác định khi:,B,0
+ag2627-de03-cau08,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,"Với hai góc nhọn phụ nhau α và β (α + β = 90°), khẳng định nào đúng?",D,0
+ag2627-de03-cau09,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Giá trị sin B bằng:",C,0
+ag2627-de03-cau10,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Hai đường tròn cắt nhau có bao nhiêu điểm chung?,B,0
+ag2627-de03-cau11,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 8 cm) và (O'; 3 cm). Để hai đường tròn đựng nhau thì khoảng cách OO' phải thỏa mãn:,D,0
+ag2627-de03-cau12,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,Góc ở tâm chắn nửa đường tròn có số đo bằng:,A,0
+ag2627-de03-cau13,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho a ≥ b và xét bất phương trình 3x + 6 ≤ 0. Xét tính đúng sai của các khẳng định sau:,a Đ; b Đ; c S; d S,0
+ag2627-de03-cau14,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 4 cm) và điểm M cách O một đoạn 8 cm. Kẻ tiếp tuyến MA với (O) (A là tiếp điểm). Xét tính đúng sai của các khẳng định sau:,a S; b Đ; c S; d Đ,0
+ag2627-de03-cau15,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{25} + \sqrt[3]{64}$.,9,0
+ag2627-de03-cau16,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{18} - \sqrt{8} - \sqrt{2}$.,0,0
+ag2627-de03-cau17,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Một bạn nhỏ thả diều với dây diều dài 40 m căng thẳng tạo với phương ngang một góc 30°. Biết tay cầm diều cách mặt đất 1,2 m (hình vẽ). Hỏi cánh diều đang ở độ cao bao nhiêu mét so với mặt đất?","21,2",1
+ag2627-de03-cau18,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một miếng bánh pizza có dạng hình quạt tròn bán kính R = 15 cm và góc ở tâm 60° (hình vẽ). Tính diện tích bề mặt miếng bánh theo cm² (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","117,8",1
+ag2627-de03-bai01,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(3x + 9)(x - 7) = 0$.,"• 3x + 9 = 0 ⇔ x = −3 (0,2đ).
+• x − 7 = 0 ⇔ x = 7 (0,2đ).
+• Kết luận: x = −3 hoặc x = 7 (0,1đ).",0
+ag2627-de03-bai02,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{\sqrt{x} + 1}{\sqrt{x}} - \frac{1}{\sqrt{x}}$ (với x > 0), rồi tính giá trị của P khi x = 4.","$P=\frac{\sqrt x+1-1}{\sqrt x}=1$ vì $x>0$. Tại $x=4$, $P=1$.",0
+ag2627-de03-bai03,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,"Một ca nô chạy xuôi dòng trên một khúc sông dài 60 km, rồi chạy ngược dòng 48 km hết tổng thời gian là 6 giờ. Nếu ca nô chạy xuôi dòng 40 km và ngược dòng 80 km thì hết tổng thời gian là 7 giờ. Tính vận tốc riêng của ca nô và vận tốc dòng nước.","• Gọi x, y (km/h) là vận tốc xuôi dòng và ngược dòng (x > y > 0) (0,15đ).
+• Lập hệ: 60/x + 48/y = 6 và 40/x + 80/y = 7 (0,3đ).
+• Đặt u = 1/x, v = 1/y ⇒ u = 1/20, v = 1/16 ⇒ x = 20, y = 16 (0,35đ).
+• Suy ra v_canô = (20+16)/2 = 18 km/h; v_nước = (20−16)/2 = 2 km/h (0,2đ).",0
+ag2627-de03-bai04,Đề ôn tập số 3 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho hai đường tròn đồng tâm (O; R) và (O; r) với R > r. Một dây AB của đường tròn lớn (O; R) tiếp xúc với đường tròn nhỏ (O; r) tại H (hình vẽ).
+a) (0,5 điểm) Chứng minh H là trung điểm của dây AB.
+b) (0,5 điểm) Biết độ dài dây AB = 12 cm. Tính diện tích hình vành khuyên (phần tô đậm trên hình vẽ) tạo bởi hai đường tròn (O; R) và (O; r) (kết quả viết theo π).","a) Vì AB tiếp xúc với (O; r) tại H nên OH ⊥ AB. Xét ΔOAB cân tại O (OA = OB = R) có OH là đường cao nên đồng thời là trung tuyến ⇒ H là trung điểm của AB (0,5đ).
+b) Ta có HB = AB/2 = 6 cm. Áp dụng định lí Pythagore cho ΔOHB vuông tại H: R² − r² = OB² − OH² = HB² = 36 (0,25đ). Diện tích hình vành khuyên: S = π(R² − r²) = 36π (cm²) (0,25đ).",1
+ag2627-de04-cau01,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Nghiệm của phương trình $\frac{2x}{x + 3} = 1$ là:,D,0
+ag2627-de04-cau02,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Đường thẳng biểu diễn tập nghiệm của phương trình 0x + y = 3 là đường thẳng:,B,0
+ag2627-de04-cau03,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Nghiệm của hệ phương trình $\left\{ \begin{matrix} 3x + y = 10 \\ 2x - y = 5 \end{matrix} \right.$ là:,C,0
+ag2627-de04-cau04,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?,A,0
+ag2627-de04-cau05,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình 2(x − 1) > 4 là:,D,0
+ag2627-de04-cau06,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của $\sqrt{121} - \sqrt[3]{27}$ bằng:,B,0
+ag2627-de04-cau07,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của biểu thức $\sqrt{4 - 2x}$ là:,C,0
+ag2627-de04-cau08,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Giá trị của sin 30° bằng:,A,0
+ag2627-de04-cau09,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có AC = 6 cm, tan B = 3/4. Độ dài cạnh AB bằng:",B,0
+ag2627-de04-cau10,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Hai đường tròn tiếp xúc ngoài có bao nhiêu điểm chung?,C,0
+ag2627-de04-cau11,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho (O; 9 cm) và (O'; 5 cm) có OO' = 4 cm. Vị trí tương đối của hai đường tròn là:,A,0
+ag2627-de04-cau12,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O), hai bán kính OA, OB vuông góc với nhau. Số đo cung nhỏ AB bằng:",D,0
+ag2627-de04-cau13,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho a > b và xét bất phương trình −3x + 9 < 0. Xét tính đúng sai của các khẳng định sau:,a S; b S; c Đ; d Đ,0
+ag2627-de04-cau14,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 5 cm) và đường thẳng d đi qua điểm A thuộc (O) sao cho d ⊥ OA. Xét tính đúng sai của các khẳng định sau:,a Đ; b Đ; c S; d S,0
+ag2627-de04-cau15,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{4} \cdot \sqrt{9} + \sqrt[3]{1}$.,7,0
+ag2627-de04-cau16,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(5 - \sqrt{3})}^{2}} + \sqrt{3}$.,5,0
+ag2627-de04-cau17,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,Một cầu trượt thẳng dài 6 m đặt từ độ cao 3 m xuống mặt đất phẳng (hình vẽ). Tính góc nghiêng α (độ) của cầu trượt so với mặt đất.,30,1
+ag2627-de04-cau18,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một vòi phun tưới nước tự động quay một góc 120° với tầm phun xa R = 9 m (hình vẽ). Tính diện tích bãi cỏ được tưới theo m² (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","84,8",1
+ag2627-de04-bai01,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(x - 4)(2x + 10) = 0$.,"• x − 4 = 0 ⇔ x = 4 (0,2đ).
+• 2x + 10 = 0 ⇔ x = −5 (0,2đ).
+• Kết luận: x = 4 hoặc x = −5 (0,1đ).",0
+ag2627-de04-bai02,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{x - 1}{\sqrt{x} + 1} + 1$ (với x ≥ 0), rồi tính giá trị của P khi x = 36.","$P=\frac{(\sqrt x-1)(\sqrt x+1)}{\sqrt x+1}+1=\sqrt x$. Tại $x=36$, $P=6$.",0
+ag2627-de04-bai03,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Hai phân xưởng cùng sản xuất một loại sản phẩm. Nếu phân xưởng I làm trong 3 ngày và phân xưởng II làm trong 4 ngày thì tổng số sản phẩm làm được là 380 sản phẩm. Nếu phân xưởng I làm trong 5 ngày và phân xưởng II làm trong 2 ngày thì tổng số sản phẩm làm được là 400 sản phẩm. Hỏi mỗi ngày mỗi phân xưởng làm được bao nhiêu sản phẩm?,"• Gọi x, y (sản phẩm/ngày) là năng suất của phân xưởng I và II (x, y ∈ ℕ*) (0,2đ).
+• Lập hệ: 3x + 4y = 380 và 5x + 2y = 400 (0,3đ).
+• Giải hệ: x = 60; y = 50 (TMĐK) (0,35đ).
+• Kết luận: Phân xưởng I làm 60 sản phẩm/ngày, phân xưởng II làm 50 sản phẩm/ngày (0,15đ).",0
+ag2627-de04-bai04,Đề ôn tập số 4 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 6 cm) và điểm M nằm ngoài đường tròn sao cho OM = 12 cm. Kẻ tiếp tuyến MA với (O) (A là tiếp điểm); đoạn thẳng OM cắt đường tròn (O) tại E (hình vẽ).
+a) (0,5 điểm) Tính độ dài đoạn tiếp tuyến MA và số đo góc ∠AOM.
+b) (0,5 điểm) Tính diện tích phần tam giác OAM nằm ngoài đường tròn (O) (phần tô đậm trên hình vẽ, kết quả viết theo π và căn thức).","a) ΔOAM vuông tại A ⇒ MA = √(12² − 6²) = 6√3 (cm) (0,25đ). cos(∠AOM) = OA/OM = 6/12 = 1/2 ⇒ ∠AOM = 60° (0,25đ).
+b) S_ΔOAM = 1/2 · OA · MA = 1/2 · 6 · 6√3 = 18√3 (cm²) (0,2đ). S_quạt OAE = (π · 6² · 60)/360 = 6π (cm²) (0,15đ). Diện tích phần tô đậm: S = 18√3 − 6π (cm²) (0,15đ).",1
+ag2627-de05-cau01,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Tổng các nghiệm của phương trình $(x - 2)(3x + 6) = 0$ bằng:,A,0
+ag2627-de05-cau02,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Đường thẳng biểu diễn tập nghiệm của phương trình 3x + 0y = 6 là:,B,0
+ag2627-de05-cau03,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Cho hệ phương trình $\left\{ \begin{matrix} x - 2y = 3 \\ 2x + y = 1 \end{matrix} \right.$ có nghiệm (x₀; y₀). Giá trị của biểu thức x₀ · y₀ bằng:,C,0
+ag2627-de05-cau04,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Nếu a + 5 < b + 5 thì khẳng định nào sau đây đúng?,D,0
+ag2627-de05-cau05,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Giá trị nguyên nhỏ nhất của x thỏa mãn bất phương trình 3x − 7 > 2 là:,B,0
+ag2627-de05-cau06,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-7,mcq,NB,0.25,Tính $\sqrt{144} : \sqrt{9}$ được kết quả là:,A,0
+ag2627-de05-cau07,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Giá trị của biểu thức $\sqrt{{(x - 5)}^{2}}$ khi x = 2 là:,C,0
+ag2627-de05-cau08,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,"Trong một tam giác vuông, biết sin α = 0,6 và cos α = 0,8. Giá trị của tan α bằng:",D,0
+ag2627-de05-cau09,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có AB = 5 cm, AC = 12 cm. Giá trị của cos B bằng:",A,0
+ag2627-de05-cau10,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Cho hai đường tròn (O; 6 cm) và (O'; 4 cm). Nếu OO' = 1 cm thì hai đường tròn:,C,0
+ag2627-de05-cau11,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Hai đường tròn (O; 5 cm) và (O'; 3 cm) cắt nhau khi khoảng cách OO' thỏa mãn:,D,0
+ag2627-de05-cau12,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O), hai điểm A, B nằm về hai phía đối với tâm O (AB là đường kính). Số đo cung AB bằng:",B,0
+ag2627-de05-cau13,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho bất đẳng thức x > y và bất phương trình 4 − 2x ≤ 10. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de05-cau14,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 5 cm) và đường thẳng d. Gọi h là khoảng cách từ O đến d. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de05-cau15,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{16} \cdot \sqrt{25} - \sqrt[3]{64}$.,16,0
+ag2627-de05-cau16,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Rút gọn và tính giá trị biểu thức $B = \frac{1}{\sqrt{3} - 1} - \frac{1}{\sqrt{3} + 1}$.,1,0
+ag2627-de05-cau17,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,Một máy bay cất cánh bay thẳng lên tạo với mặt đất nằm ngang một góc 20° (hình vẽ). Khi máy bay đạt độ cao 2 000 m so với mặt đất thì quãng đường máy bay đã bay được dài bao nhiêu mét? (làm tròn đến hàng đơn vị).,5848,1
+ag2627-de05-cau18,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Bánh xe đạp của bạn An có bán kính R = 35 cm (hình vẽ). Khi bánh xe lăn đều trên đường thẳng đúng 10 vòng thì xe đi được quãng đường dài bao nhiêu mét? (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","22,0",1
+ag2627-de05-bai01,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $\frac{3x - 1}{x + 2} = 2$.,"• ĐKXĐ: x ≠ −2 (0,15đ).
+• Quy đồng khử mẫu: 3x − 1 = 2(x + 2) ⇔ x = 5 (TMĐK) (0,25đ).
+• Kết luận: Nghiệm của phương trình là x = 5 (0,1đ).",0
+ag2627-de05-bai02,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{x - 2\sqrt{x}}{\sqrt{x} - 2} + 3$ (với x > 0, x ≠ 4), rồi tính giá trị của P khi x = 49.","$P=\frac{\sqrt x(\sqrt x-2)}{\sqrt x-2}+3=\sqrt x+3$. Tại $x=49$, $P=10$.",0
+ag2627-de05-bai03,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,"Hai ô tô khởi hành cùng một lúc từ hai tỉnh A và B cách nhau 220 km, đi ngược chiều nhau và gặp nhau sau 2 giờ. Biết rằng mỗi giờ xe đi từ A chạy nhanh hơn xe đi từ B là 10 km. Tính vận tốc của mỗi xe.","• Gọi x, y (km/h) là vận tốc xe đi từ A và xe đi từ B (x > y > 0) (0,2đ).
+• Lập hệ: 2x + 2y = 220 ⇔ x + y = 110 và x − y = 10 (0,3đ).
+• Giải hệ: x = 60; y = 50 (TMĐK) (0,35đ).
+• Kết luận: Xe từ A đi 60 km/h, xe từ B đi 50 km/h (0,15đ).",0
+ag2627-de05-bai04,Đề ôn tập số 5 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 6 cm) đường kính AB. Lấy điểm C trên đường tròn sao cho ∠CAB = 30°. Tiếp tuyến tại C của (O) cắt tia AB tại D (hình vẽ).
+a) (0,5 điểm) Chứng minh OC ⊥ CD và tam giác BCD là tam giác cân.
+b) (0,5 điểm) Tính diện tích phần tam giác ACD nằm ngoài đường tròn (O) (phần tô đậm trên hình vẽ, kết quả viết theo π và căn thức).","a) Vì $CD$ là tiếp tuyến tại $C$ nên $OC\perp CD$. Tam giác $OAC$ cân tại $O$, $\widehat{OAC}=30^\circ$ nên $\widehat{AOC}=120^\circ$, $\widehat{BOC}=60^\circ$. Suy ra $OBC$ đều, $\widehat{CBD}=120^\circ$. Trong tam giác vuông $OCD$, $\widehat{ODC}=30^\circ$, do đó $\widehat{BCD}=30^\circ=\widehat{BDC}$: tam giác $BCD$ cân tại $B$. (0,5 điểm)
+b) $OD=6/\cos60^\circ=12$ cm, $AD=18$ cm. Gọi $H$ là chân đường vuông góc từ $C$ xuống $AD$ thì $CH=6\sin60^\circ=3\sqrt3$ cm. Diện tích tam giác $ACD$ bằng $27\sqrt3$ cm². Diện tích phần hình tròn nằm trong tam giác $ACD$ bằng diện tích nửa hình tròn trừ hình viên phân chắn dây $AC$, tức $18\pi-(12\pi-9\sqrt3)=6\pi+9\sqrt3$ cm². Vậy phần nằm ngoài hình tròn có diện tích $S=27\sqrt3-(6\pi+9\sqrt3)=18\sqrt3-6\pi$ cm². (0,5 điểm)",1
+ag2627-de06-cau01,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Phương trình $\frac{x}{x + 2} = \frac{1}{x - 2}$ có điều kiện xác định là:,D,0
+ag2627-de06-cau02,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Cặp số (1; −2) là nghiệm của phương trình nào sau đây?,A,0
+ag2627-de06-cau03,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} x - 2y = 1 \\ - 2x + 4y = - 2 \end{matrix} \right.$ có:,B,0
+ag2627-de06-cau04,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Phép biến đổi nào sau đây giữ nguyên chiều của bất đẳng thức a < b?,C,0
+ag2627-de06-cau05,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Tập nghiệm của bất phương trình 5 − x ≥ 2x − 1 là:,D,0
+ag2627-de06-cau06,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-7,mcq,NB,0.25,"Căn bậc hai số học của 0,49 là:",B,0
+ag2627-de06-cau07,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Với giá trị nào của x thì $\sqrt[3]{x - 1}$ xác định?,A,0
+ag2627-de06-cau08,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Cho góc nhọn α. Khẳng định nào sau đây luôn đúng?,C,0
+ag2627-de06-cau09,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác PQR vuông tại P có PQ = 4 cm, ∠R = 30°. Độ dài cạnh QR bằng:",D,0
+ag2627-de06-cau10,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Mỗi đường tròn có bao nhiêu tâm đối xứng?,A,0
+ag2627-de06-cau11,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 10 cm) và (O'; 4 cm). Nếu hai đường tròn tiếp xúc trong thì khoảng cách OO' bằng:,B,0
+ag2627-de06-cau12,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O), cung nhỏ AB có số đo 65°. Số đo cung lớn AB là:",C,0
+ag2627-de06-cau13,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,"Cho a, b là các số thực thỏa mãn a > b > 0. Xét tính đúng sai của các khẳng định sau:",a Đ; b S; c Đ; d S,0
+ag2627-de06-cau14,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 8 cm) và điểm P nằm ngoài (O) với OP = 10 cm. Kẻ tiếp tuyến PQ tại Q. Xét tính đúng sai của các khẳng định sau:,a Đ; b Đ; c S; d S,0
+ag2627-de06-cau15,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{121} - \sqrt[3]{- 27}$.,14,0
+ag2627-de06-cau16,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{50} - \sqrt{32} - \sqrt{2}$.,0,0
+ag2627-de06-cau17,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Một cây cao bị gió bão làm gãy ngang thân, ngọn cây chạm đất tạo với mặt đất một góc 35° và cách gốc cây 4 m (hình vẽ). Tính chiều cao ban đầu của cây theo mét (làm tròn đến hàng phần mười).","7,7",1
+ag2627-de06-cau18,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một cổng chào có phần vòm là nửa đường tròn đường kính 4 m (hình vẽ). Người ta trang trí một dây đèn LED chạy dọc theo đúng mép vòm cong đó. Tính chiều dài dây đèn LED theo mét (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","6,3",1
+ag2627-de06-bai01,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(4x - 8)(5x + 15) = 0$.,"• 4x − 8 = 0 ⇔ x = 2 (0,2đ).
+• 5x + 15 = 0 ⇔ x = −3 (0,2đ).
+• Kết luận: x = 2 hoặc x = −3 (0,1đ).",0
+ag2627-de06-bai02,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{x + 2\sqrt{x} + 1}{\sqrt{x} + 1} - 1$ (với x ≥ 0), rồi tính giá trị của P khi x = 16.","$P=\frac{(\sqrt x+1)^2}{\sqrt x+1}-1=\sqrt x$. Tại $x=16$, $P=4$.",0
+ag2627-de06-bai03,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,"Tìm một số tự nhiên có hai chữ số, biết rằng tổng hai chữ số của nó bằng 11, và nếu đổi chỗ hai chữ số cho nhau thì ta được một số mới lớn hơn số ban đầu 27 đơn vị.","• Gọi số cần tìm là 10a + b (a, b ∈ ℕ, 1 ≤ a ≤ 9, 0 ≤ b ≤ 9) (0,2đ).
+• Lập hệ: a + b = 11 và (10b + a) − (10a + b) = 27 ⇔ −a + b = 3 (0,3đ).
+• Giải hệ: a = 4; b = 7 (TMĐK) (0,35đ).
+• Kết luận: Số tự nhiên cần tìm là 47 (0,15đ).",0
+ag2627-de06-bai04,Đề ôn tập số 6 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 6 cm) và điểm M nằm ngoài đường tròn sao cho OM = 12 cm. Kẻ hai tiếp tuyến MA, MB với (O) (A, B là các tiếp điểm).
+a) (0,5 điểm) Chứng minh tam giác MAB là tam giác đều.
+b) (0,5 điểm) Dựng nửa đường tròn đường kính AB nằm về phía ngoài cung nhỏ AB (hình vẽ). Tính diện tích phần hình trăng khuyết (phần tô đậm) giới hạn bởi nửa đường tròn đường kính AB và cung nhỏ AB của (O) (kết quả viết theo π và căn thức).","a) ΔOAM vuông tại A có cos(∠AOM) = 6/12 = 1/2 ⇒ ∠AOM = 60° ⇒ ∠AOB = 120° ⇒ ∠AMB = 60°. Lại có MA = MB (tính chất 2 tiếp tuyến cắt nhau) nên ΔMAB đều (0,5đ).
+b) Ta có AB = 2 · R · sin 60° = 6√3 cm ⇒ bán kính nửa đường tròn đường kính AB là r = 3√3 cm ⇒ S_nửa tròn = 1/2 · π · (3√3)² = 27π/2 (cm²) (0,2đ). Diện tích hình viên phân cung nhỏ AB của (O): S_vp = S_quạt OAB − S_ΔOAB = (π·36·120)/360 − 1/2·6√3·3 = 12π − 9√3 (cm²) (0,15đ). Diện tích hình trăng khuyết: S = 27π/2 − (12π − 9√3) = 3π/2 + 9√3 (cm²) (0,15đ).",1
+ag2627-de07-cau01,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Nghiệm của phương trình $\frac{x - 5}{x + 1} = 0$ là:,B,0
+ag2627-de07-cau02,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Phương trình nào sau đây có vô số nghiệm và tập nghiệm được biểu diễn bởi đường thẳng y = 2x − 1?,C,0
+ag2627-de07-cau03,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Cho hệ phương trình $\left\{ \begin{matrix} 2x - y = 3 \\ x + 2y = 4 \end{matrix} \right.$. Nghiệm của hệ là:,A,0
+ag2627-de07-cau04,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,"Với mọi số thực m, n, nếu m − 3 ≥ n − 3 thì:",D,0
+ag2627-de07-cau05,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Bất phương trình nào sau đây có nghiệm là x < −2?,C,0
+ag2627-de07-cau06,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,"Giá trị của $\sqrt{0,25} + \sqrt[3]{0,008}$ bằng:",D,0
+ag2627-de07-cau07,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của biểu thức $\frac{1}{\sqrt{x - 2}}$ là:,B,0
+ag2627-de07-cau08,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Cho tam giác ABC vuông tại A. Khẳng định nào sau đây đúng?,A,0
+ag2627-de07-cau09,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có BC = 12 cm, cos B = 3/4. Độ dài cạnh AB bằng:",C,0
+ag2627-de07-cau10,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Hai đường tròn phân biệt có thể có tối đa bao nhiêu điểm chung?,D,0
+ag2627-de07-cau11,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 7 cm) và (O'; 2 cm) với OO' = 5 cm. Vị trí tương đối của hai đường tròn là:,A,0
+ag2627-de07-cau12,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,Góc ở tâm có số đo bằng 150° chắn cung nhỏ có số đo bằng:,B,0
+ag2627-de07-cau13,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho x < y và xét bất phương trình 3(x − 2) ≥ 2x − 1. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c S; d Đ,0
+ag2627-de07-cau14,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 10 cm) và dây AB = 16 cm. Gọi H là trung điểm của AB. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de07-cau15,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{169} - \sqrt[3]{1000}$.,3,0
+ag2627-de07-cau16,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(\sqrt{7} - 2)}^{2}} - \sqrt{7}$.,-2,0
+ag2627-de07-cau17,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,Một đoạn đường dốc dài 250 m nghiêng một góc 8° so với phương nằm ngang (hình vẽ). Tính độ cao chênh lệch h từ chân dốc lên đỉnh dốc theo mét (làm tròn đến hàng phần mười).,"34,8",1
+ag2627-de07-cau18,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Từ một tấm bìa hình tròn bán kính 10 cm, người ta cắt bỏ đi một hình quạt tròn có góc ở tâm 90° (hình vẽ). Tính diện tích phần bìa còn lại theo cm² (lấy π ≈ 3,14).","235,5",1
+ag2627-de07-bai01,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(x + 3)(3x - 12) = 0$.,"• x + 3 = 0 ⇔ x = −3 (0,2đ).
+• 3x − 12 = 0 ⇔ x = 4 (0,2đ).
+• Kết luận: x = −3 hoặc x = 4 (0,1đ).",0
+ag2627-de07-bai02,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{2\sqrt{x}}{\sqrt{x} + 3} + \frac{6}{\sqrt{x} + 3}$ (với x ≥ 0), rồi tính giá trị của P khi x = 100.","$P=\frac{2\sqrt x+6}{\sqrt x+3}=2$. Tại $x=100$, $P=2$.",0
+ag2627-de07-bai03,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,"Hai vòi nước cùng chảy vào một bể không có nước thì sau 6 giờ đầy bể. Nếu mở vòi thứ nhất chảy trong 2 giờ rồi khóa lại, sau đó mở vòi thứ hai chảy tiếp trong 3 giờ thì cả hai vòi chảy được 2/5 bể. Hỏi nếu chảy một mình thì mỗi vòi mất bao lâu để đầy bể?","• Gọi x, y (giờ) là thời gian vòi I, II chảy riêng đầy bể (x, y > 6) (0,2đ).
+• Lập hệ: 1/x + 1/y = 1/6 và 2/x + 3/y = 2/5 (0,3đ).
+• Đặt u = 1/x, v = 1/y ⇒ u = 1/10, v = 1/15 ⇒ x = 10, y = 15 (TMĐK) (0,35đ).
+• Kết luận: Vòi I mất 10 giờ, vòi II mất 15 giờ (0,15đ).",0
+ag2627-de07-bai04,Đề ôn tập số 7 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 8 cm), vẽ dây BC vuông góc với bán kính OA tại trung điểm H của OA. Tiếp tuyến tại B của (O) cắt tia OA tại M (hình vẽ).
+a) (0,5 điểm) Chứng minh MC là tiếp tuyến của đường tròn (O) và tính số đo góc ∠BOC.
+b) (0,5 điểm) Tính diện tích phần tam giác MBC nằm ngoài đường tròn (O) (phần tô đậm trên hình vẽ, kết quả viết theo π và căn thức).","a) OA là trung trực của BC ⇒ MB = MC, OB = OC ⇒ ΔOBM = ΔOCM (c.c.c) ⇒ ∠OCM = ∠OBM = 90° ⇒ MC là tiếp tuyến của (O) (0,25đ). Vì H là trung điểm OA nên OH = R/2 ⇒ cos(∠BOH) = OH/OB = 1/2 ⇒ ∠BOH = 60° ⇒ ∠BOC = 120° (0,25đ).
+b) Trong ΔOBM vuông tại B có ∠BOM = 60° ⇒ BM = OB · tan 60° = 8√3 cm ⇒ S_OBMC = 2 · 1/2 · 8 · 8√3 = 64√3 (cm²) (0,25đ). S_quạt OBC = (π · 8² · 120)/360 = 64π/3 (cm²). Vậy diện tích phần tô đậm là S = S_OBMC − S_quạt OBC = 64√3 − 64π/3 (cm²) (0,25đ).",1
+ag2627-de08-cau01,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Nghiệm của phương trình $\frac{x + 4}{x - 2} = 3$ là:,D,0
+ag2627-de08-cau02,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Phương trình nào sau đây không có nghiệm (1; 1)?,C,0
+ag2627-de08-cau03,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Tìm a để hệ $\left\{ \begin{matrix} ax + y = 5 \\ 2x - y = 1 \end{matrix} \right.$ có nghiệm là (2; 3):,B,0
+ag2627-de08-cau04,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Cho a < b < 0. Khẳng định nào sau đây đúng?,A,0
+ag2627-de08-cau05,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình 4x − 1 ≥ 3x + 5 là:,D,0
+ag2627-de08-cau06,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-7,mcq,NB,0.25,Giá trị của biểu thức $\sqrt{2} \cdot \sqrt{18}$ bằng:,C,0
+ag2627-de08-cau07,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,"Với x ≥ 0, rút gọn biểu thức $\sqrt{9x^{2}} + 2x$ được:",A,0
+ag2627-de08-cau08,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Cho tam giác ABC vuông tại C. Tỉ số lượng giác cot A bằng:,B,0
+ag2627-de08-cau09,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác MNP vuông tại M có MN = 6 cm, MP = 8 cm. Độ dài đường cao MH ứng với cạnh huyền NP là:",D,0
+ag2627-de08-cau10,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Số trục đối xứng của một đường tròn là:,A,0
+ag2627-de08-cau11,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Hai đường tròn (O; 6 cm) và (O'; 2 cm) có OO' = 8 cm. Tiếp tuyến chung trong của hai đường tròn đi qua điểm tiếp xúc có tính chất:,C,0
+ag2627-de08-cau12,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,Một đồng hồ chỉ đúng 4 giờ. Khi đó góc ở tâm tạo bởi kim giờ và kim phút có số đo bằng:,B,0
+ag2627-de08-cau13,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho hai số thực m < n và xét bất phương trình 2x + 3 < 9. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c S; d Đ,0
+ag2627-de08-cau14,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; R = 6 cm) và điểm A nằm ngoài (O) với OA = 12 cm. Kẻ tiếp tuyến AB với (O) (B là tiếp điểm). Xét tính đúng sai của các khẳng định sau:,a Đ; b Đ; c S; d S,0
+ag2627-de08-cau15,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{225} - \sqrt[3]{125}$.,10,0
+ag2627-de08-cau16,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(2 - \sqrt{6})}^{2}} + 2 - \sqrt{6}$.,0,0
+ag2627-de08-cau17,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Từ hai điểm A và B trên mặt đất thẳng hàng và cùng phía với chân tháp H (B nằm giữa A và H), cách nhau 120 m, người ta nhìn lên đỉnh tháp P theo góc nâng lần lượt là 30° và 60° (hình vẽ). Tính chiều cao h của tháp theo mét (làm tròn đến hàng phần mười).","103,9",1
+ag2627-de08-cau18,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Cần gạt nước kính chắn gió ô tô quay quanh tâm O một góc 120° (hình vẽ). Phần cao su gạt nước nằm từ khoảng cách r = 10 cm đến R = 50 cm tính từ tâm O. Tính diện tích phần mặt kính được gạt sạch theo cm² (lấy π ≈ 3,14 và làm tròn đến hàng đơn vị).",2512,1
+ag2627-de08-bai01,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $\frac{x - 2}{x + 3} = \frac{1}{2}$.,"• ĐKXĐ: x ≠ −3 (0,15đ).
+• Quy đồng khử mẫu: 2(x − 2) = x + 3 ⇔ x = 7 (TMĐK) (0,25đ).
+• Kết luận: x = 7 (0,1đ).",0
+ag2627-de08-bai02,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = \frac{\sqrt{x}}{\sqrt{x} + 2} + \frac{2}{\sqrt{x} + 2}$ (với x ≥ 0), rồi tính giá trị của P khi x = 9.","$P=\frac{\sqrt x+2}{\sqrt x+2}=1$. Tại $x=9$, $P=1$.",0
+ag2627-de08-bai03,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,"Một đoàn khách du lịch gồm 45 người đi tham quan bằng thuyền. Tổng số tiền mua vé cho cả đoàn là 3 750 000 đồng. Biết giá vé mỗi người lớn là 90 000 đồng, mỗi trẻ em là 60 000 đồng. Hỏi trong đoàn có bao nhiêu người lớn và bao nhiêu trẻ em?","• Gọi x, y là số người lớn và số trẻ em (x, y ∈ ℕ*) (0,2đ).
+• Lập hệ: x + y = 45 và 90 000x + 60 000y = 3 750 000 ⇔ 3x + 2y = 125 (0,3đ).
+• Giải hệ: x = 35; y = 10 (TMĐK) (0,35đ).
+• Kết luận: Đoàn có 35 người lớn và 10 trẻ em (0,15đ).",0
+ag2627-de08-bai04,Đề ôn tập số 8 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; R = 6 cm) và điểm M nằm ngoài đường tròn sao cho hai tiếp tuyến MA, MB vuông góc với nhau tại M (A, B là các tiếp điểm).
+a) (0,5 điểm) Chứng minh tứ giác OAMB là hình vuông.
+b) (0,5 điểm) Vẽ cung tròn tâm M bán kính R = 6 cm nằm bên trong hình vuông OAMB (hình vẽ). Tính diện tích phần hình ""chiếc lá"" (phần tô đậm) giới hạn bởi cung nhỏ AB của (O) và cung tròn tâm M (kết quả viết theo π).","a) Tứ giác OAMB có ∠OAM = ∠OBM = ∠AMB = 90° nên là hình chữ nhật, lại có OA = OB = R = 6 cm nên OAMB là hình vuông cạnh 6 cm (0,5đ).
+b) Dây AB chia ""chiếc lá"" thành hai hình viên phân bằng nhau, mỗi hình viên phân ứng với cung 90° của đường tròn bán kính R = 6 cm (0,15đ). Diện tích một hình viên phân là S_vp = (π·6²·90)/360 − 1/2·6·6 = 9π − 18 (cm²) (0,2đ). Vậy diện tích phần tô đậm là S = 2(9π − 18) = 18π − 36 (cm²) (0,15đ).",1
+ag2627-de09-cau01,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Điều kiện xác định của phương trình $\frac{2}{x - 3} = \frac{1}{x + 1}$ là:,B,0
+ag2627-de09-cau02,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Cặp số (2; –1) là nghiệm của phương trình bậc nhất hai ẩn nào sau đây?,C,0
+ag2627-de09-cau03,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} 3x + y = 7 \\ x - y = 1 \end{matrix} \right.$ có nghiệm (x₀; y₀). Giá trị của biểu thức ${x_0}^{2} + {y_0}^{2}$ là:,D,0
+ag2627-de09-cau04,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Bất đẳng thức nào sau đây diễn tả đúng khẳng định “số a nhỏ hơn hoặc bằng 7”?,A,0
+ag2627-de09-cau05,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình $5x - 3 > 2x + 9$ là:,B,0
+ag2627-de09-cau06,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của biểu thức $\sqrt[3]{27} + \sqrt{64}$ bằng:,A,0
+ag2627-de09-cau07,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,"Với $a < 0$, biểu thức $\sqrt{9a^{2}}$ bằng:",D,0
+ag2627-de09-cau08,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,"Trong tam giác MNP vuông tại M, tỉ số lượng giác cos N bằng:",C,0
+ag2627-de09-cau09,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có AB = 6 cm, ∠B = 60°. Độ dài cạnh AC là:",D,0
+ag2627-de09-cau10,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Cho đường tròn (O; 7 cm) và điểm M thỏa mãn OM = 5 cm. Vị trí của điểm M đối với đường tròn (O) là:,B,0
+ag2627-de09-cau11,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 9 cm) và (O'; 4 cm). Nếu OO' = 5 cm thì vị trí tương đối của hai đường tròn là:,C,0
+ag2627-de09-cau12,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O) lấy ba điểm A, B, C sao cho góc ở tâm ∠AOB = 80° và ∠BOC = 50° (tia OB nằm giữa hai tia OA, OC). Số đo cung nhỏ AC bằng:",A,0
+ag2627-de09-cau13,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,"Cho hai số thực x, y thỏa mãn x < y và bất phương trình $3x - 6 \leq 0$. Xét tính đúng sai của các khẳng định sau:",a Đ; b S; c Đ; d S,0
+ag2627-de09-cau14,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; 4 cm) và đường thẳng a. Gọi d là khoảng cách từ O đến a. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de09-cau15,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{49} - \sqrt[3]{125} + \sqrt{9}$.,5,0
+ag2627-de09-cau16,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Rút gọn và tính giá trị biểu thức $B = \frac{1}{\sqrt{5} - 2} - \frac{1}{\sqrt{5} + 2}$.,4,0
+ag2627-de09-cau17,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Một chiếc thang dài 5 m tựa vào một bức tường thẳng đứng, chân thang đặt cách chân tường 2,2 m (hình vẽ). Tính góc tạo bởi chiếc thang và mặt đất (làm tròn kết quả đến độ).",64,1
+ag2627-de09-cau18,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một chiếc quạt giấy khi xòe hết ra tạo thành hình quạt tròn bán kính 24 cm, góc ở tâm bằng 150° (hình vẽ). Tính diện tích phần giấy hình quạt tròn đó theo đơn vị cm² (lấy π ≈ 3,14 và làm tròn đến hàng đơn vị).",754,1
+ag2627-de09-bai01,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $x^{2} - 9 + (x - 3)(2x + 1) = 0$.,"• Phân tích nhân tử: (x – 3)(x + 3) + (x – 3)(2x + 1) = 0 ⇔ (x – 3)(3x + 4) = 0 (0,25đ).
+• Giải từng nhân tử: x = 3 hoặc x = –4/3 (0,25đ).",0
+ag2627-de09-bai02,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $P = (\frac{1}{\sqrt{x} - 1} + \frac{1}{\sqrt{x} + 1}) \cdot \frac{x - 1}{2}$ (với $x \geq 0, x \neq 1$), rồi tính giá trị của P khi $x = 16$.","$P=\frac{2\sqrt x}{x-1}\cdot\frac{x-1}{2}=\sqrt x$. Tại $x=16$, $P=4$.",0
+ag2627-de09-bai03,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Hai đội công nhân cùng làm chung một đoạn đường thì hoàn thành trong 12 ngày. Nếu đội thứ nhất làm một mình trong 4 ngày rồi nghỉ và đội thứ hai làm tiếp trong 6 ngày thì cả hai đội làm được $\frac{2}{5}$ công việc. Hỏi nếu làm riêng thì mỗi đội hoàn thành công việc đó trong bao nhiêu ngày?,"• Gọi x, y (ngày) là thời gian làm riêng hoàn thành của đội 1, đội 2 (x, y > 12) (0,2đ).
+• Lập hệ: 1/x + 1/y = 1/12 và 4/x + 6/y = 2/5 (0,3đ).
+• Giải hệ (đặt u = 1/x, v = 1/y): u = 1/20, v = 1/30 ⇒ x = 20, y = 30 (TMĐK) (0,35đ).
+• Kết luận: Đội 1 làm riêng hết 20 ngày, đội 2 làm riêng hết 30 ngày (0,15đ).",0
+ag2627-de09-bai04,Đề ôn tập số 9 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho hai đường tròn đồng tâm (O; 4 cm) và (O; 8 cm). Lấy điểm M thuộc đường tròn (O; 8 cm), kẻ tiếp tuyến MA với đường tròn (O; 4 cm) (A là tiếp điểm). Tia MA cắt đường tròn (O; 8 cm) tại B (B khác M).
+a) (0,5 điểm) Chứng minh A là trung điểm của MB và tính độ dài đoạn thẳng MB.
+b) (0,5 điểm) Tính diện tích phần hình phẳng nằm trong tam giác OMB và nằm bên ngoài đường tròn (O; 4 cm) (phần tô đậm trên hình vẽ, kết quả viết theo $\pi$ và căn thức).","a) MA là tiếp tuyến của (O; 4 cm) ⇒ OA ⊥ MB. Trong (O; 8 cm) có OA ⊥ MB nên A là trung điểm MB (0,25đ). ΔOAM vuông tại A có MA = √(8² – 4²) = 4√3 cm ⇒ MB = 2MA = 8√3 cm (0,25đ).
+b) cos(MOA) = OA/OM = 4/8 = 1/2 ⇒ ∠MOA = 60° ⇒ ∠MOB = 120° (0,2đ). S_ΔOMB = 1/2 · OA · MB = 1/2 · 4 · 8√3 = 16√3 (cm²). Phần (O; 4 cm) nằm trong ΔOMB là hình quạt góc 120°: S_quạt = (π · 4² · 120)/360 = 16π/3 (cm²). Vậy S_tô đậm = 16√3 – 16π/3 (cm²) (0,3đ).",1
+ag2627-de10-cau01,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Nghiệm của phương trình $(4x + 8)(x - 5) = 0$ là:,A,0
+ag2627-de10-cau02,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Phương trình nào sau đây là phương trình bậc nhất hai ẩn?,B,0
+ag2627-de10-cau03,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} 2x + 3y = 12 \\ 2x - y = 4 \end{matrix} \right.$ có nghiệm duy nhất là:,C,0
+ag2627-de10-cau04,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Nếu $a > b$ thì bất đẳng thức nào sau đây đúng?,B,0
+ag2627-de10-cau05,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Số nguyên nhỏ nhất thỏa mãn bất phương trình $4x - 5 > 7$ là:,D,0
+ag2627-de10-cau06,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-7,mcq,NB,0.25,Căn bậc ba của –64 bằng:,C,0
+ag2627-de10-cau07,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của biểu thức $\sqrt{2x - 6}$ là:,A,0
+ag2627-de10-cau08,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Giá trị của biểu thức $\sin 35{^\circ} - \cos 55{^\circ}$ bằng:,D,0
+ag2627-de10-cau09,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác DEF vuông tại D có DE = 8 cm, DF = 6 cm. Giá trị của tan E bằng:",C,0
+ag2627-de10-cau10,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Đường tròn có tất cả bao nhiêu trục đối xứng?,A,0
+ag2627-de10-cau11,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 6 cm) và (O'; 5 cm). Nếu OO' = 13 cm thì số điểm chung của hai đường tròn là:,D,0
+ag2627-de10-cau12,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Cho hai điểm M, N nằm trên đường tròn (O) sao cho số đo cung nhỏ MN bằng 110°. Số đo góc ở tâm ∠MON là:",B,0
+ag2627-de10-cau13,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,"Cho hai số thực m, n thỏa mãn m ≥ n và bất phương trình $2 - 5x < 12$. Xét tính đúng sai của các khẳng định sau:",a Đ; b Đ; c S; d Đ,0
+ag2627-de10-cau14,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; 5 cm) và đường thẳng d có khoảng cách từ O đến d là h. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de10-cau15,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{12} \cdot \sqrt{3} - \sqrt[3]{216}$.,0,0
+ag2627-de10-cau16,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Tính giá trị biểu thức $B = \sqrt{{(3 - \sqrt{7})}^{2}} + \sqrt{7}$.,3,0
+ag2627-de10-cau17,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Một cột cờ cao 8 m đổ bóng xuống mặt đất dài 11,5 m (hình vẽ). Tính góc tạo bởi tia nắng mặt trời và mặt đất (làm tròn kết quả đến độ).",35,1
+ag2627-de10-cau18,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một đĩa CD hình vành khuyên có bán kính ngoài R = 6 cm và bán kính lỗ tròn ở tâm r = 0,8 cm (hình vẽ). Tính diện tích bề mặt đĩa CD đó theo đơn vị cm² (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","111,0",1
+ag2627-de10-bai01,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $\frac{x + 2}{x - 1} = \frac{5}{2}$.,"• ĐKXĐ: x ≠ 1 (0,15đ).
+• Quy đồng khử mẫu: 2(x + 2) = 5(x – 1) ⇔ 3x = 9 ⇔ x = 3 (TMĐK) (0,25đ).
+• Kết luận: Nghiệm của phương trình là x = 3 (0,1đ).",0
+ag2627-de10-bai02,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $Q = \frac{x - 9}{\sqrt{x} + 3} + 2\sqrt{x}$ (với $x \geq 0$), rồi tính giá trị của Q khi $x = 25$.","$Q=\frac{(\sqrt x-3)(\sqrt x+3)}{\sqrt x+3}+2\sqrt x=3\sqrt x-3$. Tại $x=25$, $Q=12$.",0
+ag2627-de10-bai03,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Một ca nô chạy xuôi dòng một khúc sông dài 60 km rồi chạy ngược dòng 48 km hết tổng cộng 5 giờ 30 phút. Nếu ca nô đó chạy xuôi dòng 48 km rồi chạy ngược dòng 64 km thì hết tổng cộng 6 giờ. Tính vận tốc riêng của ca nô và vận tốc dòng nước.,"• Gọi x, y (km/h) là vận tốc riêng của ca nô và vận tốc dòng nước (x > y > 0) (0,2đ).
+• Lập hệ: 60/(x+y) + 48/(x–y) = 5,5 và 48/(x+y) + 64/(x–y) = 6 (0,3đ).
+• Giải hệ: x + y = 24 và x – y = 16 ⇒ x = 20, y = 4 (TMĐK) (0,35đ).
+• Kết luận: Vận tốc riêng của ca nô là 20 km/h, vận tốc dòng nước là 4 km/h (0,15đ).",0
+ag2627-de10-bai04,Đề ôn tập số 10 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho nửa đường tròn (O; 5 cm) đường kính AB = 10 cm. Lấy điểm C trên nửa đường tròn sao cho AC = 6 cm. Tiếp tuyến tại A và tiếp tuyến tại C của nửa đường tròn cắt nhau tại D.
+a) (0,5 điểm) Chứng minh OD ⊥ AC và tính độ dài BC, OD.
+b) (0,5 điểm) Vẽ hai nửa đường tròn đường kính AC và BC nằm về phía ngoài của tam giác ABC (hình vẽ). Chứng minh tổng diện tích hai hình trăng khuyết (phần tô đậm) đúng bằng diện tích tam giác ABC và tính giá trị đó.","a) ΔABC nội tiếp nửa đường tròn (O) đường kính AB ⇒ ∠ACB = 90° ⇒ BC = √(10² – 6²) = 8 cm (0,2đ). DA, DC là hai tiếp tuyến cắt nhau ⇒ DA = DC và OD là phân giác ∠AOC ⇒ OD ⊥ AC tại trung điểm H của AC. OH là đường trung bình ΔABC ⇒ OH = BC/2 = 4 cm. Xét ΔOCD vuông tại C có CH ⊥ OD: OD = OC²/OH = 25/4 = 6,25 cm (0,3đ).
+b) Ta có S_tô đậm = S_nửa(AC) + S_nửa(BC) + S_ΔABC – S_nửa(AB) (0,2đ). Vì AC² + BC² = AB² nên (π/8)AC² + (π/8)BC² = (π/8)AB², suy ra S_nửa(AC) + S_nửa(BC) = S_nửa(AB) (0,15đ). Do đó S_tô đậm = S_ΔABC = 1/2 · 6 · 8 = 24 (cm²) (0,15đ).",1
+ag2627-de11-cau01,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Tổng các nghiệm của phương trình $(x - 4)(2x + 6) = 0$ là:,C,0
+ag2627-de11-cau02,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Nghiệm tổng quát của phương trình $3x - y = 2$ là:,A,0
+ag2627-de11-cau03,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Cho hệ phương trình $\left\{ \begin{matrix} x + 2y = 5 \\ 3x - y = 1 \end{matrix} \right.$ có nghiệm (x₀; y₀). Giá trị của $x_0 - y_0$ là:,B,0
+ag2627-de11-cau04,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?,D,0
+ag2627-de11-cau05,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Giá trị nguyên lớn nhất của x thỏa mãn bất phương trình $7 - 2x > 1$ là:,A,0
+ag2627-de11-cau06,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của biểu thức $\sqrt{81} : \sqrt[3]{27}$ bằng:,D,0
+ag2627-de11-cau07,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,"Với $x \geq 1$, biểu thức $\sqrt{4{(x - 1)}^{2}}$ bằng:",C,0
+ag2627-de11-cau08,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,Cho góc nhọn α có $\tan \alpha = \frac{5}{12}$. Giá trị của cot α bằng:,A,0
+ag2627-de11-cau09,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác ABC vuông tại A có BC = 10 cm, ∠C = 30°. Độ dài cạnh AB bằng:",B,0
+ag2627-de11-cau10,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Cho đường tròn (O; 8 cm) và dây AB có độ dài bằng 16 cm. Phát biểu nào sau đây đúng?,D,0
+ag2627-de11-cau11,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 7 cm) và (O'; 3 cm). Nếu OO' = 8 cm thì hai đường tròn:,B,0
+ag2627-de11-cau12,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,Một đồng hồ đang chỉ đúng 4 giờ. Góc ở tâm tạo bởi kim giờ và kim phút lúc này có số đo bằng:,C,0
+ag2627-de11-cau13,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,"Cho bất phương trình $3x + 4 \geq x - 2$ và hai số a, b thỏa mãn a > b. Xét tính đúng sai của các khẳng định sau:",a Đ; b S; c Đ; d S,0
+ag2627-de11-cau14,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; 9 cm) và đường thẳng d. Gọi h là khoảng cách từ O đến d. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de11-cau15,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{2} \cdot \sqrt{18} + \sqrt[3]{8}$.,8,0
+ag2627-de11-cau16,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Rút gọn và tính giá trị biểu thức $B = \frac{\sqrt{12} - \sqrt{3}}{\sqrt{3}} + \sqrt[3]{27}$.,4,0
+ag2627-de11-cau17,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Từ đỉnh một ngọn hải đăng cao 40 m so với mực nước biển, người ta nhìn thấy một con tàu với góc hạ 18° so với phương ngang (hình vẽ). Hỏi con tàu cách chân hải đăng bao nhiêu mét (làm tròn đến hàng đơn vị)?",123,1
+ag2627-de11-cau18,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một bồn hoa hình tròn có đường kính 6 m, người ta làm một hàng rào uốn cong theo một cung tròn có góc ở tâm 240° (hình vẽ). Tính chiều dài hàng rào cong đó theo đơn vị mét (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","12,6",1
+ag2627-de11-bai01,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $\frac{3}{x + 1} - \frac{1}{x - 2} = 0$.,"• ĐKXĐ: x ≠ –1 và x ≠ 2 (0,15đ).
+• Quy đồng khử mẫu: 3(x – 2) – (x + 1) = 0 ⇔ 2x = 7 ⇔ x = 3,5 (TMĐK) (0,25đ).
+• Kết luận: Nghiệm của phương trình là x = 3,5 (0,1đ).",0
+ag2627-de11-bai02,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $M = \frac{\sqrt{x} + 1}{\sqrt{x} - 1} - \frac{4\sqrt{x}}{x - 1}$ (với $x \geq 0, x \neq 1$), rồi tính giá trị của M khi $x = 9$.","$M=\frac{(\sqrt x+1)^2-4\sqrt x}{x-1}=\frac{(\sqrt x-1)^2}{(\sqrt x-1)(\sqrt x+1)}=\frac{\sqrt x-1}{\sqrt x+1}$. Tại $x=9$, $M=1/2$.",0
+ag2627-de11-bai03,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Một mảnh vườn hình chữ nhật có chu vi bằng 80 m. Nếu tăng chiều dài thêm 5 m và giảm chiều rộng đi 3 m thì diện tích mảnh vườn giảm đi 15 m². Tính chiều dài và chiều rộng ban đầu của mảnh vườn.,"• Gọi x, y (m) là chiều dài, chiều rộng ban đầu (x > y > 3) (0,2đ).
+• Lập hệ: 2(x + y) = 80 ⇒ x + y = 40; (x + 5)(y – 3) = xy – 15 ⇒ –3x + 5y = 0 (0,3đ).
+• Giải hệ: x = 25, y = 15 (TMĐK) (0,35đ).
+• Kết luận: Chiều dài 25 m, chiều rộng 15 m (0,15đ).",0
+ag2627-de11-bai04,Đề ôn tập số 11 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho hai đường tròn (O; 9 cm) và (O'; 3 cm) tiếp xúc ngoài tại A. Kẻ tiếp tuyến chung ngoài BC của hai đường tròn (B ∈ (O), C ∈ (O')).
+a) (0,5 điểm) Tính độ dài đoạn tiếp tuyến chung ngoài BC và số đo góc ∠BOO'.
+b) (0,5 điểm) Tính diện tích phần hình phẳng giới hạn bởi tiếp tuyến BC và hai cung nhỏ AB, AC của hai đường tròn (phần tô đậm trên hình vẽ, kết quả viết theo $\pi$ và căn thức).","a) Kẻ O'H ⊥ OB tại H ⇒ O'HBC là hình chữ nhật ⇒ BC = O'H, BH = O'C = 3 cm ⇒ OH = 9 – 3 = 6 cm. Có OO' = 9 + 3 = 12 cm ⇒ BC = O'H = √(12² – 6²) = 6√3 (cm) (0,3đ). cos(BOO') = OH/OO' = 6/12 = 1/2 ⇒ ∠BOO' = 60° (0,2đ).
+b) Hình thang vuông OBCO' có S_OBCO' = (9 + 3)·6√3 / 2 = 36√3 (cm²). Ta có ∠CO'O = 180° – 60° = 120° (0,15đ). S_quạt OAB = (π·9²·60)/360 = 27π/2 (cm²); S_quạt O'AC = (π·3²·120)/360 = 3π (cm²) (0,2đ). Vậy S_tô đậm = 36√3 – 27π/2 – 3π = 36√3 – 33π/2 (cm²) (0,15đ).",1
+ag2627-de12-cau01,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 1,chuong-2,bai-4,mcq,NB,0.25,Phương trình $x(x + 3) = 0$ có tập nghiệm là:,D,0
+ag2627-de12-cau02,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 2,chuong-1,bai-1,mcq,NB,0.25,Đường thẳng biểu diễn tất cả các nghiệm của phương trình $0x + 2y = 6$ là:,C,0
+ag2627-de12-cau03,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 3,chuong-1,bai-2,mcq,TH,0.25,Hệ phương trình $\left\{ \begin{matrix} 4x - y = 5 \\ 2x + y = 7 \end{matrix} \right.$ có nghiệm (x₀; y₀). Giá trị của $x_0 + y_0$ là:,A,0
+ag2627-de12-cau04,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 4,chuong-2,bai-5,mcq,NB,0.25,"Cho $x \leq y$, bất đẳng thức nào sau đây luôn đúng?",C,0
+ag2627-de12-cau05,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 5,chuong-2,bai-6,mcq,TH,0.25,Tập nghiệm của bất phương trình $6 - 3x \geq 0$ là:,B,0
+ag2627-de12-cau06,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 6,chuong-3,bai-10,mcq,NB,0.25,Giá trị của biểu thức $\sqrt{169} - \sqrt[3]{64}$ bằng:,C,0
+ag2627-de12-cau07,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 7,chuong-3,bai-7,mcq,NB,0.25,"Với $a \geq 0$, rút gọn biểu thức $\sqrt{25a} - \sqrt{4a}$ ta được:",D,0
+ag2627-de12-cau08,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 8,chuong-4,bai-11,mcq,NB,0.25,"Trong tam giác ABC vuông tại A, đẳng thức nào sau đây đúng?",B,0
+ag2627-de12-cau09,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 9,chuong-4,bai-12,mcq,TH,0.25,"Cho tam giác PQR vuông tại P có PQ = 7 cm, QR = 25 cm. Giá trị của cos Q bằng:",A,0
+ag2627-de12-cau10,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 10,chuong-5,bai-13,mcq,NB,0.25,Cho đường tròn (O; 10 cm) và dây CD không đi qua tâm. Độ dài dây CD có thể bằng:,B,0
+ag2627-de12-cau11,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 11,chuong-5,bai-16,mcq,TH,0.25,Cho hai đường tròn (O; 10 cm) và (O'; 4 cm). Nếu OO' = 6 cm thì vị trí tương đối của hai đường tròn là:,A,0
+ag2627-de12-cau12,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 12,chuong-5,bai-14,mcq,NB,0.25,"Trên đường tròn (O) lấy hai điểm A, B sao cho góc ở tâm ∠AOB = 75°. Số đo cung lớn AB bằng:",D,0
+ag2627-de12-cau13,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 13,chuong-2,bai-6,true_false,VD,1,Cho bất phương trình $4x - 8 < 2x + 2$. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de12-cau14,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 14,chuong-5,bai-15,true_false,VD,1,Cho đường tròn (O; 10 cm) và đường thẳng Δ. Gọi d là khoảng cách từ O đến Δ. Xét tính đúng sai của các khẳng định sau:,a Đ; b S; c Đ; d S,0
+ag2627-de12-cau15,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 15,chuong-3,bai-7,short_answer,NB,0.5,Tính giá trị biểu thức $A = \sqrt{100} - \sqrt{25} + \sqrt[3]{1000}$.,15,0
+ag2627-de12-cau16,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 16,chuong-3,bai-9,short_answer,TH,0.5,Rút gọn và tính giá trị biểu thức $B = \sqrt{2}(\sqrt{8} + \sqrt{18})$.,10,0
+ag2627-de12-cau17,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 17,chuong-4,bai-12,short_answer,VD,0.5,"Một người thả diều với sợi dây căng thẳng dài 65 m, dây diều hợp với phương ngang một góc 52°. Biết tay cầm diều cách mặt đất 1,2 m (hình vẽ). Tính độ cao của con diều so với mặt đất (làm tròn đến hàng phần mười).","52,4",1
+ag2627-de12-cau18,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Một vòi phun nước tự động quay được một góc 135° với tầm phun xa 8 m (hình vẽ). Tính diện tích thảm cỏ được tưới nước theo đơn vị m² (lấy π ≈ 3,14 và làm tròn đến hàng phần mười).","75,4",1
+ag2627-de12-bai01,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 1,chuong-2,bai-4,essay,NB,0.5,Giải phương trình: $(3x - 6)(5x + 10) = 0$.,"• Tách hai phương trình: 3x – 6 = 0 hoặc 5x + 10 = 0 (0,25đ).
+• Giải ra: x = 2 hoặc x = –2. Kết luận tập nghiệm S = {2; –2} (0,25đ).",0
+ag2627-de12-bai02,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 2,chuong-3,bai-9,essay,TH,0.5,"Rút gọn biểu thức $N = \frac{x - 4}{\sqrt{x} - 2} - \sqrt{4x}$ (với $x \geq 0, x \neq 4$), rồi tính giá trị của N khi $x = 25$.","$N=\frac{(\sqrt x-2)(\sqrt x+2)}{\sqrt x-2}-2\sqrt x=2-\sqrt x$. Tại $x=25$, $N=-3$.",0
+ag2627-de12-bai03,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 3,chuong-1,bai-3,essay,VD,1,Một công ty dùng 12 chiếc xe gồm hai loại: xe tải lớn chở được 5 tấn/chuyến và xe tải nhỏ chở được 3 tấn/chuyến để vận chuyển hết 46 tấn hàng (mỗi xe chỉ chở đúng 1 chuyến và chở đủ tải). Hỏi công ty đã sử dụng bao nhiêu xe mỗi loại?,"• Gọi x, y (xe) lần lượt là số xe tải lớn và xe tải nhỏ (x, y ∈ ℕ*) (0,2đ).
+• Lập hệ: x + y = 12 và 5x + 3y = 46 (0,3đ).
+• Giải hệ: x = 5, y = 7 (TMĐK) (0,35đ).
+• Kết luận: Có 5 xe tải lớn và 7 xe tải nhỏ (0,15đ).",0
+ag2627-de12-bai04,Đề ôn tập số 12 – Cuối HKI Toán 9 – An Giang 2026–2027,Bài 4,chuong-5,bai-15,essay,VD,1,"Cho đường tròn (O; 10 cm) có hai đường kính AB và CD vuông góc với nhau. Tiếp tuyến tại D của (O) cắt các tia CA, CB lần lượt tại E và F.
+a) (0,5 điểm) Chứng minh ΔCEF vuông cân tại C và tính độ dài đoạn thẳng EF.
+b) (0,5 điểm) Vẽ cung tròn AB tâm C, bán kính CA nằm bên trong đường tròn (O) (hình vẽ). Tính diện tích phần hình phẳng giới hạn bởi cung tròn AB vừa vẽ và nửa đường tròn ADB của (O) (phần tô đậm trên hình vẽ).","a) OA = OB = OC = 10 cm và CD ⊥ AB ⇒ ΔCAB vuông cân tại C ⇒ ∠ACB = 90° và ∠ACD = ∠BCD = 45°. Vì EF là tiếp tuyến tại D nên CD ⊥ EF. Trong ΔCEF có CD vừa là đường cao vừa là phân giác ⇒ ΔCEF cân tại C, lại có ∠ECF = 90° nên ΔCEF vuông cân tại C (0,3đ). CD là trung tuyến ứng với cạnh huyền EF ⇒ EF = 2CD = 2 · 20 = 40 (cm) (0,2đ).
+b) S_nửa(O) = 1/2 · π · 10² = 50π (cm²). Ta có CA = √(OC² + OA²) = 10√2 (cm), ∠ACB = 90° ⇒ S_quạt CAB = (π·(10√2)²·90)/360 = 50π (cm²); S_ΔCAB = 1/2 · (10√2)² = 100 (cm²) (0,3đ). Diện tích phần hình viên phân AB của (C) là S_vp = 50π – 100 (cm²). Vậy S_tô đậm = S_nửa(O) – S_vp = 50π – (50π – 100) = 100 (cm²) (0,2đ).",1
+ag2627-dc-mcq-01,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 1,chuong-2,bai-4,mcq,NB,0.25,Tất cả các nghiệm của phương trình $(x-5)(3x+6)=0$ là:,C,0
+ag2627-dc-mcq-02,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 2,chuong-2,bai-4,mcq,NB,0.25,Điều kiện xác định của phương trình $\frac{x+1}{x-7}-3=\frac{2}{x+4}$ là:,C,0
+ag2627-dc-mcq-03,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 3,chuong-2,bai-4,mcq,TH,0.25,Phương trình $\frac{3}{x-2}+1=\frac{x+4}{x-2}$ có:,D,0
+ag2627-dc-mcq-04,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 4,chuong-1,bai-1,mcq,NB,0.25,Phương trình nào sau đây là phương trình bậc nhất hai ẩn?,C,0
+ag2627-dc-mcq-05,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 5,chuong-1,bai-1,mcq,NB,0.25,Cặp số $(3;-1)$ là nghiệm của phương trình nào?,B,0
+ag2627-dc-mcq-06,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 6,chuong-1,bai-2,mcq,TH,0.25,Nghiệm của hệ $\begin{cases}2x+y=7\\x-y=2\end{cases}$ là:,A,0
+ag2627-dc-mcq-07,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 7,chuong-2,bai-5,mcq,NB,0.25,Cho $a<b$. Khẳng định nào luôn đúng?,C,0
+ag2627-dc-mcq-08,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 8,chuong-2,bai-6,mcq,NB,0.25,Bất phương trình nào là bất phương trình bậc nhất một ẩn?,B,0
+ag2627-dc-mcq-09,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 9,chuong-2,bai-6,mcq,TH,0.25,Nghiệm của bất phương trình $-4x+12\ge0$ là:,B,0
+ag2627-dc-mcq-10,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 10,chuong-2,bai-6,mcq,TH,0.25,Giá trị $x=-2$ là nghiệm của bất phương trình nào?,C,0
+ag2627-dc-mcq-11,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 11,chuong-3,bai-7,mcq,NB,0.25,Căn bậc hai số học của 81 là:,A,0
+ag2627-dc-mcq-12,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 12,chuong-3,bai-7,mcq,NB,0.25,Các căn bậc hai của 49 là:,C,0
+ag2627-dc-mcq-13,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 13,chuong-3,bai-10,mcq,NB,0.25,Giá trị của $\sqrt[3]{-64}$ là:,B,0
+ag2627-dc-mcq-14,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 14,chuong-3,bai-8,mcq,NB,0.25,Giá trị của $\sqrt{16\cdot25}$ là:,B,0
+ag2627-dc-mcq-15,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 15,chuong-3,bai-7,mcq,TH,0.25,Rút gọn $\sqrt{(3-\sqrt{10})^2}$ được:,B,0
+ag2627-dc-mcq-16,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 16,chuong-3,bai-7,mcq,NB,0.25,Điều kiện xác định của $\sqrt{2x-10}$ là:,A,0
+ag2627-dc-mcq-17,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 17,chuong-3,bai-10,mcq,NB,0.25,Căn thức $\sqrt[3]{x-7}$ xác định khi:,D,0
+ag2627-dc-mcq-18,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 18,chuong-3,bai-7,mcq,TH,0.25,"Với $x<0$, biểu thức $\sqrt{9x^2}-2x$ bằng:",C,0
+ag2627-dc-mcq-19,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 19,chuong-3,bai-9,mcq,TH,0.25,Trục căn thức ở mẫu của $\frac{6}{\sqrt3}$ được:,B,0
+ag2627-dc-mcq-20,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 20,chuong-3,bai-9,mcq,TH,0.25,Giá trị của $\sqrt{50}-3\sqrt8+\sqrt{18}$ là:,A,0
+ag2627-dc-mcq-21,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 21,chuong-4,bai-11,mcq,NB,0.25,"Tam giác $ABC$ vuông tại $A$, $AB=6$ cm, $AC=8$ cm, $BC=10$ cm. Giá trị $\sin B$ là:",B,1
+ag2627-dc-mcq-22,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 22,chuong-4,bai-12,mcq,TH,0.25,"Tam giác $DEF$ vuông tại $D$, $EF=12$ cm, $\widehat E=35^\circ$. Độ dài $DF$, làm tròn đến hàng phần mười, là:",A,1
+ag2627-dc-mcq-23,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 23,chuong-4,bai-12,mcq,TH,0.25,"Một chiếc thang dài 5 m tựa vào tường thẳng đứng, tạo với mặt đất góc $60^\circ$. Khoảng cách từ chân thang đến chân tường là:",A,1
+ag2627-dc-mcq-24,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 24,chuong-5,bai-16,mcq,NB,0.25,"Hai đường tròn $(O;5\text{ cm})$, $(O\prime;3\text{ cm})$ có $OO\prime=8$ cm. Vị trí tương đối là:",C,1
+ag2627-dc-mcq-25,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 25,chuong-5,bai-14,mcq,NB,0.25,Đường tròn $(O)$ có $\widehat{AOB}=110^\circ$. Số đo cung lớn $AB$ là:,B,1
+ag2627-dc-mcq-26,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 26,chuong-5,bai-15,mcq,NB,0.25,Đường thẳng $d$ tiếp xúc với $(O;R)$ tại $H$. Khẳng định đúng là:,C,1
+ag2627-dc-mcq-27,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 27,chuong-5,bai-15,mcq,TH,0.25,"Từ điểm $M$ ngoài $(O;4\text{ cm})$, kẻ hai tiếp tuyến $MA,MB$, có $\widehat{AMB}=60^\circ$. Độ dài $OM$ bằng:",C,1
+ag2627-dc-mcq-28,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 28,chuong-5,bai-14,mcq,TH,0.25,"Diện tích hình quạt bán kính 6 cm, góc ở tâm $120^\circ$ bằng:",B,1
+ag2627-dc-mcq-29,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 29,chuong-5,bai-14,mcq,TH,0.25,"Hình vành khuyên có bán kính ngoài 7 cm, bán kính trong 4 cm. Diện tích bằng:",C,1
+ag2627-dc-mcq-30,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),mcq – Câu 30,chuong-5,bai-14,mcq,TH,0.25,Độ dài cung $80^\circ$ của đường tròn bán kính 9 cm bằng:,A,1
+ag2627-dc-true_false-01,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 1,chuong-2,bai-4,true_false,VD,1,Cho phương trình $(2x-6)(x+4)=0$.,a Đ; b Đ; c S; d Đ,0
+ag2627-dc-true_false-02,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 2,chuong-2,bai-4,true_false,VD,1,Cho phương trình $\frac2{x-3}+\frac1{x+1}=\frac{3x-1}{(x-3)(x+1)}$.,a Đ; b Đ; c Đ; d Đ,0
+ag2627-dc-true_false-03,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 3,chuong-1,bai-2,true_false,VD,1,Cho hệ $\begin{cases}3x+2y=12\\x-2y=4\end{cases}$.,a Đ; b Đ; c Đ; d S,0
+ag2627-dc-true_false-04,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 4,chuong-1,bai-3,true_false,VD,1,"An mua 5 quyển vở A và 3 quyển vở B hết 69 nghìn đồng. Bình mua 3 quyển A và 4 quyển B hết 59 nghìn đồng. Gọi $x,y>0$ là giá mỗi quyển A,B (nghìn đồng).",a Đ; b Đ; c Đ; d S,0
+ag2627-dc-true_false-05,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 5,chuong-2,bai-5,true_false,VD,1,Cho $a>b$.,a Đ; b S; c Đ; d Đ,0
+ag2627-dc-true_false-06,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 6,chuong-2,bai-6,true_false,VD,1,Cho bất phương trình $3x-9<6$.,a Đ; b Đ; c Đ; d S,0
+ag2627-dc-true_false-07,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 7,chuong-2,bai-6,true_false,VD,1,Cho bất phương trình $5-2x\le11$.,a Đ; b S; c Đ; d Đ,0
+ag2627-dc-true_false-08,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 8,chuong-2,bai-6,true_false,VD,1,"Một chuyến xe được phép chở tổng khối lượng tài xế và hàng tối đa 3500 kg. Tài xế nặng 70 kg, mỗi thùng hàng nặng 45 kg; gọi $x$ là số thùng.",a Đ; b Đ; c Đ; d S,0
+ag2627-dc-true_false-09,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 9,chuong-3,bai-7,true_false,VD,1,Xét các khẳng định về căn bậc hai:,a Đ; b S; c Đ; d S,0
+ag2627-dc-true_false-10,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 10,chuong-3,bai-10,true_false,VD,1,Cho $A=\sqrt[3]{125}$ và $B=\sqrt[3]{-27}$.,a Đ; b Đ; c S; d Đ,0
+ag2627-dc-true_false-11,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 11,chuong-3,bai-7,true_false,VD,1,Cho $P=\sqrt{6-3x}+\sqrt[3]{x+2}$.,a Đ; b Đ; c S; d Đ,0
+ag2627-dc-true_false-12,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 12,chuong-3,bai-8,true_false,VD,1,Cho $M=\sqrt{18}\sqrt8-\frac{\sqrt{75}}{\sqrt3}$.,a Đ; b Đ; c Đ; d S,0
+ag2627-dc-true_false-13,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 13,chuong-3,bai-7,true_false,VD,1,Cho $K=\sqrt{(x-4)^2}+2x$ với $x<4$.,a Đ; b Đ; c S; d Đ,0
+ag2627-dc-true_false-14,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 14,chuong-3,bai-9,true_false,VD,1,"Cho $Q=\frac{\sqrt x}{\sqrt x-2}-\frac2{\sqrt x-2}$, $x\ge0,x\ne4$.",a Đ; b Đ; c S; d Đ,0
+ag2627-dc-true_false-15,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 15,chuong-4,bai-11,true_false,VD,1,"Tam giác $MNP$ vuông tại $M$, $MN=5$ cm, $MP=12$ cm.",a Đ; b Đ; c S; d Đ,1
+ag2627-dc-true_false-16,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 16,chuong-4,bai-12,true_false,VD,1,"Cột cờ $AB$ vuông góc mặt đất, bóng $AC=10$ m; tia nắng $BC$ tạo với mặt đất góc $42^\circ$.",a Đ; b Đ; c Đ; d S,1
+ag2627-dc-true_false-17,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 17,chuong-5,bai-16,true_false,VD,1,Cho hai đường tròn $(O;6\text{ cm})$ và $(I;4\text{ cm})$.,a Đ; b Đ; c S; d Đ,1
+ag2627-dc-true_false-18,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 18,chuong-5,bai-15,true_false,VD,1,"Cho $(O;3\text{ cm})$, $OA=5$ cm; $AB$ là tiếp tuyến tại $B$.",a Đ; b Đ; c Đ; d S,1
+ag2627-dc-true_false-19,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 19,chuong-5,bai-15,true_false,VD,1,"Từ $P$ ngoài $(O;5\text{ cm})$, $OP=10$ cm, kẻ hai tiếp tuyến $PA,PB$.",a Đ; b Đ; c Đ; d S,1
+ag2627-dc-true_false-20,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),true_false – Câu 20,chuong-5,bai-14,true_false,VD,1,"Lối đi hình vành khuyên có $R=5$ m, $r=3$ m. Một phần lối đi ứng với góc ở tâm $90^\circ$ được lát xanh.",a Đ; b Đ; c Đ; d S,1
+ag2627-dc-short_answer-01,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 1,chuong-2,bai-4,short_answer,NB,0.5,Tính tổng các nghiệm của $(x-7)(2x+5)=0$ (ghi dạng số thập phân).,"4,5",0
+ag2627-dc-short_answer-02,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 2,chuong-2,bai-4,short_answer,TH,0.5,Giải phương trình $\frac{2x-1}{x+2}=3$.,-7,0
+ag2627-dc-short_answer-03,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 3,chuong-1,bai-2,short_answer,TH,0.5,Hệ $\begin{cases}3x-y=5\\2x+3y=18\end{cases}$ có nghiệm $(x_0;y_0)$. Tính $x_0+y_0$.,7,0
+ag2627-dc-short_answer-04,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 4,chuong-1,bai-3,short_answer,VD,0.5,"Hai số tự nhiên có tổng 58, hiệu giữa số lớn và số bé là 14. Tìm số lớn.",36,0
+ag2627-dc-short_answer-05,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 5,chuong-2,bai-6,short_answer,NB,0.5,Tìm số nguyên nhỏ nhất thỏa $4x-11>5$.,5,0
+ag2627-dc-short_answer-06,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 6,chuong-2,bai-6,short_answer,TH,0.5,Có bao nhiêu số nguyên dương thỏa $3(x-2)+5\le14$?,5,0
+ag2627-dc-short_answer-07,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 7,chuong-2,bai-6,short_answer,TH,0.5,Tìm số nguyên lớn nhất thỏa $\frac{2x-1}{3}<3$.,4,0
+ag2627-dc-short_answer-08,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 8,chuong-2,bai-6,short_answer,VD,0.5,"Bài kiểm tra 25 câu, đúng được 4 điểm, sai bị trừ 1 điểm, không bỏ trống. Muốn đạt ít nhất 75 điểm cần đúng tối thiểu bao nhiêu câu?",20,0
+ag2627-dc-short_answer-09,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 9,chuong-3,bai-7,short_answer,NB,0.5,Tính $A=\sqrt{121}-\sqrt[3]{-27}+\sqrt{16}$.,18,0
+ag2627-dc-short_answer-10,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 10,chuong-3,bai-9,short_answer,TH,0.5,Tính $B=(\sqrt{12}+\sqrt{27}-\sqrt{48})\sqrt3$.,3,0
+ag2627-dc-short_answer-11,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 11,chuong-3,bai-7,short_answer,TH,0.5,Tính $C=\sqrt{(\sqrt7-3)^2}+\sqrt{(\sqrt7+2)^2}$.,5,0
+ag2627-dc-short_answer-12,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 12,chuong-3,bai-7,short_answer,TH,0.5,Tìm $x$ thỏa $\sqrt{3x+1}=4$.,5,0
+ag2627-dc-short_answer-13,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 13,chuong-3,bai-9,short_answer,VD,0.5,Tính $D=\frac4{\sqrt5-1}-\sqrt5$.,1,0
+ag2627-dc-short_answer-14,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 14,chuong-4,bai-12,short_answer,TH,0.5,"Dây neo dài 10 m buộc từ đỉnh cột xuống mặt đất, tạo với mặt đất góc $55^\circ$. Tính chiều cao cột (m), làm tròn đến hàng phần mười.","8,2",1
+ag2627-dc-short_answer-15,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 15,chuong-4,bai-12,short_answer,VD,0.5,"Từ tàu trên mặt biển, nhìn đỉnh hải đăng cao 45 m với góc nâng $28^\circ$. Tính khoảng cách ngang từ tàu tới chân hải đăng (m), làm tròn đến hàng đơn vị; bỏ qua chiều cao mắt.",85,1
+ag2627-dc-short_answer-16,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 16,chuong-5,bai-13,short_answer,TH,0.5,Đường tròn bán kính 10 cm có dây $AB$ cách tâm 6 cm. Tính độ dài $AB$ (cm).,16,1
+ag2627-dc-short_answer-17,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 17,chuong-5,bai-15,short_answer,TH,0.5,"Từ $C$ ngoài đường tròn bán kính 6 cm, kẻ hai tiếp tuyến $CA,CB$ với $\widehat{ACB}=60^\circ$. Tính $CA$ (cm), làm tròn đến hàng phần mười.","10,4",1
+ag2627-dc-short_answer-18,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 18,chuong-5,bai-14,short_answer,VD,0.5,"Quạt giấy là hình quạt bán kính 20 cm, góc ở tâm $150^\circ$. Tính độ dài viền cung ngoài (cm), lấy $\pi=3,14$, làm tròn đến hàng phần mười.","52,3",1
+ag2627-dc-short_answer-19,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 19,chuong-5,bai-14,short_answer,VD,0.5,"Đĩa CD là hình vành khuyên có bán kính ngoài 6 cm, trong 1,5 cm. Tính diện tích (cm²), lấy $\pi=3,14$, làm tròn đến hàng phần mười.","106,0",1
+ag2627-dc-short_answer-20,Nội dung ôn tập học kỳ I Toán 9 – 2026–2027 (tài liệu thầy cung cấp),short_answer – Câu 20,chuong-5,bai-14,short_answer,VD,0.5,"Bánh pizza đường kính 30 cm chia đều thành 6 miếng. Tính diện tích một miếng (cm²), lấy $\pi=3,14$, làm tròn đến hàng phần mười.","117,8",1
