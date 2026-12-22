@@ -869,8 +869,14 @@ export async function getExamRoomByCode(roomCode: string): Promise<OnlineExamRoo
   const safeCode = normalizeRoomCode(roomCode);
   if (safeCode.length !== 6) return null;
   const path = `examRooms/${safeCode}`;
+  const roomRef = doc(db, 'examRooms', safeCode);
   try {
-    const snap = await getDoc(doc(db, 'examRooms', safeCode));
+    let snap;
+    try {
+      snap = await getDocFromServer(roomRef);
+    } catch {
+      snap = await getDoc(roomRef);
+    }
     if (!snap.exists()) return null;
     return mapRoomDoc(safeCode, snap.data() as Record<string, unknown>);
   } catch (error) {

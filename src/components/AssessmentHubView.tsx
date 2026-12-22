@@ -7,8 +7,9 @@ import {
   StudentInfo,
 } from '../types/math';
 import { PracticeView } from './PracticeView';
-const ExamGeneratorModal = React.lazy(() =>
-  import('./ExamGeneratorModal').then(m => ({default: m.ExamGeneratorModal}))
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+const ExamGeneratorModal = lazyWithRetry(() =>
+  import('./ExamGeneratorModal').then((m) => ({ default: m.ExamGeneratorModal }))
 );
 import { OnlineExamLobby } from './OnlineExamLobby';
 import { FormulaHandbookModal } from './FormulaHandbookModal';

@@ -227,6 +227,7 @@
         "defaultPoints": { "type": "number" },
         "sourceTitle": { "type": "string", "maxLength": 240 },
         "sourceUrl": { "type": "string", "maxLength": 600 },
+        "illustration733": { "type": "string", "maxLength": 120000 },
         "status": { "type": "string", "enum": ["published"] },
         "createdAt": { "type": "string", "format": "date-time" }
       },

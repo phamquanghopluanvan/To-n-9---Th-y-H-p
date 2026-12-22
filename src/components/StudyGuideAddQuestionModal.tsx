@@ -4,6 +4,7 @@ import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
 import { useQuestionBank } from '../services/questionBankStore';
 import { Difficulty, Question, QuestionType, TrueFalseStatement } from '../types/math';
 import { MathView } from './MathView';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 import { DraftStatusBar } from './DraftStatusBar';
 import { useDraftGuard } from '../contexts/DraftGuardContext';
 import {
@@ -516,7 +517,7 @@ export const StudyGuideAddQuestionModal: React.FC<StudyGuideAddQuestionModalProp
   const chapterMetaMap = useMemo(() => {
     const map = new Map<string, string>();
     TOAN_9_CHAPTERS.forEach((c) => {
-      map.set(c.id, c.term === 'chuyende' ? c.title : `Chương ${c.number}: ${c.title}`);
+      map.set(c.id, formatChapterDisplayTitle(c));
     });
     return map;
   }, []);
@@ -525,7 +526,7 @@ export const StudyGuideAddQuestionModal: React.FC<StudyGuideAddQuestionModalProp
     const map = new Map<string, string>();
     TOAN_9_CHAPTERS.forEach((c) => {
       c.lessons.forEach((l) => {
-        map.set(`${c.id}::${l.id}`, `Bài ${l.number}: ${l.title}`);
+        map.set(`${c.id}::${l.id}`, formatLessonDisplayTitle(l));
       });
     });
     return map;
@@ -570,7 +571,7 @@ export const StudyGuideAddQuestionModal: React.FC<StudyGuideAddQuestionModalProp
       chap.lessons.forEach((lesson) => {
         list.push({
           value: lesson.id,
-          label: `Bài ${lesson.number}: ${lesson.title}`,
+          label: formatLessonDisplayTitle(lesson),
           groupLabel: showGroupHeaders ? chapLabel : undefined,
           count: countMap.get(lesson.id) || 0,
         });

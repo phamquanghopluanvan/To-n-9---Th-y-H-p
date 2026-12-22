@@ -21,6 +21,7 @@ import {
   fetchRoomParticipants,
   formatOnlineExamError,
   getEffectiveRoomStatus,
+  normalizeRoomCode,
   reopenOnlineExamRoom,
   startOnlineExamRoom,
   subscribeMyExamRooms,
@@ -371,17 +372,40 @@ export const OnlineExamTeacherPanel: React.FC<OnlineExamTeacherPanelProps> = ({
     );
   }, [managedClasses, classrooms]);
 
+  const buildShareableRoomUrl = (roomCode: string): string => {
+    const cleanCode = normalizeRoomCode(roomCode);
+    const { origin, pathname } = window.location;
+    // AI Studio dev preview URL (ais-dev-*) is only accessible to the developer session.
+    // Rewrite to the public shared host (ais-pre-*) so students can open the link directly.
+    const publicOrigin = origin.replace(/^(https?:\/\/)ais-dev-/i, '$1ais-pre-');
+    const cleanPath = pathname && pathname !== '/' ? pathname : '/';
+    return `${publicOrigin}${cleanPath}?room=${cleanCode}`;
+  };
+
   const handleCopy = async (roomCode: string, kind: 'code' | 'link') => {
-    const text =
-      kind === 'code'
-        ? roomCode
-        : `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+    const text = kind === 'code' ? roomCode : buildShareableRoomUrl(roomCode);
+    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
       setCopiedState({ roomCode, kind });
       setTimeout(() => setCopiedState(null), 2200);
-    } catch {
-      // ignore clipboard errors gracefully
     }
   };
 

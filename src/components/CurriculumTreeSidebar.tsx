@@ -327,7 +327,7 @@ export const CurriculumTreeSidebar: React.FC<CurriculumTreeSidebarProps> = ({
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span
-                            className={`w-5 h-5 rounded-md text-[10px] font-extrabold flex items-center justify-center shrink-0 ${
+                            className={`min-w-[26px] h-5 px-1 rounded-md text-[9.5px] font-extrabold flex items-center justify-center shrink-0 ${
                               isLessonActive
                                 ? 'bg-white/20 text-white'
                                 : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200'

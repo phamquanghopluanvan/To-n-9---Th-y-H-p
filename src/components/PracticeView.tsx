@@ -2,6 +2,11 @@ import { preferDistinct42 } from '../data/questionsBank';
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { useQuestionBank } from '../services/questionBankStore';
 import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
+import {
+  formatChapterDisplayTitle,
+  formatLessonDisplayTitle,
+  formatLessonShortTitle,
+} from '../utils/lessonFormat';
 import { Question, Difficulty } from '../types/math';
 import { MathView } from './MathView';
 import { QuestionImagesBlock } from './QuestionImagesBlock';
@@ -714,8 +719,8 @@ const PracticeSession: React.FC<PracticeViewProps & {storageKey: string}> = ({
           </span>
           <span className="text-xs font-extrabold text-blue-900 block truncate max-w-[180px]">
             {scopeMode === 'lesson' && currentLesson
-              ? `Bài ${currentLesson.number}: ${currentLesson.title}`
-              : `Chương ${currentChapter.number}: ${currentChapter.title}`}
+              ? formatLessonDisplayTitle(currentLesson)
+              : formatChapterDisplayTitle(currentChapter)}
           </span>
         </div>
       </div>
@@ -751,13 +756,13 @@ const PracticeSession: React.FC<PracticeViewProps & {storageKey: string}> = ({
                 <span className="text-slate-400">Tự luyện</span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
                 <span className="text-blue-900 font-bold">
-                  Chương {currentChapter.number}: {currentChapter.title}
+                  {formatChapterDisplayTitle(currentChapter)}
                 </span>
                 {scopeMode === 'lesson' && currentLesson && (
                   <>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
                     <span className="text-blue-700 font-extrabold bg-blue-50 px-2 py-0.5 rounded-md">
-                      Bài {currentLesson.number}: {currentLesson.title}
+                      {formatLessonDisplayTitle(currentLesson)}
                     </span>
                   </>
                 )}
@@ -853,7 +858,7 @@ const PracticeSession: React.FC<PracticeViewProps & {storageKey: string}> = ({
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    Cả chương {currentChapter.number}
+                    Cả {currentChapter.term === 'chuyende' ? 'mục thực hành' : `chương ${currentChapter.number}`}
                   </button>
                   <button
                     onClick={() => { if (scopeMode !== 'lesson' && mayReplace()) setScopeMode('lesson'); }}
@@ -863,7 +868,7 @@ const PracticeSession: React.FC<PracticeViewProps & {storageKey: string}> = ({
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    Chỉ Bài {currentLesson.number}
+                    Chỉ {formatLessonShortTitle(currentLesson)}
                   </button>
                 </div>
               )}

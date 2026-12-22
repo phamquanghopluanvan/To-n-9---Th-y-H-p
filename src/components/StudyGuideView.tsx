@@ -18,6 +18,7 @@ import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
 import { useQuestionBank } from '../services/questionBankStore';
 import { useAuth } from '../contexts/AuthContext';
 import { SYSTEM_BRAND_NAME } from '../utils/branding';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 import {
   MixedExamRoomDraft,
   Question,
@@ -529,14 +530,16 @@ export const StudyGuideView: React.FC<StudyGuideViewProps> = ({ onPushToOnlineRo
       const chosenLessons = chap.lessons.filter((l) => selectedLessonIds.includes(l.id));
       const effectiveLessons = chosenLessons.length > 0 ? chosenLessons : chap.lessons.slice(0, 1);
       const lessonSet = new Set(effectiveLessons.map((l) => l.id));
+      const chapPrefix = chap.term === 'chuyende' ? chap.title : `Chương ${chap.number}`;
+      const singleLesson = effectiveLessons[0];
       const label =
         effectiveLessons.length === 1
-          ? `Chương ${chap.number} · Bài ${effectiveLessons[0].number}: ${effectiveLessons[0].title}`
-          : `Chương ${chap.number}: ${chap.title} (${effectiveLessons.length} bài học)`;
+          ? `${chapPrefix} · ${formatLessonDisplayTitle(singleLesson)}`
+          : `${formatChapterDisplayTitle(chap)} (${effectiveLessons.length} bài học)`;
       const title =
         effectiveLessons.length === 1
-          ? `ĐỀ CƯƠNG ÔN TẬP BÀI ${effectiveLessons[0].number}: ${effectiveLessons[0].title.toUpperCase()}`
-          : `ĐỀ CƯƠNG ÔN TẬP CHƯƠNG ${chap.number} (${effectiveLessons.length} BÀI) – TOÁN 9`;
+          ? `ĐỀ CƯƠNG ÔN TẬP ${formatLessonDisplayTitle(singleLesson).toUpperCase()}`
+          : `ĐỀ CƯƠNG ÔN TẬP ${chapPrefix.toUpperCase()} (${effectiveLessons.length} BÀI) – TOÁN 9`;
       return {
         activeChapters: [chap],
         activeLessonSet: lessonSet,
@@ -592,10 +595,12 @@ export const StudyGuideView: React.FC<StudyGuideViewProps> = ({ onPushToOnlineRo
       const usedDiagramsInChapter = new Set<string>();
       chap.lessons.forEach((lesson) => {
         if (!activeLessonSet.has(lesson.id)) return;
-        const isEndReview = lesson.id.startsWith('bai-cuoi-chuong') || lesson.id === 'cd-on-tap';
-        const lessonLabel = isEndReview
-          ? lesson.title
-          : `Bài ${lesson.number}: ${lesson.title}`;
+        const isEndReview =
+          lesson.id.startsWith('bai-cuoi-chuong') ||
+          lesson.id.startsWith('luyen-tap-chung') ||
+          lesson.id === 'on-tap-cuoi-nam' ||
+          lesson.id === 'cd-on-tap';
+        const lessonLabel = formatLessonDisplayTitle(lesson);
 
         // Pull concise structured theory takeaways (prefer theorySections bulletPoints, fallback to proTips)
         const sectionBullets = (lesson.theorySections || []).flatMap(
@@ -1011,8 +1016,14 @@ export const StudyGuideView: React.FC<StudyGuideViewProps> = ({ onPushToOnlineRo
                         className="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                       />
                       <span className="leading-snug">
-                        <strong className="font-semibold">Bài {lesson.number}:</strong>{' '}
-                        {lesson.title}
+                        {typeof lesson.number === 'number' ? (
+                          <>
+                            <strong className="font-semibold">Bài {lesson.number}:</strong>{' '}
+                            {lesson.title}
+                          </>
+                        ) : (
+                          <strong className="font-semibold">{lesson.title}</strong>
+                        )}
                       </span>
                     </label>
                   );

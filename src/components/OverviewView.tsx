@@ -3,8 +3,9 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
 import { ExamSubmission, StudentInfo } from '../types/math';
 import { CloudExamRecord, normalizeClassName, useAuth } from '../contexts/AuthContext';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
 // V06: only teacher statistics require the live question bank on this page.
-const BankStat = React.lazy(async () => {
+const BankStat = lazyWithRetry(async () => {
   const { useQuestionBank } = await import('../services/questionBankStore');
   function Count({detail = false}: {detail?: boolean}) {
     const {allQuestions, customQuestions} = useQuestionBank();

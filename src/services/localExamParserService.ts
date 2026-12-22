@@ -1,7 +1,6 @@
 import JSZip from 'jszip';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Difficulty, Question, QuestionImage, QuestionType, TrueFalseStatement } from '../types/math';
+import { loadPdfJs } from '../utils/pdfjsLoader';
 import {
   decodeWordMediaEntry,
   mapSymbolFontText,
@@ -12,10 +11,6 @@ import {
   normalizeOmmlLookupKey,
   registerPreservedOleAsset,
 } from './docxFormulaPreservation';
-
-if (typeof pdfjsWorker === 'string' && pdfjsWorker) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
-}
 
 export interface LocalRunStyle {
   start: number;
@@ -1982,6 +1977,7 @@ export async function parsePdfToLinesLocally(
   fromPage?: number,
   toPage?: number
 ): Promise<ParsedLine[]> {
+  const pdfjsLib = await loadPdfJs();
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(arrayBuffer),
     useSystemFonts: true,
@@ -2026,7 +2022,7 @@ export async function parsePdfToLinesLocally(
         const opList = await page.getOperatorList();
         const OPS = pdfjsLib.OPS;
         const hasPaintImage = opList.fnArray.some(
-          (fn) => fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject
+          (fn: number) => fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject
         );
         if (hasPaintImage) {
           // Render at lightweight scale so page.objs resolves all image buffers cleanly

@@ -104,6 +104,47 @@ export function getTopicMeta(topicId: GameTopicId): GameTopicMeta {
   return GAME_TOPICS.find((t) => t.id === topicId) || GAME_TOPICS[0];
 }
 
+const LUYEN_TAP_CHUNG_COVERED_LESSONS: Record<string, string[]> = {
+  'luyen-tap-chung-1-1': ['bai-1', 'bai-2'],
+  'luyen-tap-chung-2-1': ['bai-4', 'bai-5'],
+  'luyen-tap-chung-3-1': ['bai-7', 'bai-8'],
+  'luyen-tap-chung-3-2': ['bai-9', 'bai-10'],
+  'luyen-tap-chung-4-1': ['bai-11', 'bai-12'],
+  'luyen-tap-chung-5-1': ['bai-13', 'bai-14', 'bai-15'],
+  'luyen-tap-chung-5-2': ['bai-16', 'bai-17'],
+  'luyen-tap-chung-6-1': ['bai-18', 'bai-19'],
+  'luyen-tap-chung-6-2': ['bai-20', 'bai-21'],
+  'luyen-tap-chung-7-1': ['bai-22', 'bai-23'],
+  'luyen-tap-chung-8-1': ['bai-25', 'bai-26'],
+  'luyen-tap-chung-9-1': ['bai-27', 'bai-28'],
+  'luyen-tap-chung-9-2': ['bai-29', 'bai-30'],
+  'luyen-tap-chung-10-1': ['bai-31', 'bai-32'],
+};
+
+function isChapterSummaryLesson(lessonId: string): boolean {
+  return lessonId.startsWith('bai-cuoi-chuong') || lessonId === 'on-tap-cuoi-nam';
+}
+
+function doesLessonMatchFilter(
+  candidateLessonId: string | undefined,
+  targetLessonId: string
+): boolean {
+  if (!candidateLessonId) return false;
+  if (candidateLessonId === targetLessonId) return true;
+  const covered = LUYEN_TAP_CHUNG_COVERED_LESSONS[targetLessonId];
+  return Boolean(covered && covered.includes(candidateLessonId));
+}
+
+function formatGameTagLabel(
+  chapNumber: number | string,
+  lesson: { id: string; number: number | string }
+): string {
+  if (isChapterSummaryLesson(lesson.id)) return `Ôn tập Ch.${chapNumber}`;
+  if (lesson.id.startsWith('luyen-tap-chung')) return `LTC · Ch.${chapNumber}`;
+  if (typeof lesson.number === 'number') return `Bài ${lesson.number} · Ch.${chapNumber}`;
+  return `${lesson.number} · Ch.${chapNumber}`;
+}
+
 export function getChapterLessons(chapterId: string): GameLessonMeta[] {
   const chap = TOAN_9_CHAPTERS.find((c) => c.id === chapterId);
   if (!chap) return [];
@@ -112,9 +153,17 @@ export function getChapterLessons(chapterId: string): GameLessonMeta[] {
   for (const lesson of chap.lessons) {
     if (seen.has(lesson.id)) continue;
     seen.add(lesson.id);
-    const isEnd = lesson.id.startsWith('bai-cuoi-chuong');
-    const shortLabel = isEnd ? `Ôn tập Ch.${chap.number}` : `Bài ${lesson.number}`;
-    const label = isEnd ? lesson.title : `Bài ${lesson.number}: ${lesson.title}`;
+    const isEnd = isChapterSummaryLesson(lesson.id);
+    const isLtc = lesson.id.startsWith('luyen-tap-chung');
+    const shortLabel = isEnd
+      ? `Ôn tập Ch.${chap.number}`
+      : isLtc
+      ? `LTC Ch.${chap.number}`
+      : typeof lesson.number === 'number'
+      ? `Bài ${lesson.number}`
+      : String(lesson.number);
+    const label =
+      typeof lesson.number === 'number' ? `Bài ${lesson.number}: ${lesson.title}` : lesson.title;
     list.push({
       id: lesson.id,
       chapterId: chap.id,
@@ -146,7 +195,11 @@ export function getScopeDisplayInfo(
 }
 
 function matchesLessonByKeywords(text: string, lessonId: string): boolean {
-  if (lessonId.startsWith('bai-cuoi-chuong')) return true;
+  if (isChapterSummaryLesson(lessonId)) return true;
+  const covered = LUYEN_TAP_CHUNG_COVERED_LESSONS[lessonId];
+  if (covered) {
+    return covered.some((id) => matchesLessonByKeywords(text, id));
+  }
   const lower = text.toLowerCase();
   switch (lessonId) {
     case 'bai-1':
@@ -245,8 +298,7 @@ export function buildSpeedQuizPool(topicId: GameTopicId, lessonId?: string | nul
   TOAN_9_CHAPTERS.forEach((c) => {
     chapterMap.set(c.id, `Chương ${c.number}`);
     c.lessons.forEach((l) => {
-      const lbl = l.id.startsWith('bai-cuoi-chuong') ? `Ôn tập Ch.${c.number}` : `Bài ${l.number} · Ch.${c.number}`;
-      lessonLabelMap.set(l.id, lbl);
+      lessonLabelMap.set(l.id, formatGameTagLabel(c.number, l));
     });
   });
 
@@ -275,11 +327,13 @@ export function buildSpeedQuizPool(topicId: GameTopicId, lessonId?: string | nul
     explanation: q.explanation,
   });
 
-  if (lessonId && meta.group === 'chapter' && !lessonId.startsWith('bai-cuoi-chuong')) {
+  if (lessonId && meta.group === 'chapter' && !isChapterSummaryLesson(lessonId)) {
     const exactBank = bank.filter(
-      (q) => q.lessonId === lessonId || (!q.lessonId && matchesLessonByKeywords(`${q.prompt} ${q.explanation}`, lessonId))
+      (q) =>
+        doesLessonMatchFilter(q.lessonId, lessonId) ||
+        (!q.lessonId && matchesLessonByKeywords(`${q.prompt} ${q.explanation}`, lessonId))
     );
-    const exactExtra = extraInChapter.filter((q) => q.lessonId === lessonId);
+    const exactExtra = extraInChapter.filter((q) => doesLessonMatchFilter(q.lessonId, lessonId));
     const primary = shuffle([...exactBank.map(toQuizItem), ...exactExtra.map(mapExtra)]);
     if (primary.length >= 6) return primary;
 
@@ -320,7 +374,7 @@ export function buildMemoryPairs(
 
   const extractedLesson: MemoryPair[] = [];
   const extractedChapter: MemoryPair[] = [];
-  const filterByLesson = Boolean(lessonId && meta.group === 'chapter' && !lessonId.startsWith('bai-cuoi-chuong'));
+  const filterByLesson = Boolean(lessonId && meta.group === 'chapter' && !isChapterSummaryLesson(lessonId));
 
   TOAN_9_CHAPTERS.forEach((chap) => {
     if (!allowed.has(chap.id)) return;
@@ -331,14 +385,14 @@ export function buildMemoryPairs(
             id: `${chap.id}-${lesson.id}-f${idx}`,
             chapterId: chap.id,
             lessonId: lesson.id,
-            chapterLabel: lesson.id.startsWith('bai-cuoi-chuong')
+            chapterLabel: isChapterSummaryLesson(lesson.id)
               ? `Chương ${chap.number}`
-              : `Bài ${lesson.number} · Ch.${chap.number}`,
+              : formatGameTagLabel(chap.number, lesson),
             leftText: kf.name,
             rightMath: kf.formula,
             rightIsRawMath: true,
           };
-          if (filterByLesson && lesson.id === lessonId) {
+          if (filterByLesson && doesLessonMatchFilter(lesson.id, lessonId!)) {
             extractedLesson.push(item);
           } else {
             extractedChapter.push(item);
@@ -349,10 +403,12 @@ export function buildMemoryPairs(
   });
 
   const curatedLesson = filterByLesson
-    ? CURATED_MEMORY_PAIRS.filter((p) => allowed.has(p.chapterId) && p.lessonId === lessonId)
+    ? CURATED_MEMORY_PAIRS.filter(
+        (p) => allowed.has(p.chapterId) && doesLessonMatchFilter(p.lessonId, lessonId!)
+      )
     : [];
   const curatedChapter = CURATED_MEMORY_PAIRS.filter(
-    (p) => allowed.has(p.chapterId) && (!filterByLesson || p.lessonId !== lessonId)
+    (p) => allowed.has(p.chapterId) && (!filterByLesson || !doesLessonMatchFilter(p.lessonId, lessonId!))
   );
 
   const dedupe = (items: MemoryPair[], seen: Set<string>): MemoryPair[] => {
@@ -398,14 +454,11 @@ export function buildTrueFalsePool(topicId: GameTopicId, lessonId?: string | nul
   TOAN_9_CHAPTERS.forEach((c) => {
     chapterMap.set(c.id, `Chương ${c.number}`);
     c.lessons.forEach((l) => {
-      lessonLabelMap.set(
-        l.id,
-        l.id.startsWith('bai-cuoi-chuong') ? `Ôn tập Ch.${c.number}` : `Bài ${l.number} · Ch.${c.number}`
-      );
+      lessonLabelMap.set(l.id, formatGameTagLabel(c.number, l));
     });
   });
 
-  const filterByLesson = Boolean(lessonId && meta.group === 'chapter' && !lessonId.startsWith('bai-cuoi-chuong'));
+  const filterByLesson = Boolean(lessonId && meta.group === 'chapter' && !isChapterSummaryLesson(lessonId));
 
   const primaryBank: TrueFalseCardItem[] = [];
   const secondaryBank: TrueFalseCardItem[] = [];
@@ -414,7 +467,8 @@ export function buildTrueFalsePool(topicId: GameTopicId, lessonId?: string | nul
     .forEach((q) => {
       const isLessonMatch =
         filterByLesson &&
-        (q.lessonId === lessonId || (!q.lessonId && matchesLessonByKeywords(`${q.prompt} ${q.explanation}`, lessonId!)));
+        (doesLessonMatchFilter(q.lessonId, lessonId!) ||
+          (!q.lessonId && matchesLessonByKeywords(`${q.prompt} ${q.explanation}`, lessonId!)));
       q.tfStatements?.forEach((st) => {
         const card: TrueFalseCardItem = {
           id: `${q.id}-${st.id}`,
@@ -433,10 +487,12 @@ export function buildTrueFalsePool(topicId: GameTopicId, lessonId?: string | nul
     });
 
   const primaryCurated = filterByLesson
-    ? CURATED_TF_CARDS.filter((c) => allowed.has(c.chapterId) && c.lessonId === lessonId)
+    ? CURATED_TF_CARDS.filter(
+        (c) => allowed.has(c.chapterId) && doesLessonMatchFilter(c.lessonId, lessonId!)
+      )
     : [];
   const secondaryCurated = CURATED_TF_CARDS.filter(
-    (c) => allowed.has(c.chapterId) && (!filterByLesson || c.lessonId !== lessonId)
+    (c) => allowed.has(c.chapterId) && (!filterByLesson || !doesLessonMatchFilter(c.lessonId, lessonId!))
   );
 
   if (filterByLesson) {

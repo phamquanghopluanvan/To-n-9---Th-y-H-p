@@ -8,11 +8,13 @@ import {
   MatrixLevelMode,
   MatrixQuestionAssignment,
   MatrixShortageItem,
+  MatrixTfCountMode,
   Question,
   QuestionType,
 } from '../types/math';
 import { seededRandom, shuffleArray } from './storageService';
 import { normalizeClientAiErrorMessage } from '../utils/aiError';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 
 export const DIFFICULTIES: Difficulty[] = ['NB', 'TH', 'VD', 'VDC'];
 export const DIFFICULTIES_3_LEVELS: Difficulty[] = ['NB', 'TH', 'VD'];
@@ -288,6 +290,168 @@ export const LESSON_SPEC_OBJECTIVES: Record<string, string> = {
     'Hiểu: Tính diện tích mặt cầu, thể tích hình cầu khi biết bán kính R hoặc đường kính d.',
     'Vận dụng: Giải bài toán thực tiễn ghép khối trụ/nón/cầu hoặc đo mực nước dâng khi thả vật thể.',
   ].join('\n'),
+  'luyen-tap-chung-1-1': [
+    'Biết: Nhắc lại điều kiện cặp số là nghiệm và hai phương pháp thế, cộng đại số.',
+    'Hiểu: Giải thành thạo phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn.',
+    'Vận dụng: Biện luận tham số m và giải hệ quy về bậc nhất hai ẩn bằng đặt ẩn phụ.',
+  ].join('\n'),
+  'bai-cuoi-chuong-1': [
+    'Biết: Hệ thống hóa kiến thức phương trình và hệ hai phương trình bậc nhất hai ẩn.',
+    'Hiểu: Giải hệ phương trình và thiết lập hệ từ bài toán thực tiễn cơ bản.',
+    'Vận dụng: Giải hoàn chỉnh bài toán thực tế tổng hợp và bài toán hệ chứa tham số.',
+  ].join('\n'),
+  'luyen-tap-chung-2-1': [
+    'Biết: Nêu lại phương pháp giải phương trình quy về bậc nhất và các tính chất bất đẳng thức.',
+    'Hiểu: Giải phương trình tích, phương trình chứa ẩn ở mẫu và so sánh biểu thức bằng bất đẳng thức.',
+    'Vận dụng: Chứng minh bất đẳng thức đơn giản và giải bài toán kết hợp ĐKXĐ.',
+  ].join('\n'),
+  'bai-cuoi-chuong-2': [
+    'Biết: Tổng hợp cách giải phương trình quy về bậc nhất, bất đẳng thức và bất phương trình bậc nhất một ẩn.',
+    'Hiểu: Giải thành thạo phương trình chứa ẩn ở mẫu và bất phương trình bậc nhất một ẩn.',
+    'Vận dụng: Giải quyết bài toán thực tiễn lập bất phương trình và chứng minh bất đẳng thức.',
+  ].join('\n'),
+  'luyen-tap-chung-3-1': [
+    'Biết: Nhắc lại ĐKXĐ của căn thức √A, hằng đẳng thức √(A²) = |A| và phép khai căn tích, thương.',
+    'Hiểu: Rút gọn và tính giá trị biểu thức số, biểu thức chữ chứa căn thức bậc hai.',
+    'Vận dụng: Phối hợp tách – gộp căn và xét dấu biểu thức trong giá trị tuyệt đối.',
+  ].join('\n'),
+  'luyen-tap-chung-3-2': [
+    'Biết: Nhắc lại các phép biến đổi đưa thừa số, trục căn thức ở mẫu và khái niệm căn bậc ba.',
+    'Hiểu: Trục căn thức ở mẫu, rút gọn biểu thức tổng hợp chứa căn bậc hai và căn bậc ba.',
+    'Vận dụng: Giải bài toán rút gọn tổng hợp kèm câu hỏi phụ tìm x nguyên, GTLN/GTNN.',
+  ].join('\n'),
+  'bai-cuoi-chuong-3': [
+    'Biết: Tổng hợp toàn bộ phép biến đổi căn thức bậc hai và căn bậc ba.',
+    'Hiểu: Thực hiện thành thạo các bài toán rút gọn và tính giá trị biểu thức chứa căn.',
+    'Vận dụng: Giải bài toán tổng hợp rút gọn căn thức ôn thi tuyển sinh vào lớp 10.',
+  ].join('\n'),
+  'luyen-tap-chung-4-1': [
+    'Biết: Nhắc lại tỉ số lượng giác góc nhọn và các hệ thức cạnh – góc trong tam giác vuông.',
+    'Hiểu: Giải tam giác vuông, tính cạnh và góc khi biết hai yếu tố.',
+    'Vận dụng: Vận dụng tam giác vuông tính chiều cao, khoảng cách trong bài toán thực tiễn.',
+  ].join('\n'),
+  'bai-cuoi-chuong-4': [
+    'Biết: Hệ thống hóa tỉ số lượng giác góc nhọn và hệ thức lượng trong tam giác vuông.',
+    'Hiểu: Tính giá trị biểu thức lượng giác và giải tam giác vuông.',
+    'Vận dụng: Giải bài toán đo đạc thực tế phối hợp nhiều tam giác vuông.',
+  ].join('\n'),
+  'luyen-tap-chung-5-1': [
+    'Biết: Ôn tập định nghĩa đường tròn, liên hệ dây cung – cung, độ dài cung và diện tích hình quạt.',
+    'Hiểu: Tính độ dài cung, diện tích hình quạt tròn, hình vành khuyên và khoảng cách tâm đến dây.',
+    'Vận dụng: Giải bài toán hình học tổng hợp và thực tiễn về cung, dây và hình quạt tròn.',
+  ].join('\n'),
+  'luyen-tap-chung-5-2': [
+    'Biết: Nhắc lại vị trí tương đối của đường thẳng và đường tròn, vị trí tương đối của hai đường tròn.',
+    'Hiểu: Vận dụng dấu hiệu nhận biết tiếp tuyến và tính chất hai tiếp tuyến cắt nhau.',
+    'Vận dụng: Giải bài toán tổng hợp chứng minh tiếp tuyến, vuông góc và tính độ dài đoạn thẳng.',
+  ].join('\n'),
+  'bai-cuoi-chuong-5': [
+    'Biết: Hệ thống hóa toàn bộ kiến thức Chương V về đường tròn, dây, tiếp tuyến và vị trí tương đối.',
+    'Hiểu: Tính số đo cung, độ dài cung, diện tích hình quạt và chứng minh tiếp tuyến cơ bản.',
+    'Vận dụng: Giải bài toán hình học đường tròn tổng hợp theo hướng thi vào lớp 10.',
+  ].join('\n'),
+  'luyen-tap-chung-6-1': [
+    'Biết: Nhắc lại tính chất hàm số y = ax² (a ≠ 0) và công thức nghiệm phương trình bậc hai.',
+    'Hiểu: Vẽ Parabol y = ax², giải thành thạo phương trình bậc hai một ẩn theo Δ và Δ\'.',
+    'Vận dụng: Biện luận giao điểm Parabol – đường thẳng và nghiệm phương trình theo tham số.',
+  ].join('\n'),
+  'luyen-tap-chung-6-2': [
+    'Biết: Nhắc lại định lí Viète và quy trình lập phương trình bậc hai từ bài toán thực tế.',
+    'Hiểu: Tính biểu thức đối xứng của hai nghiệm và thiết lập phương trình bậc hai cho bài toán thực tế.',
+    'Vận dụng: Tìm tham số m theo điều kiện Viète và giải bài toán năng suất, chuyển động.',
+  ].join('\n'),
+  'bai-cuoi-chuong-6': [
+    'Biết: Hệ thống hóa kiến thức hàm số y = ax², phương trình bậc hai và định lí Viète.',
+    'Hiểu: Giải phương trình bậc hai, tìm tham số Viète và vẽ đồ thị Parabol.',
+    'Vận dụng: Giải bài toán thực tiễn và bài toán tương giao Parabol – đường thẳng ôn thi vào 10.',
+  ].join('\n'),
+  'luyen-tap-chung-7-1': [
+    'Biết: Nhắc lại khái niệm tần số, tần số tương đối và các dạng biểu đồ biểu diễn.',
+    'Hiểu: Lập bảng tần số, tần số tương đối và đọc số liệu từ biểu đồ cột, đoạn thẳng, quạt tròn.',
+    'Vận dụng: Phân tích, so sánh dữ liệu thống kê từ nhiều biểu đồ thực tiễn.',
+  ].join('\n'),
+  'bai-cuoi-chuong-7': [
+    'Biết: Tổng hợp bảng và biểu đồ tần số, tần số tương đối và số liệu ghép nhóm.',
+    'Hiểu: Hoàn thiện bảng phân bố ghép nhóm và tính các tỉ lệ tần số tương đối.',
+    'Vận dụng: Đánh giá và rút ra kết luận thống kê từ bộ số liệu thực tế.',
+  ].join('\n'),
+  'luyen-tap-chung-8-1': [
+    'Biết: Nhắc lại khái niệm phép thử ngẫu nhiên, không gian mẫu Ω và công thức xác suất cổ điển.',
+    'Hiểu: Xác định số phần tử n(Ω), n(A) và tính xác suất biến cố P(A) = n(A)/n(Ω).',
+    'Vận dụng: Giải bài toán xác suất nhiều bước kết hợp sơ đồ hình cây và điều kiện số học.',
+  ].join('\n'),
+  'bai-cuoi-chuong-8': [
+    'Biết: Hệ thống hóa quy tắc mô tả không gian mẫu và tính xác suất của biến cố đồng khả năng.',
+    'Hiểu: Giải các bài toán đếm kết quả và tính xác suất trong tình huống thực tế.',
+    'Vận dụng: Phối hợp lập bảng, cây khả năng giải bài toán xác suất tổng hợp.',
+  ].join('\n'),
+  'luyen-tap-chung-9-1': [
+    'Biết: Nhắc lại tính chất góc nội tiếp và đường tròn ngoại tiếp, nội tiếp tam giác.',
+    'Hiểu: Tính số đo góc nội tiếp, góc ở tâm và bán kính đường tròn ngoại tiếp, nội tiếp tam giác.',
+    'Vận dụng: Vận dụng góc nội tiếp chứng minh tam giác đồng dạng và đẳng thức hình học.',
+  ].join('\n'),
+  'luyen-tap-chung-9-2': [
+    'Biết: Nhắc lại dấu hiệu nhận biết, tính chất tứ giác nội tiếp và công thức góc đa giác đều.',
+    'Hiểu: Chứng minh tứ giác nội tiếp và tính góc, phép quay giữ nguyên đa giác đều.',
+    'Vận dụng: Giải bài toán tổng hợp tứ giác nội tiếp và bài toán lát nền thực tế.',
+  ].join('\n'),
+  'bai-cuoi-chuong-9': [
+    'Biết: Hệ thống hóa kiến thức góc nội tiếp, đường tròn ngoại/nội tiếp, tứ giác nội tiếp và đa giác đều.',
+    'Hiểu: Chứng minh tứ giác nội tiếp và tính số đo góc trong đường tròn.',
+    'Vận dụng: Giải câu hình học phẳng nhiều ý chuẩn đề thi tuyển sinh vào lớp 10.',
+  ].join('\n'),
+  'luyen-tap-chung-10-1': [
+    'Biết: Ôn tập công thức diện tích xung quanh, toàn phần và thể tích hình trụ, hình nón, hình cầu.',
+    'Hiểu: Tính kích thước, diện tích và thể tích từng hình khối khi biết hai yếu tố.',
+    'Vận dụng: Giải bài toán thực tiễn ghép nhiều hình khối trụ – nón – cầu.',
+  ].join('\n'),
+  'bai-cuoi-chuong-10': [
+    'Biết: Tổng hợp toàn bộ công thức tính diện tích và thể tích hình trụ, hình nón, hình cầu.',
+    'Hiểu: Giải thành thạo bài tập tính toán diện tích, thể tích hình học trực quan.',
+    'Vận dụng: Giải bài toán thực tế về vật dụng, công trình có dạng ghép các hình khối.',
+  ].join('\n'),
+  'th-1a': [
+    'Biết: Nêu công thức nồng độ phần trăm và nồng độ mol liên hệ đến lập hệ phương trình.',
+    'Hiểu: Tính khối lượng chất tan và lượng dung dịch cần pha trộn.',
+    'Vận dụng: Giải bài toán pha chế dung dịch thực tế bằng phương trình và hệ phương trình.',
+  ].join('\n'),
+  'th-1': [
+    'Biết: Nêu cách sử dụng giác kế đo góc nâng và công thức tỉ số lượng giác.',
+    'Hiểu: Thiết lập mô hình tam giác vuông từ số liệu đo đạc gián tiếp.',
+    'Vận dụng: Tính chiều cao vật thể và khoảng cách giữa hai điểm không đến trực tiếp được.',
+  ].join('\n'),
+  'th-2': [
+    'Biết: Nêu các lệnh cơ bản trên phần mềm GeoGebra để vẽ đồ thị và giải phương trình, hệ phương trình.',
+    'Hiểu: Đọc tọa độ giao điểm và kiểm chứng nghiệm phương trình, hệ phương trình bằng GeoGebra.',
+    'Vận dụng: Mô phỏng trực quan sự tương giao giữa đường thẳng và Parabol y = ax².',
+  ].join('\n'),
+  'th-3': [
+    'Biết: Nêu các hàm bảng tính (COUNTIF, FREQUENCY) để lập bảng tần số và tần số tương đối.',
+    'Hiểu: Tổ chức bảng số liệu và chọn loại biểu đồ phù hợp (cột, quạt tròn, đoạn thẳng).',
+    'Vận dụng: Trình bày và phân tích báo cáo thống kê trực quan từ dữ liệu thực tế.',
+  ].join('\n'),
+  'on-tap-cuoi-nam': [
+    'Biết: Hệ thống hóa toàn bộ trọng tâm Đại số, Hình học, Thống kê và Xác suất Toán 9.',
+    'Hiểu: Vận dụng thành thạo kĩ năng giải phương trình, căn thức, hàm số và hình học đường tròn.',
+    'Vận dụng: Giải đề tổng hợp chuẩn cấu trúc ôn thi cuối năm và tuyển sinh vào lớp 10.',
+  ].join('\n'),
+};
+
+export const LUYEN_TAP_CHUNG_COVERED_LESSONS: Record<string, string[]> = {
+  'luyen-tap-chung-1-1': ['bai-1', 'bai-2'],
+  'luyen-tap-chung-2-1': ['bai-4', 'bai-5'],
+  'luyen-tap-chung-3-1': ['bai-7', 'bai-8'],
+  'luyen-tap-chung-3-2': ['bai-9', 'bai-10'],
+  'luyen-tap-chung-4-1': ['bai-11', 'bai-12'],
+  'luyen-tap-chung-5-1': ['bai-13', 'bai-14', 'bai-15'],
+  'luyen-tap-chung-5-2': ['bai-16', 'bai-17'],
+  'luyen-tap-chung-6-1': ['bai-18', 'bai-19'],
+  'luyen-tap-chung-6-2': ['bai-20', 'bai-21'],
+  'luyen-tap-chung-7-1': ['bai-22', 'bai-23'],
+  'luyen-tap-chung-8-1': ['bai-25', 'bai-26'],
+  'luyen-tap-chung-9-1': ['bai-27', 'bai-28'],
+  'luyen-tap-chung-9-2': ['bai-29', 'bai-30'],
+  'luyen-tap-chung-10-1': ['bai-31', 'bai-32'],
 };
 
 export function buildDefaultTopicInfo(
@@ -303,11 +467,11 @@ export function buildDefaultTopicInfo(
       chapterTitle: chapterId,
     };
   }
-  const chapterTitle = chap.term === 'chuyende' ? chap.title : `Chương ${chap.number}: ${chap.title}`;
+  const chapterTitle = formatChapterDisplayTitle(chap);
   if (lessonId && lessonId !== 'all') {
     const lesson = chap.lessons.find((l) => l.id === lessonId);
     if (lesson) {
-      const lessonTitle = `Bài ${lesson.number}: ${lesson.title}`;
+      const lessonTitle = formatLessonDisplayTitle(lesson);
       const structuredSpec = LESSON_SPEC_OBJECTIVES[lesson.id];
       return {
         topicLabel: `${chapterTitle} — ${lessonTitle}`,
@@ -319,7 +483,10 @@ export function buildDefaultTopicInfo(
   }
 
   const realLessons = chap.lessons.filter(
-    (l) => !String(l.id).includes('cuoi-chuong') && !String(l.id).includes('on-tap')
+    (l) =>
+      !String(l.id).includes('cuoi-chuong') &&
+      !String(l.id).includes('on-tap') &&
+      !String(l.id).includes('luyen-tap-chung')
   );
   const lessonTitles = realLessons.map((l) => l.title).slice(0, 4);
   const specObjective =
@@ -342,7 +509,20 @@ export function createMatrixRow(
   chapterId: string,
   lessonId = 'all',
   levels?: Partial<Record<Difficulty, Partial<MatrixCellCounts>>>,
-  rowId?: string
+  rowId?: string,
+  extra?: Partial<
+    Pick<
+      ExamMatrixRow,
+      | 'lessonIds'
+      | 'topicLabel'
+      | 'topicGroupId'
+      | 'topicGroupTitle'
+      | 'unitLabel'
+      | 'specObjective'
+      | 'cellPoints'
+      | 'essayOrder'
+    >
+  >
 ): ExamMatrixRow {
   const info = buildDefaultTopicInfo(chapterId, lessonId);
   const fullLevels = createEmptyLevels();
@@ -359,55 +539,249 @@ export function createMatrixRow(
     rowId: rowId || `row_${chapterId}_${lessonId}_${Math.random().toString(36).slice(2, 7)}`,
     chapterId,
     lessonId,
-    topicLabel: info.topicLabel,
-    specObjective: info.specObjective,
+    ...(extra?.lessonIds ? { lessonIds: [...extra.lessonIds] } : {}),
+    topicLabel: extra?.topicLabel || info.topicLabel,
+    ...(extra?.topicGroupId ? { topicGroupId: extra.topicGroupId } : {}),
+    ...(extra?.topicGroupTitle ? { topicGroupTitle: extra.topicGroupTitle } : {}),
+    ...(extra?.unitLabel ? { unitLabel: extra.unitLabel } : {}),
+    specObjective: extra?.specObjective || info.specObjective,
     levels: fullLevels,
+    ...(extra?.cellPoints ? { cellPoints: extra.cellPoints } : {}),
+    ...(extra?.essayOrder !== undefined ? { essayOrder: extra.essayOrder } : {}),
   };
+}
+
+export function resolveMatrixCellUnitPoints(
+  row: ExamMatrixRow,
+  diff: Difficulty,
+  type: QuestionType,
+  pointsPerType: Record<QuestionType, number>,
+  tfCountMode: MatrixTfCountMode = 'question'
+): number {
+  const custom = row.cellPoints?.[diff]?.[type];
+  if (typeof custom === 'number' && Number.isFinite(custom) && custom >= 0) {
+    return custom;
+  }
+  if (type === 'true_false' && tfCountMode === 'statement') {
+    return Number(((Number(pointsPerType.true_false) || 0) / 4).toFixed(4));
+  }
+  return Number(pointsPerType[type]) || 0;
 }
 
 export interface ExamMatrixPresetTemplate {
   id: ExamMatrixPresetId;
+  presetRevision?: number;
   label: string;
   shortLabel: string;
   badge: string;
   levelMode: MatrixLevelMode;
+  tfCountMode?: MatrixTfCountMode;
   isAnGiang?: boolean;
   examTitle: string;
   durationMinutes: number;
   pointsPerType: Record<QuestionType, number>;
+  matrixNotes?: string[];
   buildRows: () => ExamMatrixRow[];
 }
 
 export const EXAM_MATRIX_PRESETS: ExamMatrixPresetTemplate[] = [
   {
     id: 'ag_final_1',
+    presetRevision: 2,
     label: 'Sở GD An Giang - Cuối HK1 (Chuẩn 3 mức độ)',
     shortLabel: 'Sở GD An Giang - Cuối HK1',
-    badge: '3 mức độ · 12 TN + 3 Đ/S + 2 TLN + 3 TL',
+    badge: '3 mức độ · 12 TN + 2 Đ/S (8 ý) + 4 TLN + 4 TL (5 ý)',
     levelMode: '3_levels',
+    tfCountMode: 'statement',
     isAnGiang: true,
-    examTitle: 'ĐỀ ÔN TẬP CUỐI HỌC KÌ 1 KHỐI 9',
+    examTitle: 'ĐỀ KIỂM TRA CUỐI HỌC KỲ I KHỐI 9',
     durationMinutes: 90,
-    pointsPerType: { mcq: 0.25, true_false: 1.0, short_answer: 0.5, essay: 1.0 },
+    pointsPerType: { mcq: 0.25, true_false: 1.0, short_answer: 0.5, essay: 0.6 },
+    matrixNotes: [
+      'Cấu trúc đề gồm 22 câu (29 ý): phần trắc nghiệm khách quan (7,0 điểm) gồm 12 câu nhiều lựa chọn (0,25 điểm/câu), 02 câu Đúng – Sai (08 ý, 0,25 điểm/ý) và 04 câu trả lời ngắn (0,5 điểm/câu); phần tự luận (3,0 điểm) gồm 04 bài (05 ý).',
+      'Phân bổ điểm phần tự luận: Bài 1 (0,5 điểm, mức Biết): phương trình quy về phương trình bậc nhất một ẩn; Bài 2 (0,5 điểm, mức Hiểu): rút gọn, tính giá trị biểu thức chứa căn thức; Bài 3 (1,0 điểm, mức Vận dụng): giải bài toán thực tiễn bằng cách lập hệ hai phương trình bậc nhất hai ẩn; Bài 4 (1,0 điểm): ý a) tiếp tuyến của đường tròn (0,5 điểm, mức Hiểu), ý b) độ dài cung tròn, diện tích hình quạt tròn, hình vành khuyên (0,5 điểm, mức Vận dụng).',
+    ],
     buildRows: () => [
-      // Chương 1: Phương trình và hệ hai PT bậc nhất hai ẩn
-      createMatrixRow('chuong-1', 'bai-1', { NB: { mcq: 1 }, TH: { true_false: 1 } }, 'ag_f1_b1'),
-      createMatrixRow('chuong-1', 'bai-2', { NB: { mcq: 1 }, TH: { short_answer: 1 } }, 'ag_f1_b2'),
-      createMatrixRow('chuong-1', 'bai-3', { TH: { mcq: 1 }, VD: { essay: 1 } }, 'ag_f1_b3'),
-      // Chương 2: Phương trình và BPT bậc nhất một ẩn
-      createMatrixRow('chuong-2', 'bai-4', { NB: { mcq: 1 }, TH: { true_false: 1 } }, 'ag_f1_b4'),
-      createMatrixRow('chuong-2', 'bai-5', { NB: { mcq: 1 } }, 'ag_f1_b5'),
-      createMatrixRow('chuong-2', 'bai-6', { TH: { mcq: 1 } }, 'ag_f1_b6'),
-      // Chương 3: Căn bậc hai và căn bậc ba
-      createMatrixRow('chuong-3', 'bai-7', { NB: { mcq: 1 }, TH: { mcq: 1 } }, 'ag_f1_b7'),
-      createMatrixRow('chuong-3', 'bai-8', { NB: { mcq: 1 } }, 'ag_f1_b8'),
-      createMatrixRow('chuong-3', 'bai-9', { TH: { short_answer: 1 }, VD: { true_false: 1 } }, 'ag_f1_b9'),
-      // Chương 4: Hệ thức lượng trong tam giác vuông
-      createMatrixRow('chuong-4', 'bai-11', { NB: { mcq: 1 } }, 'ag_f1_b11'),
-      createMatrixRow('chuong-4', 'bai-12', { TH: { mcq: 1 }, VD: { essay: 1 } }, 'ag_f1_b12'),
-      // Chương 5: Đường tròn
-      createMatrixRow('chuong-5', 'bai-13', { NB: { mcq: 1 } }, 'ag_f1_b13'),
-      createMatrixRow('chuong-5', 'bai-16', { NB: { mcq: 1 }, VD: { essay: 1 } }, 'ag_f1_b16'),
+      // TT 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn
+      createMatrixRow(
+        'chuong-2',
+        'bai-4',
+        { NB: { mcq: 1, essay: 1 } },
+        'ag_f1_u1',
+        {
+          topicGroupId: 'ag_f1_g1',
+          topicGroupTitle: 'Phương trình và hệ hai phương trình bậc nhất hai ẩn',
+          unitLabel:
+            'Phương trình quy về phương trình bậc nhất một ẩn (phương trình tích, phương trình chứa ẩn ở mẫu thức).',
+          topicLabel:
+            'Phương trình quy về phương trình bậc nhất một ẩn (phương trình tích, phương trình chứa ẩn ở mẫu thức)',
+          specObjective: LESSON_SPEC_OBJECTIVES['bai-4'],
+          cellPoints: { NB: { essay: 0.5 } },
+          essayOrder: 1,
+        }
+      ),
+      createMatrixRow(
+        'chuong-1',
+        'all',
+        { NB: { mcq: 1 }, TH: { mcq: 1 }, VD: { essay: 1 } },
+        'ag_f1_u2',
+        {
+          lessonIds: ['bai-1', 'bai-2', 'bai-3'],
+          topicGroupId: 'ag_f1_g1',
+          topicGroupTitle: 'Phương trình và hệ hai phương trình bậc nhất hai ẩn',
+          unitLabel:
+            'Phương trình và hệ hai phương trình bậc nhất hai ẩn; giải quyết vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.',
+          topicLabel:
+            'Phương trình và hệ hai PT bậc nhất hai ẩn; giải quyết vấn đề thực tiễn',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-1'],
+            LESSON_SPEC_OBJECTIVES['bai-2'],
+            LESSON_SPEC_OBJECTIVES['bai-3'],
+          ].join('\n'),
+          cellPoints: { VD: { essay: 1.0 } },
+          essayOrder: 3,
+        }
+      ),
+      // TT 2: Bất đẳng thức. Bất phương trình bậc nhất một ẩn
+      createMatrixRow(
+        'chuong-2',
+        'bai-5',
+        { NB: { mcq: 1, true_false: 2 }, TH: { mcq: 1, true_false: 1 }, VD: { true_false: 1 } },
+        'ag_f1_u3',
+        {
+          lessonIds: ['bai-5', 'bai-6'],
+          topicGroupId: 'ag_f1_g2',
+          topicGroupTitle: 'Bất đẳng thức. Bất phương trình bậc nhất một ẩn',
+          unitLabel: 'Bất đẳng thức và bất phương trình bậc nhất một ẩn.',
+          topicLabel: 'Bất đẳng thức và bất phương trình bậc nhất một ẩn',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-5'],
+            LESSON_SPEC_OBJECTIVES['bai-6'],
+          ].join('\n'),
+        }
+      ),
+      // TT 3: Căn bậc hai và căn bậc ba
+      createMatrixRow(
+        'chuong-3',
+        'bai-7',
+        { NB: { mcq: 1, short_answer: 1 } },
+        'ag_f1_u4',
+        {
+          lessonIds: ['bai-7', 'bai-10'],
+          topicGroupId: 'ag_f1_g3',
+          topicGroupTitle: 'Căn bậc hai và căn bậc ba',
+          unitLabel: 'Căn bậc hai và căn bậc ba của số thực.',
+          topicLabel: 'Căn bậc hai và căn bậc ba của số thực',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-7'],
+            LESSON_SPEC_OBJECTIVES['bai-10'],
+          ].join('\n'),
+        }
+      ),
+      createMatrixRow(
+        'chuong-3',
+        'bai-9',
+        { NB: { mcq: 1 }, TH: { short_answer: 1, essay: 1 } },
+        'ag_f1_u5',
+        {
+          lessonIds: ['bai-8', 'bai-9'],
+          topicGroupId: 'ag_f1_g3',
+          topicGroupTitle: 'Căn bậc hai và căn bậc ba',
+          unitLabel: 'Căn thức bậc hai và căn thức bậc ba của biểu thức đại số.',
+          topicLabel: 'Căn thức bậc hai và căn thức bậc ba của biểu thức đại số',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-8'],
+            LESSON_SPEC_OBJECTIVES['bai-9'],
+          ].join('\n'),
+          cellPoints: { TH: { essay: 0.5 } },
+          essayOrder: 2,
+        }
+      ),
+      // TT 4: Hệ thức lượng trong tam giác vuông
+      createMatrixRow(
+        'chuong-4',
+        'bai-11',
+        { NB: { mcq: 1 }, TH: { mcq: 1 }, VD: { short_answer: 1 } },
+        'ag_f1_u6',
+        {
+          lessonIds: ['bai-11', 'bai-12'],
+          topicGroupId: 'ag_f1_g4',
+          topicGroupTitle: 'Hệ thức lượng trong tam giác vuông',
+          unitLabel:
+            'Tỉ số lượng giác của góc nhọn. Một số hệ thức về cạnh và góc trong tam giác vuông; giải quyết vấn đề thực tiễn gắn với tỉ số lượng giác.',
+          topicLabel:
+            'Tỉ số lượng giác của góc nhọn; hệ thức cạnh-góc và ứng dụng thực tiễn',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-11'],
+            LESSON_SPEC_OBJECTIVES['bai-12'],
+          ].join('\n'),
+        }
+      ),
+      // TT 5: Đường tròn
+      createMatrixRow(
+        'chuong-5',
+        'bai-13',
+        { NB: { mcq: 1 }, TH: { mcq: 1 } },
+        'ag_f1_u7',
+        {
+          lessonIds: ['bai-13', 'bai-17'],
+          topicGroupId: 'ag_f1_g5',
+          topicGroupTitle: 'Đường tròn',
+          unitLabel: 'Đường tròn. Vị trí tương đối của hai đường tròn.',
+          topicLabel: 'Đường tròn. Vị trí tương đối của hai đường tròn',
+          specObjective: [
+            LESSON_SPEC_OBJECTIVES['bai-13'],
+            LESSON_SPEC_OBJECTIVES['bai-17'],
+          ].join('\n'),
+        }
+      ),
+      createMatrixRow(
+        'chuong-5',
+        'bai-14',
+        { NB: { mcq: 1 } },
+        'ag_f1_u8',
+        {
+          topicGroupId: 'ag_f1_g5',
+          topicGroupTitle: 'Đường tròn',
+          unitLabel: 'Góc ở tâm.',
+          topicLabel: 'Góc ở tâm',
+          specObjective: LESSON_SPEC_OBJECTIVES['bai-14'],
+        }
+      ),
+      createMatrixRow(
+        'chuong-5',
+        'bai-16',
+        { NB: { true_false: 2 }, TH: { true_false: 1, essay: 1 }, VD: { true_false: 1 } },
+        'ag_f1_u9',
+        {
+          topicGroupId: 'ag_f1_g5',
+          topicGroupTitle: 'Đường tròn',
+          unitLabel:
+            'Vị trí tương đối của đường thẳng và đường tròn. Tiếp tuyến của đường tròn.',
+          topicLabel:
+            'Vị trí tương đối của đường thẳng và đường tròn. Tiếp tuyến của đường tròn',
+          specObjective: LESSON_SPEC_OBJECTIVES['bai-16'],
+          cellPoints: { TH: { essay: 0.5 } },
+          essayOrder: 4,
+        }
+      ),
+      createMatrixRow(
+        'chuong-5',
+        'bai-15',
+        { VD: { short_answer: 1, essay: 1 } },
+        'ag_f1_u10',
+        {
+          topicGroupId: 'ag_f1_g5',
+          topicGroupTitle: 'Đường tròn',
+          unitLabel:
+            'Độ dài cung tròn, diện tích hình quạt tròn, hình vành khuyên; giải quyết vấn đề thực tiễn gắn với đường tròn.',
+          topicLabel:
+            'Độ dài cung tròn, diện tích hình quạt tròn, hình vành khuyên và thực tiễn',
+          specObjective: LESSON_SPEC_OBJECTIVES['bai-15'],
+          cellPoints: { VD: { essay: 0.5 } },
+          essayOrder: 5,
+        }
+      ),
     ],
   },
   {
@@ -688,7 +1062,8 @@ export interface MatrixSummaryStats {
 export function computeMatrixSummary(
   rows: ExamMatrixRow[],
   pointsPerType: Record<QuestionType, number>,
-  levelMode: MatrixLevelMode = '4_levels'
+  levelMode: MatrixLevelMode = '4_levels',
+  tfCountMode: MatrixTfCountMode = 'question'
 ): MatrixSummaryStats {
   const byPart: Record<QuestionType, { count: number; points: number }> = {
     mcq: { count: 0, points: 0 },
@@ -718,7 +1093,8 @@ export function computeMatrixSummary(
       const cell = row.levels[diff];
       for (const type of QUESTION_TYPES) {
         const cnt = Math.max(0, Math.round(Number(cell?.[type]) || 0));
-        const pts = cnt * (Number(pointsPerType[type]) || 0);
+        const unitPts = resolveMatrixCellUnitPoints(row, targetDiff, type, pointsPerType, tfCountMode);
+        const pts = cnt * unitPts;
         rowCount += cnt;
         rowPts += pts;
         byDifficultyCount[targetDiff] += cnt;
@@ -788,28 +1164,110 @@ export interface MatrixPoolItem {
   assignedRowId?: string;
 }
 
+function doesQuestionMatchTopic(q: Question, row: ExamMatrixRow): boolean {
+  if (q.chapterId !== row.chapterId) return false;
+  if (row.lessonIds && row.lessonIds.length > 0) {
+    if (row.lessonIds.some((id) => id.startsWith('bai-cuoi-chuong-') || id === 'on-tap-cuoi-nam')) {
+      return true;
+    }
+    const expanded = new Set<string>();
+    row.lessonIds.forEach((id) => {
+      expanded.add(id);
+      const cov = LUYEN_TAP_CHUNG_COVERED_LESSONS[id];
+      cov?.forEach((c) => expanded.add(c));
+    });
+    return Boolean(q.lessonId && expanded.has(q.lessonId));
+  }
+  if (row.lessonId && row.lessonId !== 'all') {
+    if (row.lessonId.startsWith('bai-cuoi-chuong-') || row.lessonId === 'on-tap-cuoi-nam') {
+      return true;
+    }
+    const covered = LUYEN_TAP_CHUNG_COVERED_LESSONS[row.lessonId];
+    if (covered) {
+      return q.lessonId === row.lessonId || (Boolean(q.lessonId) && covered.includes(q.lessonId!));
+    }
+    return q.lessonId === row.lessonId;
+  }
+  return true;
+}
+
 function doesQuestionMatchSlot(
   item: MatrixPoolItem,
   row: ExamMatrixRow,
   diff: Difficulty,
   type: QuestionType,
-  levelMode: MatrixLevelMode = '4_levels'
+  levelMode: MatrixLevelMode = '4_levels',
+  ignoreDifficulty = false
 ): boolean {
   const q = item.question;
   if (q.type !== type) return false;
-  const diffMatches =
-    levelMode === '3_levels' && diff === 'VD'
-      ? q.difficulty === 'VD' || q.difficulty === 'VDC'
-      : q.difficulty === diff;
-  if (!diffMatches) return false;
+  if (!ignoreDifficulty) {
+    const diffMatches =
+      levelMode === '3_levels' && diff === 'VD'
+        ? q.difficulty === 'VD' || q.difficulty === 'VDC'
+        : q.difficulty === diff;
+    if (!diffMatches) return false;
+  }
   if (item.assignedRowId) {
     return item.assignedRowId === row.rowId;
   }
-  if (q.chapterId !== row.chapterId) return false;
-  if (row.lessonId && row.lessonId !== 'all') {
-    return q.lessonId === row.lessonId;
+  return doesQuestionMatchTopic(q, row);
+}
+
+function isRowLessonSpecific(row: ExamMatrixRow): boolean {
+  return Boolean(
+    (row.lessonIds && row.lessonIds.length > 0) || (row.lessonId && row.lessonId !== 'all')
+  );
+}
+
+function scoreTfStatementProfileMatch(
+  q: Question,
+  requestedByDiff: Partial<Record<Difficulty, number>>,
+  levelMode: MatrixLevelMode
+): number {
+  const stmts = q.tfStatements || [];
+  if (stmts.length === 0) return 0;
+  const avail: Record<Difficulty, number> = { NB: 0, TH: 0, VD: 0, VDC: 0 };
+  stmts.forEach((s) => {
+    const rawDiff = s.difficulty;
+    if (!rawDiff) return;
+    const mapped: Difficulty = levelMode === '3_levels' && rawDiff === 'VDC' ? 'VD' : rawDiff;
+    avail[mapped] += 1;
+  });
+  let overlap = 0;
+  let hasStatementTags = false;
+  DIFFICULTIES.forEach((d) => {
+    if (avail[d] > 0) hasStatementTags = true;
+    overlap += Math.min(avail[d], requestedByDiff[d] || 0);
+  });
+  return hasStatementTags ? overlap : 0;
+}
+
+function scaleEssayRubric(q: Question, targetPoints: number): Question {
+  const roundedTarget = Number(targetPoints.toFixed(2));
+  if (q.type !== 'essay' || !q.essayRubric || q.essayRubric.length === 0) {
+    return { ...q, defaultPoints: roundedTarget };
   }
-  return true;
+  const origSum = q.essayRubric.reduce((s, r) => s + (Number(r.points) || 0), 0);
+  if (origSum <= 0 || Math.abs(origSum - roundedTarget) < 0.005) {
+    return { ...q, defaultPoints: roundedTarget };
+  }
+  const ratio = roundedTarget / origSum;
+  let running = 0;
+  const scaledRubric = q.essayRubric.map((r, idx) => {
+    if (idx === q.essayRubric!.length - 1) {
+      const remainder = Math.max(0, Number((roundedTarget - running).toFixed(2)));
+      return { ...r, points: remainder };
+    }
+    const scaled = Math.max(0, Number((Math.round(r.points * ratio * 20) / 20).toFixed(2)));
+    running += scaled;
+    return { ...r, points: scaled };
+  });
+  return {
+    ...q,
+    defaultPoints: roundedTarget,
+    essayRubric: scaledRubric,
+  };
 }
 
 export interface MatrixAvailabilityReport {
@@ -827,7 +1285,8 @@ export function evaluateMatrixAvailability(
   rows: ExamMatrixRow[],
   bank: Question[],
   extraItems: MatrixPoolItem[] = [],
-  levelMode: MatrixLevelMode = '4_levels'
+  levelMode: MatrixLevelMode = '4_levels',
+  tfCountMode: MatrixTfCountMode = 'question'
 ): MatrixAvailabilityReport {
   const effectiveRows = normalizeRowsForLevelMode(rows, levelMode);
   const activeDiffs = getActiveDifficulties(levelMode);
@@ -849,8 +1308,8 @@ export function evaluateMatrixAvailability(
 
   // Process lesson-specific rows before chapter-wide rows so chapter-wide rows don't steal lesson matches
   const orderedRows = [...effectiveRows].sort((a, b) => {
-    const aSpec = a.lessonId && a.lessonId !== 'all' ? 0 : 1;
-    const bSpec = b.lessonId && b.lessonId !== 'all' ? 0 : 1;
+    const aSpec = isRowLessonSpecific(a) ? 0 : 1;
+    const bSpec = isRowLessonSpecific(b) ? 0 : 1;
     return aSpec - bSpec;
   });
 
@@ -861,8 +1320,88 @@ export function evaluateMatrixAvailability(
 
   for (const row of orderedRows) {
     const meta = buildDefaultTopicInfo(row.chapterId, row.lessonId);
-    for (const diff of activeDiffs) {
-      for (const type of QUESTION_TYPES) {
+    for (const type of QUESTION_TYPES) {
+      if (type === 'true_false' && tfCountMode === 'statement') {
+        const reqByDiff: Partial<Record<Difficulty, number>> = {};
+        let totalReqStmts = 0;
+        let dominantDiff: Difficulty = 'TH';
+        let dominantCount = -1;
+        for (const diff of activeDiffs) {
+          const req = Math.max(0, Math.round(Number(row.levels[diff]?.true_false) || 0));
+          reqByDiff[diff] = req;
+          totalReqStmts += req;
+          if (req > dominantCount) {
+            dominantCount = req;
+            dominantDiff = diff;
+          }
+        }
+
+        if (totalReqStmts === 0) {
+          for (const diff of activeDiffs) {
+            cellStatus[`${row.rowId}|${diff}|true_false`] = { requested: 0, available: 0, missing: 0 };
+          }
+          continue;
+        }
+
+        const neededQuestions = Math.ceil(totalReqStmts / 4);
+        const matching = deduped
+          .filter(
+            (item) =>
+              !usedIds.has(item.question.id) &&
+              doesQuestionMatchSlot(item, row, dominantDiff, 'true_false', levelMode, true)
+          )
+          .sort(
+            (a, b) =>
+              scoreTfStatementProfileMatch(b.question, reqByDiff, levelMode) -
+              scoreTfStatementProfileMatch(a.question, reqByDiff, levelMode)
+          );
+
+        const takeQuestions = Math.min(neededQuestions, matching.length);
+        for (let i = 0; i < takeQuestions; i++) {
+          usedIds.add(matching[i].question.id);
+        }
+
+        const missingQuestions = Math.max(0, neededQuestions - takeQuestions);
+        const availableStmts = matching.length * 4;
+        const missingStmts = Math.max(0, totalReqStmts - takeQuestions * 4);
+        let remainingMissingStmts = missingStmts;
+
+        for (const diff of activeDiffs) {
+          const req = reqByDiff[diff] || 0;
+          const key = `${row.rowId}|${diff}|true_false`;
+          if (req === 0) {
+            cellStatus[key] = { requested: 0, available: 0, missing: 0 };
+            continue;
+          }
+          const cellMiss = Math.min(req, remainingMissingStmts);
+          remainingMissingStmts = Math.max(0, remainingMissingStmts - cellMiss);
+          cellStatus[key] = {
+            requested: req,
+            available: missingQuestions === 0 ? Math.max(req, matching.length * req) : Math.max(0, availableStmts),
+            missing: cellMiss,
+          };
+        }
+
+        if (missingQuestions > 0) {
+          totalMissing += missingQuestions;
+          shortages.push({
+            rowId: row.rowId,
+            chapterId: row.chapterId,
+            chapterTitle: meta.chapterTitle,
+            lessonId: row.lessonId && row.lessonId !== 'all' ? row.lessonId : undefined,
+            lessonTitle: meta.lessonTitle,
+            topicLabel: row.unitLabel || row.topicLabel || meta.topicLabel,
+            difficulty: dominantDiff,
+            type: 'true_false',
+            requested: neededQuestions,
+            available: matching.length,
+            missing: missingQuestions,
+          });
+        }
+        continue;
+      }
+
+      for (const diff of activeDiffs) {
         const requested = Math.max(0, Math.round(Number(row.levels[diff]?.[type]) || 0));
         const key = `${row.rowId}|${diff}|${type}`;
 
@@ -871,7 +1410,6 @@ export function evaluateMatrixAvailability(
           continue;
         }
 
-        // First match explicitly assigned items for this row, then general matching items not yet used
         const matching = deduped.filter(
           (item) =>
             !usedIds.has(item.question.id) &&
@@ -893,7 +1431,7 @@ export function evaluateMatrixAvailability(
             chapterTitle: meta.chapterTitle,
             lessonId: row.lessonId && row.lessonId !== 'all' ? row.lessonId : undefined,
             lessonTitle: meta.lessonTitle,
-            topicLabel: row.topicLabel || meta.topicLabel,
+            topicLabel: row.unitLabel || row.topicLabel || meta.topicLabel,
             difficulty: diff,
             type,
             requested,
@@ -915,7 +1453,8 @@ export function evaluateMatrixAvailability(
 function prepareQuestionVariant(
   q: Question,
   rng: () => number,
-  shuffleOptions: boolean
+  shuffleOptions: boolean,
+  preserveTfStatementOrder = false
 ): Question {
   const optionLabels = ['A', 'B', 'C', 'D'];
   if (shuffleOptions && q.type === 'mcq' && q.options && q.options.length > 1) {
@@ -946,7 +1485,16 @@ function prepareQuestionVariant(
           ? [...trues.slice(0, 2), ...falses.slice(0, 2)]
           : shuffleArray(statements, rng).slice(0, 4);
     }
-    if (shuffleOptions) {
+    if (preserveTfStatementOrder) {
+      const rank: Record<Difficulty, number> = { NB: 0, TH: 1, VD: 2, VDC: 3 };
+      if (statements.some((s) => Boolean(s.difficulty))) {
+        statements = [...statements].sort(
+          (a, b) =>
+            (a.difficulty ? rank[a.difficulty] : 1) -
+            (b.difficulty ? rank[b.difficulty] : 1)
+        );
+      }
+    } else if (shuffleOptions) {
       statements = shuffleArray(statements, rng);
     }
     return { ...q, tfStatements: statements };
@@ -973,6 +1521,8 @@ export function drawQuestionsFromMatrix(params: {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   levelMode?: MatrixLevelMode;
+  tfCountMode?: MatrixTfCountMode;
+  pointsPerType?: Record<QuestionType, number>;
 }): MatrixDrawResult {
   const {
     rows,
@@ -982,10 +1532,18 @@ export function drawQuestionsFromMatrix(params: {
     shuffleQuestions,
     shuffleOptions,
     levelMode = '4_levels',
+    tfCountMode = 'question',
+    pointsPerType = {
+      mcq: PART_META.mcq.defaultPoints,
+      true_false: PART_META.true_false.defaultPoints,
+      short_answer: PART_META.short_answer.defaultPoints,
+      essay: PART_META.essay.defaultPoints,
+    },
   } = params;
   const rng = seededRandom(`${examCode || '101'}_matrix`);
   const effectiveRows = normalizeRowsForLevelMode(rows, levelMode);
   const activeDiffs = getActiveDifficulties(levelMode);
+  const rowIndexMap = new Map(effectiveRows.map((r, i) => [r.rowId, i]));
 
   const combinedPool: MatrixPoolItem[] = [
     ...extraItems,
@@ -1002,8 +1560,8 @@ export function drawQuestionsFromMatrix(params: {
 
   // Sort lesson-specific rows before chapter-wide rows during drawing so lesson slots get priority
   const orderedRows = [...effectiveRows].sort((a, b) => {
-    const aSpec = a.lessonId && a.lessonId !== 'all' ? 0 : 1;
-    const bSpec = b.lessonId && b.lessonId !== 'all' ? 0 : 1;
+    const aSpec = isRowLessonSpecific(a) ? 0 : 1;
+    const bSpec = isRowLessonSpecific(b) ? 0 : 1;
     return aSpec - bSpec;
   });
 
@@ -1012,14 +1570,105 @@ export function drawQuestionsFromMatrix(params: {
   const drawnSlots: Array<{
     row: ExamMatrixRow;
     diff: Difficulty;
+    extraDiffs?: Difficulty[];
     type: QuestionType;
     question: Question;
   }> = [];
 
   for (const row of orderedRows) {
     const meta = buildDefaultTopicInfo(row.chapterId, row.lessonId);
-    for (const diff of activeDiffs) {
-      for (const type of QUESTION_TYPES) {
+    for (const type of QUESTION_TYPES) {
+      if (type === 'true_false' && tfCountMode === 'statement') {
+        const reqByDiff: Partial<Record<Difficulty, number>> = {};
+        const flatDiffs: Difficulty[] = [];
+        let dominantDiff: Difficulty = 'TH';
+        let dominantCount = -1;
+        for (const diff of activeDiffs) {
+          const req = Math.max(0, Math.round(Number(row.levels[diff]?.true_false) || 0));
+          reqByDiff[diff] = req;
+          for (let k = 0; k < req; k++) flatDiffs.push(diff);
+          if (req > dominantCount) {
+            dominantCount = req;
+            dominantDiff = diff;
+          }
+        }
+        if (flatDiffs.length === 0) continue;
+
+        const neededQuestions = Math.ceil(flatDiffs.length / 4);
+        const explicitPool = deduped.filter(
+          (item) =>
+            !usedIds.has(item.question.id) &&
+            item.assignedRowId === row.rowId &&
+            doesQuestionMatchSlot(item, row, dominantDiff, 'true_false', levelMode, true)
+        );
+        const generalPool = deduped.filter(
+          (item) =>
+            !usedIds.has(item.question.id) &&
+            !item.assignedRowId &&
+            doesQuestionMatchSlot(item, row, dominantDiff, 'true_false', levelMode, true)
+        );
+
+        const rankTfPool = (items: MatrixPoolItem[]) => {
+          const balanced = shuffleArray(
+            items.filter((x) => isBalancedTrueFalse(x.question)),
+            rng
+          ).sort(
+            (a, b) =>
+              scoreTfStatementProfileMatch(b.question, reqByDiff, levelMode) -
+              scoreTfStatementProfileMatch(a.question, reqByDiff, levelMode)
+          );
+          const others = shuffleArray(
+            items.filter((x) => !isBalancedTrueFalse(x.question)),
+            rng
+          ).sort(
+            (a, b) =>
+              scoreTfStatementProfileMatch(b.question, reqByDiff, levelMode) -
+              scoreTfStatementProfileMatch(a.question, reqByDiff, levelMode)
+          );
+          return [...balanced, ...others];
+        };
+
+        const candidates = [...rankTfPool(explicitPool), ...rankTfPool(generalPool)];
+        const picked = candidates.slice(0, neededQuestions);
+        picked.forEach((item, pIdx) => {
+          usedIds.add(item.question.id);
+          const sliceDiffs = flatDiffs.slice(pIdx * 4, (pIdx + 1) * 4);
+          const uniqueDiffs = Array.from(new Set(sliceDiffs));
+          const qStmtPts =
+            Math.max(1, sliceDiffs.length) *
+            resolveMatrixCellUnitPoints(row, dominantDiff, 'true_false', pointsPerType, 'statement');
+          const prepared = {
+            ...prepareQuestionVariant(item.question, rng, shuffleOptions, true),
+            defaultPoints: Number(qStmtPts.toFixed(2)),
+          };
+          drawnSlots.push({
+            row,
+            diff: uniqueDiffs[0] || dominantDiff,
+            extraDiffs: uniqueDiffs,
+            type: 'true_false',
+            question: prepared,
+          });
+        });
+
+        if (picked.length < neededQuestions) {
+          shortages.push({
+            rowId: row.rowId,
+            chapterId: row.chapterId,
+            chapterTitle: meta.chapterTitle,
+            lessonId: row.lessonId && row.lessonId !== 'all' ? row.lessonId : undefined,
+            lessonTitle: meta.lessonTitle,
+            topicLabel: row.unitLabel || row.topicLabel || meta.topicLabel,
+            difficulty: dominantDiff,
+            type: 'true_false',
+            requested: neededQuestions,
+            available: picked.length,
+            missing: neededQuestions - picked.length,
+          });
+        }
+        continue;
+      }
+
+      for (const diff of activeDiffs) {
         const requested = Math.max(0, Math.round(Number(row.levels[diff]?.[type]) || 0));
         if (requested === 0) continue;
 
@@ -1037,27 +1686,81 @@ export function drawQuestionsFromMatrix(params: {
         );
 
         const sortTypePool = (items: MatrixPoolItem[]) => {
-          if (type !== 'true_false') return shuffleArray(items, rng);
-          const balanced = shuffleArray(
-            items.filter((x) => isBalancedTrueFalse(x.question)),
-            rng
-          );
-          const others = shuffleArray(
-            items.filter((x) => !isBalancedTrueFalse(x.question)),
-            rng
-          );
-          return [...balanced, ...others];
+          if (type === 'true_false') {
+            const balanced = shuffleArray(
+              items.filter((x) => isBalancedTrueFalse(x.question)),
+              rng
+            );
+            const others = shuffleArray(
+              items.filter((x) => !isBalancedTrueFalse(x.question)),
+              rng
+            );
+            return [...balanced, ...others];
+          }
+          if (row.unitLabel?.includes('Góc ở tâm')) {
+            const matched = shuffleArray(
+              items.filter((x) => /góc ở tâm/i.test(x.question.prompt)),
+              rng
+            );
+            const others = shuffleArray(
+              items.filter((x) => !/góc ở tâm/i.test(x.question.prompt)),
+              rng
+            );
+            return [...matched, ...others];
+          }
+          if (row.unitLabel?.includes('biểu thức đại số')) {
+            const isAlgebraic = (q: Question) =>
+              /\$[^$]*(?:\b[xyab]\b|\\sqrt(?:\[3\])?\{[^}]*[xyab][^}]*\})[^$]*\$/.test(q.prompt);
+            const matched = shuffleArray(
+              items.filter((x) => isAlgebraic(x.question)),
+              rng
+            );
+            const others = shuffleArray(
+              items.filter((x) => !isAlgebraic(x.question)),
+              rng
+            );
+            return [...matched, ...others];
+          }
+          if (
+            (type === 'essay' || type === 'short_answer') &&
+            (row.unitLabel?.includes('thực tiễn') || row.lessonIds?.includes('bai-3'))
+          ) {
+            const realLife = shuffleArray(
+              items.filter((x) => x.question.isRealLife || x.question.lessonId === 'bai-3'),
+              rng
+            );
+            const others = shuffleArray(
+              items.filter((x) => !x.question.isRealLife && x.question.lessonId !== 'bai-3'),
+              rng
+            );
+            return [...realLife, ...others];
+          }
+          return shuffleArray(items, rng);
         };
 
         const candidates = [...sortTypePool(explicitPool), ...sortTypePool(generalPool)];
         const picked = candidates.slice(0, requested);
+        const cellCustomPts = row.cellPoints?.[diff]?.[type];
+
         picked.forEach((item) => {
           usedIds.add(item.question.id);
+          let prepared = prepareQuestionVariant(
+            item.question,
+            rng,
+            shuffleOptions,
+            tfCountMode === 'statement'
+          );
+          if (typeof cellCustomPts === 'number' && Number.isFinite(cellCustomPts)) {
+            prepared =
+              prepared.type === 'essay'
+                ? scaleEssayRubric(prepared, cellCustomPts)
+                : { ...prepared, defaultPoints: Number(cellCustomPts.toFixed(2)) };
+          }
           drawnSlots.push({
             row,
             diff,
             type,
-            question: prepareQuestionVariant(item.question, rng, shuffleOptions),
+            question: prepared,
           });
         });
 
@@ -1068,7 +1771,7 @@ export function drawQuestionsFromMatrix(params: {
             chapterTitle: meta.chapterTitle,
             lessonId: row.lessonId && row.lessonId !== 'all' ? row.lessonId : undefined,
             lessonTitle: meta.lessonTitle,
-            topicLabel: row.topicLabel || meta.topicLabel,
+            topicLabel: row.unitLabel || row.topicLabel || meta.topicLabel,
             difficulty: diff,
             type,
             requested,
@@ -1083,29 +1786,41 @@ export function drawQuestionsFromMatrix(params: {
   // Group strictly in MoET 4-part order (Phần I -> II -> III -> IV)
   const finalQuestions: Question[] = [];
   const assignments: MatrixQuestionAssignment[] = [];
+  const hasCanonicalEssayOrder = drawnSlots.some(
+    (s) => s.type === 'essay' && (s.row.essayOrder !== undefined || s.row.cellPoints !== undefined)
+  );
 
   for (const type of QUESTION_TYPES) {
     let partItems = drawnSlots.filter((s) => s.type === type);
-    if (shuffleQuestions) {
+    if (type === 'essay' && hasCanonicalEssayOrder) {
+      partItems = [...partItems].sort((a, b) => {
+        const orderA = a.row.essayOrder ?? (rowIndexMap.get(a.row.rowId) ?? 0);
+        const orderB = b.row.essayOrder ?? (rowIndexMap.get(b.row.rowId) ?? 0);
+        return orderA - orderB;
+      });
+    } else if (shuffleQuestions) {
       partItems = shuffleArray(partItems, rng);
     }
     partItems.forEach((slot, idx) => {
       finalQuestions.push(slot.question);
-      assignments.push({
-        rowId: slot.row.rowId,
-        topicLabel: slot.row.topicLabel,
-        chapterId: slot.row.chapterId,
-        lessonId: slot.row.lessonId,
-        difficulty: slot.diff,
-        type: slot.type,
-        questionId: slot.question.id,
-        questionNumberInPart: idx + 1,
+      const assignedDiffs =
+        slot.extraDiffs && slot.extraDiffs.length > 0 ? slot.extraDiffs : [slot.diff];
+      assignedDiffs.forEach((d) => {
+        assignments.push({
+          rowId: slot.row.rowId,
+          topicLabel: slot.row.topicLabel,
+          chapterId: slot.row.chapterId,
+          lessonId: slot.row.lessonId,
+          difficulty: d,
+          type: slot.type,
+          questionId: slot.question.id,
+          questionNumberInPart: idx + 1,
+        });
       });
     });
   }
 
-  const rowOrderMap = new Map(rows.map((r, i) => [r.rowId, i]));
-  shortages.sort((a, b) => (rowOrderMap.get(a.rowId) ?? 0) - (rowOrderMap.get(b.rowId) ?? 0));
+  shortages.sort((a, b) => (rowIndexMap.get(a.rowId) ?? 0) - (rowIndexMap.get(b.rowId) ?? 0));
 
   return { questions: finalQuestions, assignments, shortages };
 }
@@ -1212,12 +1927,26 @@ export function buildMatrixExamConfig(params: {
   headerAgencyLine?: string;
   schoolYear?: string;
   isAnGiangFormat?: boolean;
+  hasVariablePoints?: boolean;
   teacherBranding?: ExamConfig['teacherBranding'];
 }): ExamConfig {
   const mcqCount = params.questions.filter((q) => q.type === 'mcq').length;
   const tfCount = params.questions.filter((q) => q.type === 'true_false').length;
   const shortCount = params.questions.filter((q) => q.type === 'short_answer').length;
-  const essayCount = params.questions.filter((q) => q.type === 'essay').length;
+  const essayQuestions = params.questions.filter((q) => q.type === 'essay');
+  const essayCount = essayQuestions.length;
+
+  const avgEssayPoints =
+    params.hasVariablePoints && essayCount > 0
+      ? Number(
+          (
+            essayQuestions.reduce(
+              (sum, q) => sum + (q.defaultPoints || params.pointsPerType.essay),
+              0
+            ) / essayCount
+          ).toFixed(4)
+        )
+      : params.pointsPerType.essay;
 
   return {
     title: params.title.trim() || 'Đề kiểm tra theo Ma trận chuẩn Bộ GD&ĐT',
@@ -1231,7 +1960,7 @@ export function buildMatrixExamConfig(params: {
     shortCount,
     shortPoints: params.pointsPerType.short_answer,
     essayCount,
-    essayPoints: params.pointsPerType.essay,
+    essayPoints: avgEssayPoints,
     durationMinutes: params.durationMinutes,
     examCode: params.examCode.trim() || '101',
     maxViolations: params.maxViolations,
@@ -1240,6 +1969,7 @@ export function buildMatrixExamConfig(params: {
     headerAgencyLine: params.headerAgencyLine?.trim() || undefined,
     schoolYear: params.schoolYear?.trim() || undefined,
     isAnGiangFormat: params.isAnGiangFormat,
+    ...(params.hasVariablePoints ? { hasVariablePoints: true } : {}),
     teacherBranding: params.teacherBranding,
     customQuestions: params.questions,
   };
@@ -1349,6 +2079,9 @@ export interface AnGiangUnitSpecRow {
   specObjective: string;
   /** counts[type][level] for levels NB (Biết), TH (Hiểu), VD (Vận dụng) */
   counts: Record<QuestionType, Record<'NB' | 'TH' | 'VD', number>>;
+  totalByLevel: Record<'NB' | 'TH' | 'VD', number>;
+  unitPoints: number;
+  unitPointsPct: number;
   /** question assignment labels per cell, e.g. "C1" if needed */
   questionRefs: Record<QuestionType, Record<'NB' | 'TH' | 'VD', string[]>>;
 }
@@ -1390,7 +2123,8 @@ function createEmpty3LevelCounts(): Record<QuestionType, Record<'NB' | 'TH' | 'V
 export function buildAnGiangMatrixReportData(
   rows: ExamMatrixRow[],
   pointsPerType: Record<QuestionType, number>,
-  assignments: MatrixQuestionAssignment[] = []
+  assignments: MatrixQuestionAssignment[] = [],
+  tfCountMode: MatrixTfCountMode = 'question'
 ): AnGiangMatrixReportData {
   const normalized = normalizeRowsForLevelMode(rows, '3_levels');
   const groupsMap = new Map<string, AnGiangChapterGroupRow>();
@@ -1405,22 +2139,28 @@ export function buildAnGiangMatrixReportData(
 
   for (const row of normalized) {
     const chapObj = TOAN_9_CHAPTERS.find((c) => c.id === row.chapterId);
-    const cleanChapterTitle = chapObj ? chapObj.title : buildDefaultTopicInfo(row.chapterId).chapterTitle;
+    const cleanChapterTitle =
+      row.topicGroupTitle ||
+      (chapObj ? chapObj.title : buildDefaultTopicInfo(row.chapterId).chapterTitle);
+    const groupKey = row.topicGroupId || row.chapterId;
+
     const lessonObj =
       row.lessonId && row.lessonId !== 'all'
         ? chapObj?.lessons.find((l) => l.id === row.lessonId)
         : undefined;
-    const unitTitle = lessonObj
-      ? String(lessonObj.number).match(/^\d+$/)
-        ? `${lessonObj.number}. ${lessonObj.title}`
-        : lessonObj.title
-      : cleanChapterTitle;
+    const unitTitle =
+      row.unitLabel ||
+      (lessonObj
+        ? String(lessonObj.number).match(/^\d+$/)
+          ? `${lessonObj.number}. ${lessonObj.title}`
+          : lessonObj.title
+        : cleanChapterTitle);
 
-    let group = groupsMap.get(row.chapterId);
+    let group = groupsMap.get(groupKey);
     if (!group) {
       group = {
         orderIndex: orderedGroups.length + 1,
-        chapterId: row.chapterId,
+        chapterId: groupKey,
         chapterTitle: cleanChapterTitle,
         counts: createEmpty3LevelCounts(),
         totalByLevel: { NB: 0, TH: 0, VD: 0 },
@@ -1428,11 +2168,13 @@ export function buildAnGiangMatrixReportData(
         chapterPointsPct: 0,
         units: [],
       };
-      groupsMap.set(row.chapterId, group);
+      groupsMap.set(groupKey, group);
       orderedGroups.push(group);
     }
 
     const unitCounts = createEmpty3LevelCounts();
+    const unitTotalByLevel: Record<'NB' | 'TH' | 'VD', number> = { NB: 0, TH: 0, VD: 0 };
+    let unitPoints = 0;
     const questionRefs: AnGiangUnitSpecRow['questionRefs'] = {
       mcq: { NB: [], TH: [], VD: [] },
       true_false: { NB: [], TH: [], VD: [] },
@@ -1441,17 +2183,22 @@ export function buildAnGiangMatrixReportData(
     };
 
     for (const type of QUESTION_TYPES) {
-      const unitPts = Number(pointsPerType[type]) || 0;
       for (const lvl of LEVELS_3) {
         const cnt = Math.max(0, Math.round(Number(row.levels[lvl]?.[type]) || 0));
+        const unitPts = resolveMatrixCellUnitPoints(row, lvl, type, pointsPerType, tfCountMode);
         const pts = cnt * unitPts;
         unitCounts[type][lvl] = cnt;
+        unitTotalByLevel[lvl] += cnt;
+        unitPoints += pts;
+
         group.counts[type][lvl] += cnt;
         group.totalByLevel[lvl] += cnt;
         group.chapterPoints += pts;
 
         totalCountByTypeLevel[type][lvl] += cnt;
-        totalPointsByTypeLevel[type][lvl] = Number((totalPointsByTypeLevel[type][lvl] + pts).toFixed(2));
+        totalPointsByTypeLevel[type][lvl] = Number(
+          (totalPointsByTypeLevel[type][lvl] + pts).toFixed(2)
+        );
         totalCountByLevel[lvl] += cnt;
         totalPointsByLevel[lvl] = Number((totalPointsByLevel[lvl] + pts).toFixed(2));
         grandQuestions += cnt;
@@ -1464,7 +2211,10 @@ export function buildAnGiangMatrixReportData(
       .forEach((a) => {
         const mappedLvl: 'NB' | 'TH' | 'VD' =
           a.difficulty === 'NB' ? 'NB' : a.difficulty === 'TH' ? 'TH' : 'VD';
-        questionRefs[a.type][mappedLvl].push(`C${a.questionNumberInPart}`);
+        const ref = `C${a.questionNumberInPart}`;
+        if (!questionRefs[a.type][mappedLvl].includes(ref)) {
+          questionRefs[a.type][mappedLvl].push(ref);
+        }
       });
 
     group.units.push({
@@ -1476,6 +2226,9 @@ export function buildAnGiangMatrixReportData(
         row.specObjective?.trim() ||
         buildDefaultTopicInfo(row.chapterId, row.lessonId).specObjective,
       counts: unitCounts,
+      totalByLevel: unitTotalByLevel,
+      unitPoints: Number(unitPoints.toFixed(2)),
+      unitPointsPct: 0,
       questionRefs,
     });
   }
@@ -1484,7 +2237,12 @@ export function buildAnGiangMatrixReportData(
 
   for (const g of orderedGroups) {
     g.chapterPoints = Number(g.chapterPoints.toFixed(2));
-    g.chapterPointsPct = grandPoints > 0 ? Math.round((g.chapterPoints / grandPoints) * 100) : 0;
+    g.chapterPointsPct =
+      grandPoints > 0 ? Number(((g.chapterPoints / grandPoints) * 100).toFixed(1)) : 0;
+    for (const u of g.units) {
+      u.unitPointsPct =
+        grandPoints > 0 ? Number(((u.unitPoints / grandPoints) * 100).toFixed(1)) : 0;
+    }
   }
 
   const partPointsPct: Record<QuestionType, number> = {
@@ -1495,13 +2253,14 @@ export function buildAnGiangMatrixReportData(
   };
   for (const type of QUESTION_TYPES) {
     const pPts = LEVELS_3.reduce((s, l) => s + totalPointsByTypeLevel[type][l], 0);
-    partPointsPct[type] = grandPoints > 0 ? Math.round((pPts / grandPoints) * 100) : 0;
+    partPointsPct[type] =
+      grandPoints > 0 ? Number(((pPts / grandPoints) * 100).toFixed(1)) : 0;
   }
 
   const levelPointsPct: Record<'NB' | 'TH' | 'VD', number> = {
-    NB: grandPoints > 0 ? Math.round((totalPointsByLevel.NB / grandPoints) * 100) : 0,
-    TH: grandPoints > 0 ? Math.round((totalPointsByLevel.TH / grandPoints) * 100) : 0,
-    VD: grandPoints > 0 ? Math.round((totalPointsByLevel.VD / grandPoints) * 100) : 0,
+    NB: grandPoints > 0 ? Number(((totalPointsByLevel.NB / grandPoints) * 100).toFixed(1)) : 0,
+    TH: grandPoints > 0 ? Number(((totalPointsByLevel.TH / grandPoints) * 100).toFixed(1)) : 0,
+    VD: grandPoints > 0 ? Number(((totalPointsByLevel.VD / grandPoints) * 100).toFixed(1)) : 0,
   };
 
   return {

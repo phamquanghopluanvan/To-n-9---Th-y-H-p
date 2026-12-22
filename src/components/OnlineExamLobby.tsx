@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ExamConfig,
   ExamRoomParticipant,
@@ -119,7 +119,9 @@ export const OnlineExamLobby: React.FC<OnlineExamLobbyProps> = ({
     }
   }, [studentInfo, foundRoom]);
 
-  const handleLookupRoom = async (rawCode: string) => {
+  const autoLookedUpRef = useRef<string>('');
+
+  const handleLookupRoom = async (rawCode: string, retriesRemaining = 0) => {
     const clean = normalizeRoomCode(rawCode);
     setCodeInput(clean);
     setLookupError(null);
@@ -132,7 +134,23 @@ export const OnlineExamLobby: React.FC<OnlineExamLobbyProps> = ({
 
     setLookupLoading(true);
     try {
-      const room = await getExamRoomByCode(clean);
+      let room: OnlineExamRoom | null = null;
+      let lastErr: unknown = null;
+      for (let attempt = 0; attempt <= retriesRemaining; attempt += 1) {
+        try {
+          room = await getExamRoomByCode(clean);
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retriesRemaining) {
+            await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+          }
+        }
+      }
+      if (lastErr) {
+        throw lastErr;
+      }
       if (!room) {
         setLookupError(`Không tìm thấy phòng thi với mã "${clean}". Vui lòng kiểm tra lại.`);
         return;
@@ -185,10 +203,16 @@ export const OnlineExamLobby: React.FC<OnlineExamLobbyProps> = ({
   // Auto-open room when arriving via ?room=XXXXXX URL
   useEffect(() => {
     const clean = normalizeRoomCode(initialRoomCode);
-    if (clean.length === 6) {
+    if (!clean) {
+      autoLookedUpRef.current = '';
+      return;
+    }
+    if (clean.length === 6 && autoLookedUpRef.current !== clean) {
+      autoLookedUpRef.current = clean;
       setCodeInput(clean);
-      handleLookupRoom(clean);
-      if (onConsumeInitialRoomCode) onConsumeInitialRoomCode();
+      void handleLookupRoom(clean, 2).finally(() => {
+        if (onConsumeInitialRoomCode) onConsumeInitialRoomCode();
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialRoomCode]);

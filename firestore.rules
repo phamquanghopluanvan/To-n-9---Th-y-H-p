@@ -348,7 +348,7 @@ service cloud.firestore {
           'type', 'difficulty', 'prompt', 'options', 'correctOptionIndex',
           'tfStatements', 'shortAnswerKey', 'shortAnswerTolerance',
           'essaySolution', 'explanation', 'defaultPoints',
-          'sourceTitle', 'sourceUrl', 'status', 'createdAt'
+          'sourceTitle', 'sourceUrl', 'illustration733', 'status', 'createdAt'
         ]) &&
         isValidId(data.id) && data.id == questionId &&
         data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
@@ -368,6 +368,7 @@ service cloud.firestore {
         data.defaultPoints is number && data.defaultPoints >= 0 && data.defaultPoints <= 10 &&
         (!('sourceTitle' in data) || (data.sourceTitle is string && data.sourceTitle.size() <= 240)) &&
         (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 600)) &&
+        (!('illustration733' in data) || (data.illustration733 is string && data.illustration733.size() <= 120000)) &&
         data.status is string && data.status == 'published' &&
         data.createdAt is timestamp;
     }
@@ -946,7 +947,7 @@ service cloud.firestore {
           'chapterId', 'lessonId', 'chapterTitle', 'type', 'difficulty',
           'prompt', 'options', 'correctOptionIndex', 'tfStatements',
           'shortAnswerKey', 'shortAnswerTolerance', 'essaySolution',
-          'explanation', 'defaultPoints', 'sourceTitle', 'sourceUrl'
+          'explanation', 'defaultPoints', 'sourceTitle', 'sourceUrl', 'illustration733'
         ]) && (
           (isVerifiedUser() && (isAdmin() || (isTeacher() && existing().ownerId == request.auth.uid))) ||
           isActiveTeacherAccount(existing().ownerId)

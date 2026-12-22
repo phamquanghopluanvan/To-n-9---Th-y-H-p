@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
 import { Chapter, LessonTheory } from '../types/math';
+import { formatLessonShortTitle } from '../utils/lessonFormat';
 import { MathView } from './MathView';
 import { MathDiagram } from './MathDiagram';
 import { CurriculumTreeSidebar } from './CurriculumTreeSidebar';
@@ -343,7 +344,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
             Đang học
           </span>
           <span className="text-xs font-extrabold text-slate-900 block truncate max-w-[180px]">
-            {chapterPrefix} · Bài {currentLesson.number}
+            {chapterPrefix} · {formatLessonShortTitle(currentLesson)}
           </span>
         </div>
       </div>
@@ -623,7 +624,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
 
                     <MathDiagram
                       type={currentLesson.diagramType}
-                      title={`Hình vẽ mô phỏng trực quan: Bài ${currentLesson.number}`}
+                      title={`Hình vẽ mô phỏng trực quan: ${formatLessonShortTitle(currentLesson)}`}
                     />
                   </div>
                 )}
@@ -729,7 +730,9 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
                 <div className="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="text-sm font-extrabold text-slate-900">
-                      Đã nắm vững lý thuyết Bài {currentLesson.number}?
+                      {typeof currentLesson.number === 'number'
+                        ? `Đã nắm vững lý thuyết Bài ${currentLesson.number}?`
+                        : `Đã nắm vững nội dung ${currentLesson.title}?`}
                     </div>
                     <p className="text-xs text-slate-600 mt-0.5">
                       {hasExerciseTypes

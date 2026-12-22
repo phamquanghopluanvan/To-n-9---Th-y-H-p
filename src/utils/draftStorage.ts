@@ -3,6 +3,7 @@ import type {
   ExamMatrixPresetId,
   ExamMatrixRow,
   MatrixLevelMode,
+  MatrixTfCountMode,
   Question,
   QuestionType,
 } from '../types/math';
@@ -18,9 +19,12 @@ export const DRAFT_STORAGE_KEYS = {
 
 export interface MatrixSubDraftData {
   presetId: ExamMatrixPresetId;
+  presetRevision?: number;
   levelMode: MatrixLevelMode;
+  tfCountMode?: MatrixTfCountMode;
   headerAgencyLine: string;
   schoolYear: string;
+  matrixNotes?: string[];
   rows: ExamMatrixRow[];
   pointsPerType: Record<QuestionType, number>;
   examTitle: string;
@@ -32,7 +36,7 @@ export interface MatrixSubDraftData {
   extraPool: MatrixPoolItem[];
   aiGeneratedBatch: Question[];
   dossier: ExamMatrixDossier | null;
-  previewTab: 'paper' | 'spec' | 'answer';
+  previewTab: 'matrix' | 'paper' | 'spec' | 'answer';
 }
 
 export interface ChapterExamSubDraftData {

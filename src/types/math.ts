@@ -310,6 +310,7 @@ export type ExamMatrixPresetId =
   | 'custom';
 
 export type MatrixLevelMode = '3_levels' | '4_levels';
+export type MatrixTfCountMode = 'question' | 'statement';
 
 export type MatrixCellCounts = Record<QuestionType, number>;
 
@@ -317,9 +318,15 @@ export interface ExamMatrixRow {
   rowId: string;
   chapterId: string;
   lessonId?: string; // 'all' or specific lessonId
+  lessonIds?: string[]; // Optional multi-lesson scope for combined knowledge units
   topicLabel: string;
+  topicGroupId?: string;
+  topicGroupTitle?: string;
+  unitLabel?: string;
   specObjective?: string;
   levels: Record<Difficulty, MatrixCellCounts>;
+  cellPoints?: Partial<Record<Difficulty, Partial<MatrixCellCounts>>>;
+  essayOrder?: number;
 }
 
 export interface MatrixShortageItem {
@@ -351,8 +358,10 @@ export interface ExamMatrixDossier {
   presetId: ExamMatrixPresetId;
   presetLabel: string;
   levelMode?: MatrixLevelMode;
+  tfCountMode?: MatrixTfCountMode;
   headerAgencyLine?: string;
   schoolYear?: string;
+  matrixNotes?: string[];
   rows: ExamMatrixRow[];
   pointsPerType: Record<QuestionType, number>;
   config: ExamConfig;
@@ -385,6 +394,7 @@ export interface ExamConfig {
   headerAgencyLine?: string;
   schoolYear?: string;
   isAnGiangFormat?: boolean;
+  hasVariablePoints?: boolean;
   teacherBranding?: TeacherBranding;
   customQuestions?: Question[];
 }

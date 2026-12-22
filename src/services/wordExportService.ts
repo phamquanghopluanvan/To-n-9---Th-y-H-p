@@ -533,6 +533,44 @@ const formatScoreComma = (val: number): string => {
   return rounded.toString().replace('.', ',');
 };
 
+const formatPctComma = (val: number): string => {
+  if (!Number.isFinite(val)) return '0';
+  const rounded = Number(val.toFixed(1));
+  if (Number.isInteger(rounded)) return String(rounded);
+  return rounded.toString().replace('.', ',');
+};
+
+const getQuestionPointValue = (
+  q: Question,
+  config: ExamConfig,
+  fallbackPoints: number
+): number =>
+  config.hasVariablePoints && typeof q.defaultPoints === 'number' && Number.isFinite(q.defaultPoints)
+    ? q.defaultPoints
+    : fallbackPoints;
+
+const sumQuestionsPointValue = (
+  list: Question[],
+  config: ExamConfig,
+  fallbackPoints: number
+): number =>
+  config.hasVariablePoints
+    ? Number(list.reduce((s, q) => s + getQuestionPointValue(q, config, fallbackPoints), 0).toFixed(2))
+    : Number((list.length * fallbackPoints).toFixed(2));
+
+const isGroupedEssay4ab = (essayList: Question[], config: ExamConfig): boolean => {
+  if (essayList.length !== 5 || !config.hasVariablePoints) return false;
+  const p4 = essayList[3]?.defaultPoints;
+  const p5 = essayList[4]?.defaultPoints;
+  return (
+    Math.abs((typeof p4 === 'number' ? p4 : 0) - 0.5) < 0.01 &&
+    Math.abs((typeof p5 === 'number' ? p5 : 0) - 0.5) < 0.01
+  );
+};
+
+const getEssayRowLabel = (idx: number, grouped: boolean): string =>
+  grouped ? (idx === 3 ? '4a' : idx === 4 ? '4b' : String(idx + 1)) : String(idx + 1);
+
 const toSafeFileSlug = (str: string): string =>
   str
     .normalize('NFD')
@@ -1026,10 +1064,10 @@ function buildExamPaperWordChildren(
   const shortList = questions.filter((q) => q.type === 'short_answer');
   const essayList = questions.filter((q) => q.type === 'essay');
 
-  const mcqTotal = Number((mcqList.length * config.mcqPoints).toFixed(2));
-  const tfTotal = Number((tfList.length * config.tfPoints).toFixed(2));
-  const shortTotal = Number((shortList.length * config.shortPoints).toFixed(2));
-  const essayTotal = Number((essayList.length * config.essayPoints).toFixed(2));
+  const mcqTotal = sumQuestionsPointValue(mcqList, config, config.mcqPoints);
+  const tfTotal = sumQuestionsPointValue(tfList, config, config.tfPoints);
+  const shortTotal = sumQuestionsPointValue(shortList, config, config.shortPoints);
+  const essayTotal = sumQuestionsPointValue(essayList, config, config.essayPoints);
   const grandTotal = Number((mcqTotal + tfTotal + shortTotal + essayTotal).toFixed(2));
 
   const scopeLabel = getExamScopeLabel(config);
@@ -1568,6 +1606,7 @@ function buildExamPaperWordChildren(
 
   // PART IV: Essay (No answer hints on student exam paper)
   if (essayList.length > 0) {
+    const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
     children.push(
       new Paragraph({
         keepNext: true,
@@ -1587,7 +1626,9 @@ function buildExamPaperWordChildren(
         spacing: { after: 100 },
         children: [
           new TextRun({
-            text: `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`,
+            text: groupedEssay4ab
+              ? 'Thí sinh trình bày lời giải chi tiết từ bài 1 đến bài 4.'
+              : `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`,
             font: FONT_FAMILY,
             size: SMALL_SIZE,
             italics: true,
@@ -1598,18 +1639,45 @@ function buildExamPaperWordChildren(
     );
 
     essayList.forEach((q, idx) => {
+      const qEssayPts = getQuestionPointValue(q, config, config.essayPoints);
+      if (groupedEssay4ab && idx === 3) {
+        const nextPts = getQuestionPointValue(essayList[4], config, config.essayPoints);
+        children.push(
+          new Paragraph({
+            keepNext: true,
+            spacing: { before: 80, after: 30 },
+            children: [
+              new TextRun({
+                text: `Bài 4 (${formatScore(Number((qEssayPts + nextPts).toFixed(2)))} điểm).`,
+                font: FONT_FAMILY,
+                size: BASE_SIZE,
+                bold: true,
+              }),
+            ],
+          })
+        );
+      }
+
+      const prefixText = groupedEssay4ab
+        ? idx === 3
+          ? `a) (${formatScore(qEssayPts)} điểm). `
+          : idx === 4
+          ? `b) (${formatScore(qEssayPts)} điểm). `
+          : `Bài ${idx + 1} (${formatScore(qEssayPts)} điểm). `
+        : `Câu ${idx + 1} (${formatScore(qEssayPts)} điểm). `;
+
       children.push(
         ...buildRichParagraphs(q.prompt, {
           prefixRuns: [
             new TextRun({
-              text: `Câu ${idx + 1} (${formatScore(config.essayPoints)} điểm). `,
+              text: prefixText,
               font: FONT_FAMILY,
               size: BASE_SIZE,
               bold: true,
             }),
           ],
-          spacingBefore: 80,
-          spacingAfter: 120,
+          spacingBefore: groupedEssay4ab && (idx === 3 || idx === 4) ? 30 : 80,
+          spacingAfter: groupedEssay4ab && idx === 3 ? 60 : 120,
           imageMap,
           ommlMap: q.preservedOmmlMap,
         }),
@@ -2128,8 +2196,9 @@ function buildExamPaperWordChildren(
         }
       }
 
-      // PHẦN IV: Essay Rubric Table (Câu | Nội dung | Điểm)
+      // PHẦN IV: Essay Rubric Table (Câu/Bài | Nội dung | Điểm)
       if (essayList.length > 0) {
+        const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
         children.push(
           new Paragraph({
             keepNext: true,
@@ -2149,7 +2218,7 @@ function buildExamPaperWordChildren(
           tableHeader: true,
           cantSplit: true,
           children: [
-            { text: 'Câu', w: 10 },
+            { text: groupedEssay4ab ? 'Bài' : 'Câu', w: 10 },
             { text: 'Nội dung', w: 76 },
             { text: 'Điểm', w: 14 },
           ].map(
@@ -2177,6 +2246,7 @@ function buildExamPaperWordChildren(
 
         const essayRows: TableRow[] = [];
         essayList.forEach((q, idx) => {
+          const essayLabel = getEssayRowLabel(idx, groupedEssay4ab);
           const steps =
             q.essayRubric && q.essayRubric.length > 0
               ? q.essayRubric
@@ -2186,7 +2256,7 @@ function buildExamPaperWordChildren(
                       q.essaySolution ||
                       q.explanation ||
                       'Trình bày lời giải chi tiết đúng yêu cầu.',
-                    points: config.essayPoints,
+                    points: getQuestionPointValue(q, config, config.essayPoints),
                   },
                 ];
 
@@ -2208,7 +2278,7 @@ function buildExamPaperWordChildren(
                           rIdx === 0
                             ? [
                                 new TextRun({
-                                  text: String(idx + 1),
+                                  text: essayLabel,
                                   font: FONT_FAMILY,
                                   size: SMALL_SIZE,
                                 }),
@@ -2574,11 +2644,16 @@ function buildExamPaperWordChildren(
               ? `${q.essaySolution}${q.explanation && q.explanation.trim()!==q.essaySolution.trim() ? `\nGhi chú: ${q.explanation}` : ''}`
               : solution735(q);
 
+          const isGroupedEssay =
+            q.type === 'essay' && isGroupedEssay4ab(list, config);
+          const itemHeading = isGroupedEssay
+            ? `${prefix} — Bài ${getEssayRowLabel(idx, true)}: `
+            : `${prefix} — Câu ${idx + 1}: `;
           children.push(
             ...buildRichParagraphs(bodyText, {
               prefixRuns: [
                 new TextRun({
-                  text: `${prefix} — Câu ${idx + 1}: `,
+                  text: itemHeading,
                   font: FONT_FAMILY,
                   size: SMALL_SIZE,
                   bold: true,
@@ -4041,10 +4116,10 @@ export async function buildMixedExamSetDocxBlob(
     const shortList = questions.filter((q) => q.type === 'short_answer');
     const essayList = questions.filter((q) => q.type === 'essay');
 
-    const mcqTotal = Number((mcqList.length * config.mcqPoints).toFixed(2));
-    const tfTotal = Number((tfList.length * config.tfPoints).toFixed(2));
-    const shortTotal = Number((shortList.length * config.shortPoints).toFixed(2));
-    const essayTotal = Number((essayList.length * config.essayPoints).toFixed(2));
+    const mcqTotal = sumQuestionsPointValue(mcqList, config, config.mcqPoints);
+    const tfTotal = sumQuestionsPointValue(tfList, config, config.tfPoints);
+    const shortTotal = sumQuestionsPointValue(shortList, config, config.shortPoints);
+    const essayTotal = sumQuestionsPointValue(essayList, config, config.essayPoints);
     const grandTotal = Number((mcqTotal + tfTotal + shortTotal + essayTotal).toFixed(2));
 
     if (vIdx > 0) {
@@ -4286,6 +4361,7 @@ export async function buildMixedExamSetDocxBlob(
     }
 
     if (essayList.length > 0) {
+      const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
       children.push(
         new Paragraph({
           keepNext: true,
@@ -4295,15 +4371,50 @@ export async function buildMixedExamSetDocxBlob(
         new Paragraph({
           keepNext: true,
           spacing: { after: 80 },
-          children: [new TextRun({ text: `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`, font: FONT_FAMILY, size: SMALL_SIZE, italics: true, color: '475569' })],
+          children: [
+            new TextRun({
+              text: groupedEssay4ab
+                ? 'Thí sinh trình bày lời giải chi tiết từ bài 1 đến bài 4.'
+                : `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`,
+              font: FONT_FAMILY,
+              size: SMALL_SIZE,
+              italics: true,
+              color: '475569',
+            }),
+          ],
         })
       );
       essayList.forEach((q, idx) => {
+        const qEssayPts = getQuestionPointValue(q, config, config.essayPoints);
+        if (groupedEssay4ab && idx === 3) {
+          const nextPts = getQuestionPointValue(essayList[4], config, config.essayPoints);
+          children.push(
+            new Paragraph({
+              keepNext: true,
+              spacing: { before: 80, after: 30 },
+              children: [
+                new TextRun({
+                  text: `Bài 4 (${formatScore(Number((qEssayPts + nextPts).toFixed(2)))} điểm).`,
+                  font: FONT_FAMILY,
+                  size: BASE_SIZE,
+                  bold: true,
+                }),
+              ],
+            })
+          );
+        }
+        const prefixText = groupedEssay4ab
+          ? idx === 3
+            ? `a) (${formatScore(qEssayPts)} điểm). `
+            : idx === 4
+            ? `b) (${formatScore(qEssayPts)} điểm). `
+            : `Bài ${idx + 1} (${formatScore(qEssayPts)} điểm). `
+          : `Câu ${idx + 1} (${formatScore(qEssayPts)} điểm). `;
         children.push(
           ...buildRichParagraphs(q.prompt, {
-            prefixRuns: [new TextRun({ text: `Câu ${idx + 1} (${formatScore(config.essayPoints)} điểm). `, font: FONT_FAMILY, size: BASE_SIZE, bold: true })],
-            spacingBefore: 80,
-            spacingAfter: 100,
+            prefixRuns: [new TextRun({ text: prefixText, font: FONT_FAMILY, size: BASE_SIZE, bold: true })],
+            spacingBefore: groupedEssay4ab && (idx === 3 || idx === 4) ? 30 : 80,
+            spacingAfter: groupedEssay4ab && idx === 3 ? 60 : 100,
             imageMap,
             ommlMap: q.preservedOmmlMap,
           }),
@@ -4473,10 +4584,15 @@ export async function buildMixedExamSetDocxBlob(
           const body = q.type === 'essay' && q.essaySolution
             ? `${q.essaySolution}${q.explanation ? `\nGhi chú: ${q.explanation}` : ''}`
             : q.explanation || 'Xem đáp án chuẩn.';
+          const isGroupedEssay =
+            q.type === 'essay' && isGroupedEssay4ab(list, config);
+          const itemHeading = isGroupedEssay
+            ? `${label} — Bài ${getEssayRowLabel(idx, true)}`
+            : `${label} — Câu ${idx + 1}`;
           children.push(
             ...buildRichParagraphs(body, {
               prefixRuns: [
-                new TextRun({ text: `${label} — Câu ${idx + 1}`, font: FONT_FAMILY, size: SMALL_SIZE, bold: true, color: '1E3A8A' }),
+                new TextRun({ text: itemHeading, font: FONT_FAMILY, size: SMALL_SIZE, bold: true, color: '1E3A8A' }),
                 new TextRun({ text: `${keyLabel}: `, font: FONT_FAMILY, size: SMALL_SIZE, bold: true, color: '047857' }),
               ],
               style: { size: SMALL_SIZE },
@@ -4544,7 +4660,9 @@ export async function exportMatrixDossierToWord(
   const imageMap = await prepareWordImagesMap(buildExamQuestions(config));
 
   if (levelMode === '3_levels') {
-    const report = buildAnGiangMatrixReportData(rows, pointsPerType, assignments);
+    const tfCountMode = dossier.tfCountMode || 'question';
+    const isStatementMatrix = tfCountMode === 'statement';
+    const report = buildAnGiangMatrixReportData(rows, pointsPerType, assignments, tfCountMode);
     const agencyLine = (
       dossier.headerAgencyLine || 'SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG'
     ).toUpperCase();
@@ -4698,13 +4816,8 @@ export async function exportMatrixDossierToWord(
       });
 
     // =========================================================================
-    // PAGE 1: MA TRẬN CHUNG (SỞ GD&ĐT AN GIANG — 18 COLUMNS)
+    // PAGE 1: MA TRẬN ĐỀ KIỂM TRA (19 cols for Cuối HK1 statement mode, or 18 cols MA TRẬN CHUNG)
     // =========================================================================
-    const AG_W_TT = 4;
-    const AG_W_CHAP = 24;
-    const AG_W_NUM = 4.4; // 15 numeric cols = 66%
-    const AG_W_PCT = 6; // 4 + 24 + 66 + 6 = 100%
-
     children.push(
       buildAnGiangHeaderTable(),
       new Paragraph({
@@ -4712,7 +4825,7 @@ export async function exportMatrixDossierToWord(
         spacing: { before: 140, after: 140 },
         children: [
           new TextRun({
-            text: 'MA TRẬN CHUNG',
+            text: isStatementMatrix ? 'MA TRẬN ĐỀ KIỂM TRA' : 'MA TRẬN CHUNG',
             font: FONT_FAMILY,
             size: BASE_SIZE,
             bold: true,
@@ -4720,6 +4833,284 @@ export async function exportMatrixDossierToWord(
         ],
       })
     );
+
+    if (isStatementMatrix) {
+      const F_TT = 4;
+      const F_CHAP = 14;
+      const F_UNIT = 25;
+      const F_NUM = 3.4; // 15 numeric cols = 51%
+      const F_PCT = 6; // 4 + 14 + 25 + 51 + 6 = 100%
+
+      const fHeader1 = new TableRow({
+        tableHeader: true,
+        children: [
+          makeGridCell({ text: 'TT', widthPct: F_TT, rowSpan: 4, bold: true, size: 19 }),
+          makeGridCell({ text: 'Chủ đề/Chương', widthPct: F_CHAP, rowSpan: 4, bold: true, size: 19 }),
+          makeGridCell({ text: 'Nội dung/đơn vị kiến thức', widthPct: F_UNIT, rowSpan: 4, bold: true, size: 19 }),
+          makeGridCell({ text: 'Mức độ đánh giá', widthPct: F_NUM * 12, columnSpan: 12, bold: true, size: 19 }),
+          makeGridCell({ text: 'Tổng', widthPct: F_NUM * 3, columnSpan: 3, rowSpan: 3, bold: true, size: 19 }),
+          makeGridCell({ text: 'Tỉ lệ\n%\nđiểm', widthPct: F_PCT, rowSpan: 4, bold: true, size: 18 }),
+        ],
+      });
+
+      const fHeader2 = new TableRow({
+        tableHeader: true,
+        children: [
+          makeGridCell({ text: 'TNKQ', widthPct: F_NUM * 9, columnSpan: 9, bold: true, size: 19 }),
+          makeGridCell({ text: 'Tự luận', widthPct: F_NUM * 3, columnSpan: 3, rowSpan: 2, bold: true, size: 19 }),
+        ],
+      });
+
+      const fHeader3 = new TableRow({
+        tableHeader: true,
+        children: [
+          makeGridCell({ text: 'Nhiều lựa chọn', widthPct: F_NUM * 3, columnSpan: 3, size: 17 }),
+          makeGridCell({ text: 'Đúng – Sai', widthPct: F_NUM * 3, columnSpan: 3, size: 17 }),
+          makeGridCell({ text: 'Trả lời ngắn', widthPct: F_NUM * 3, columnSpan: 3, size: 17 }),
+        ],
+      });
+
+      const fHeader4 = new TableRow({
+        tableHeader: true,
+        children: Array.from({ length: 5 }).flatMap(() =>
+          LEVELS_3.map((lvl) =>
+            makeGridCell({
+              text: LEVEL_3_LABELS[lvl],
+              widthPct: F_NUM,
+              bold: true,
+              size: 16,
+              padH: 8,
+            })
+          )
+        ),
+      });
+
+      const fBodyRows: TableRow[] = [];
+      report.chapterGroups.forEach((grp) => {
+        grp.units.forEach((unit, uIdx) => {
+          fBodyRows.push(
+            new TableRow({
+              cantSplit: true,
+              children: [
+                makeGridCell({
+                  text: uIdx === 0 ? String(grp.orderIndex) : '',
+                  widthPct: F_TT,
+                  verticalMerge: uIdx === 0 ? VerticalMergeType.RESTART : VerticalMergeType.CONTINUE,
+                  size: 18,
+                }),
+                makeGridCell({
+                  text: uIdx === 0 ? grp.chapterTitle : '',
+                  widthPct: F_CHAP,
+                  verticalMerge: uIdx === 0 ? VerticalMergeType.RESTART : VerticalMergeType.CONTINUE,
+                  size: 18,
+                  align: AlignmentType.LEFT,
+                  padH: 45,
+                }),
+                makeGridCell({
+                  text: unit.unitTitle,
+                  widthPct: F_UNIT,
+                  size: 18,
+                  align: AlignmentType.LEFT,
+                  padH: 45,
+                }),
+                ...QUESTION_TYPES.flatMap((t) =>
+                  LEVELS_3.map((lvl) => {
+                    const c = unit.counts[t][lvl];
+                    return makeGridCell({
+                      text: c > 0 ? String(c) : '',
+                      widthPct: F_NUM,
+                      size: 18,
+                      padH: 8,
+                    });
+                  })
+                ),
+                ...LEVELS_3.map((lvl) => {
+                  const c = unit.totalByLevel[lvl];
+                  return makeGridCell({
+                    text: c > 0 ? String(c) : '',
+                    widthPct: F_NUM,
+                    size: 18,
+                    padH: 8,
+                  });
+                }),
+                makeGridCell({
+                  text: formatPctComma(unit.unitPointsPct),
+                  widthPct: F_PCT,
+                  size: 18,
+                }),
+              ],
+            })
+          );
+        });
+      });
+
+      const fFooterCount = new TableRow({
+        cantSplit: true,
+        children: [
+          makeGridCell({
+            text: 'Tổng số câu',
+            widthPct: F_TT + F_CHAP + F_UNIT,
+            columnSpan: 3,
+            bold: true,
+            size: 18,
+          }),
+          ...QUESTION_TYPES.flatMap((t) =>
+            LEVELS_3.map((lvl) => {
+              const c = report.totalCountByTypeLevel[t][lvl];
+              return makeGridCell({
+                text: c > 0 ? String(c) : '',
+                widthPct: F_NUM,
+                bold: true,
+                size: 18,
+                padH: 8,
+              });
+            })
+          ),
+          ...LEVELS_3.map((lvl) =>
+            makeGridCell({
+              text: String(report.totalCountByLevel[lvl]),
+              widthPct: F_NUM,
+              bold: true,
+              size: 18,
+              padH: 8,
+            })
+          ),
+          makeGridCell({
+            text: String(report.totalQuestions),
+            widthPct: F_PCT,
+            bold: true,
+            size: 18,
+          }),
+        ],
+      });
+
+      const fFooterScore = new TableRow({
+        cantSplit: true,
+        children: [
+          makeGridCell({
+            text: 'Tổng số điểm',
+            widthPct: F_TT + F_CHAP + F_UNIT,
+            columnSpan: 3,
+            bold: true,
+            size: 18,
+          }),
+          ...QUESTION_TYPES.map((t) => {
+            const pSum = LEVELS_3.reduce((s, lvl) => s + report.totalPointsByTypeLevel[t][lvl], 0);
+            return makeGridCell({
+              text: formatScoreComma(pSum),
+              widthPct: F_NUM * 3,
+              columnSpan: 3,
+              bold: true,
+              size: 18,
+            });
+          }),
+          ...LEVELS_3.map((lvl) =>
+            makeGridCell({
+              text: formatScoreComma(report.totalPointsByLevel[lvl]),
+              widthPct: F_NUM,
+              bold: true,
+              size: 17,
+              padH: 6,
+            })
+          ),
+          makeGridCell({
+            text: formatScoreComma(report.totalPoints),
+            widthPct: F_PCT,
+            bold: true,
+            size: 18,
+          }),
+        ],
+      });
+
+      const fFooterPct = new TableRow({
+        cantSplit: true,
+        children: [
+          makeGridCell({
+            text: 'Tỉ lệ %',
+            widthPct: F_TT + F_CHAP + F_UNIT,
+            columnSpan: 3,
+            bold: true,
+            size: 18,
+          }),
+          ...QUESTION_TYPES.map((t) =>
+            makeGridCell({
+              text: formatPctComma(report.partPointsPct[t]),
+              widthPct: F_NUM * 3,
+              columnSpan: 3,
+              bold: true,
+              size: 18,
+            })
+          ),
+          ...LEVELS_3.map((lvl) =>
+            makeGridCell({
+              text: formatPctComma(report.levelPointsPct[lvl]),
+              widthPct: F_NUM,
+              bold: true,
+              size: 18,
+              padH: 6,
+            })
+          ),
+          makeGridCell({
+            text: '100',
+            widthPct: F_PCT,
+            bold: true,
+            size: 18,
+          }),
+        ],
+      });
+
+      children.push(
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          layout: TableLayoutType.FIXED,
+          borders: AN_GIANG_BORDERS,
+          rows: [
+            fHeader1,
+            fHeader2,
+            fHeader3,
+            fHeader4,
+            ...fBodyRows,
+            fFooterCount,
+            fFooterScore,
+            fFooterPct,
+          ],
+        })
+      );
+
+      if (dossier.matrixNotes && dossier.matrixNotes.length > 0) {
+        children.push(
+          new Paragraph({
+            spacing: { before: 120, after: 40 },
+            children: [
+              new TextRun({
+                text: 'Ghi chú:',
+                font: FONT_FAMILY,
+                size: SMALL_SIZE,
+                bold: true,
+              }),
+            ],
+          }),
+          ...dossier.matrixNotes.map(
+            (note) =>
+              new Paragraph({
+                indent: { left: 260 },
+                spacing: { after: 40 },
+                children: [
+                  new TextRun({
+                    text: `- ${note}`,
+                    font: FONT_FAMILY,
+                    size: SMALL_SIZE,
+                  }),
+                ],
+              })
+          )
+        );
+      }
+    } else {
+    const AG_W_TT = 4;
+    const AG_W_CHAP = 24;
+    const AG_W_NUM = 4.4; // 15 numeric cols = 66%
+    const AG_W_PCT = 6; // 4 + 24 + 66 + 6 = 100%
 
     const chungHeaderRow1 = new TableRow({
       tableHeader: true,
@@ -4859,7 +5250,7 @@ export async function exportMatrixDossierToWord(
               });
             }),
             makeGridCell({
-              text: String(grp.chapterPointsPct),
+              text: formatPctComma(grp.chapterPointsPct),
               widthPct: AG_W_PCT,
               bold: true,
               size: 19,
@@ -4976,7 +5367,7 @@ export async function exportMatrixDossierToWord(
         }),
         ...QUESTION_TYPES.map((t) =>
           makeGridCell({
-            text: String(report.partPointsPct[t]),
+            text: formatPctComma(report.partPointsPct[t]),
             widthPct: AG_W_NUM * 3,
             columnSpan: 3,
             bold: true,
@@ -4986,7 +5377,7 @@ export async function exportMatrixDossierToWord(
         ),
         ...LEVELS_3.map((lvl) =>
           makeGridCell({
-            text: String(report.levelPointsPct[lvl]),
+            text: formatPctComma(report.levelPointsPct[lvl]),
             widthPct: AG_W_NUM,
             bold: true,
             color: 'DC2626',
@@ -5022,6 +5413,7 @@ export async function exportMatrixDossierToWord(
         ],
       })
     );
+    }
 
     // =========================================================================
     // PAGE 2: MA TRẬN ĐẶC TẢ (SỞ GD&ĐT AN GIANG — 16 COLUMNS)
@@ -5276,7 +5668,7 @@ export async function exportMatrixDossierToWord(
         }),
         ...QUESTION_TYPES.map((t) =>
           makeGridCell({
-            text: String(report.partPointsPct[t]),
+            text: formatPctComma(report.partPointsPct[t]),
             widthPct: SPEC_W_NUM * 3,
             columnSpan: 3,
             bold: true,
@@ -6118,7 +6510,8 @@ function summary736(config:ExamConfig,variants:{code:string;items:Question[]}[])
   if(essays.length){
     children.push(line('IV. Tự luận · Chung cho tất cả mã đề',true));
     essays.forEach((q,i)=>{
-      children.push(line('Câu '+(i+1)+' ('+formatScore(config.essayPoints)+' điểm)',true));
+      const qEssayPts = getQuestionPointValue(q, config, config.essayPoints);
+      children.push(line('Câu '+(i+1)+' ('+formatScore(qEssayPts)+' điểm)',true));
       const solution=q.essaySolution?.trim()||q.explanation?.trim();
       if(solution)children.push(...buildRichParagraphs(solution,{ommlMap:q.preservedOmmlMap}));
       q.essayRubric?.forEach(r=>children.push(...buildRichParagraphs('• '+r.step+' ('+formatScore(r.points)+' điểm)',{ommlMap:q.preservedOmmlMap})));

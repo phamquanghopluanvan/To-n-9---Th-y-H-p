@@ -62,6 +62,44 @@ const formatScoreComma = (val: number): string => {
   return rounded.toString().replace('.', ',');
 };
 
+const formatPctComma = (val: number): string => {
+  if (!Number.isFinite(val)) return '0';
+  const rounded = Number(val.toFixed(1));
+  if (Number.isInteger(rounded)) return String(rounded);
+  return rounded.toString().replace('.', ',');
+};
+
+const getQuestionPointValue = (
+  q: Question,
+  config: ExamConfig,
+  fallbackPoints: number
+): number =>
+  config.hasVariablePoints && typeof q.defaultPoints === 'number' && Number.isFinite(q.defaultPoints)
+    ? q.defaultPoints
+    : fallbackPoints;
+
+const sumQuestionsPointValue = (
+  list: Question[],
+  config: ExamConfig,
+  fallbackPoints: number
+): number =>
+  config.hasVariablePoints
+    ? Number(list.reduce((s, q) => s + getQuestionPointValue(q, config, fallbackPoints), 0).toFixed(2))
+    : Number((list.length * fallbackPoints).toFixed(2));
+
+const isGroupedEssay4ab = (essayList: Question[], config: ExamConfig): boolean => {
+  if (essayList.length !== 5 || !config.hasVariablePoints) return false;
+  const p4 = essayList[3]?.defaultPoints;
+  const p5 = essayList[4]?.defaultPoints;
+  return (
+    Math.abs((typeof p4 === 'number' ? p4 : 0) - 0.5) < 0.01 &&
+    Math.abs((typeof p5 === 'number' ? p5 : 0) - 0.5) < 0.01
+  );
+};
+
+const getEssayRowLabel = (idx: number, grouped: boolean): string =>
+  grouped ? (idx === 3 ? '4a' : idx === 4 ? '4b' : String(idx + 1)) : String(idx + 1);
+
 const toSafeFileSlug = (str: string): string =>
   str
     .normalize('NFD')
@@ -915,10 +953,10 @@ function buildExamPaperPdfBlocks(
   const shortList = questions.filter((q) => q.type === 'short_answer');
   const essayList = questions.filter((q) => q.type === 'essay');
 
-  const mcqTotal = Number((mcqList.length * config.mcqPoints).toFixed(2));
-  const tfTotal = Number((tfList.length * config.tfPoints).toFixed(2));
-  const shortTotal = Number((shortList.length * config.shortPoints).toFixed(2));
-  const essayTotal = Number((essayList.length * config.essayPoints).toFixed(2));
+  const mcqTotal = sumQuestionsPointValue(mcqList, config, config.mcqPoints);
+  const tfTotal = sumQuestionsPointValue(tfList, config, config.tfPoints);
+  const shortTotal = sumQuestionsPointValue(shortList, config, config.shortPoints);
+  const essayTotal = sumQuestionsPointValue(essayList, config, config.essayPoints);
   const grandTotal = Number((mcqTotal + tfTotal + shortTotal + essayTotal).toFixed(2));
 
   const scopeLabel = getExamScopeLabel(config);
@@ -1105,6 +1143,7 @@ function buildExamPaperPdfBlocks(
 
   // PART IV: Essay (No hints/rubric on student paper!)
   if (essayList.length > 0) {
+    const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
     blocks.push({
       keepWithNext: true,
       html: `
@@ -1113,18 +1152,39 @@ function buildExamPaperPdfBlocks(
             PHẦN IV. Tự luận (${formatScore(essayTotal)} điểm)
           </div>
           <div style="font-size:11px;font-style:italic;color:#475569;">
-            Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.
+            ${
+              groupedEssay4ab
+                ? 'Thí sinh trình bày lời giải chi tiết từ bài 1 đến bài 4.'
+                : `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`
+            }
           </div>
         </div>
       `,
     });
 
     essayList.forEach((q, idx) => {
+      const qEssayPts = getQuestionPointValue(q, config, config.essayPoints);
+      const nextPts =
+        groupedEssay4ab && idx === 3
+          ? getQuestionPointValue(essayList[4], config, config.essayPoints)
+          : 0;
+      const bai4Header =
+        groupedEssay4ab && idx === 3
+          ? `<div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px;">Bài 4 (${formatScore(Number((qEssayPts + nextPts).toFixed(2)))} điểm).</div>`
+          : '';
+      const prefixLabel = groupedEssay4ab
+        ? idx === 3
+          ? `a) (${formatScore(qEssayPts)} điểm).`
+          : idx === 4
+          ? `b) (${formatScore(qEssayPts)} điểm).`
+          : `Bài ${idx + 1} (${formatScore(qEssayPts)} điểm).`
+        : `Câu ${idx + 1} (${formatScore(qEssayPts)} điểm).`;
       blocks.push({
         html: `
-          <div style="margin-bottom:12px;">
-            <div style="font-size:12px;color:#0f172a;">
-              <strong>Câu ${idx + 1} (${formatScore(config.essayPoints)} điểm).</strong> ${renderMathToHtml(q.prompt, q.images)}${renderStandaloneQuestionImagesHtml(q)}
+          <div style="margin-bottom:${groupedEssay4ab && idx === 3 ? 6 : 12}px;">
+            ${bai4Header}
+            <div style="font-size:12px;color:#0f172a;${groupedEssay4ab && (idx === 3 || idx === 4) ? 'padding-left:10px;' : ''}">
+              <strong>${prefixLabel}</strong> ${renderMathToHtml(q.prompt, q.images)}${renderStandaloneQuestionImagesHtml(q)}
             </div>
           </div>
         `,
@@ -1309,8 +1369,9 @@ function buildExamPaperPdfBlocks(
         }
       }
 
-      // PHẦN IV: Essay Rubric Table (Câu | Nội dung | Điểm)
+      // PHẦN IV: Essay Rubric Table (Câu/Bài | Nội dung | Điểm)
       if (essayList.length > 0) {
+        const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
         blocks.push({
           keepWithNext: true,
           html: `
@@ -1325,7 +1386,7 @@ function buildExamPaperPdfBlocks(
               </colgroup>
               <thead>
                 <tr>
-                  <th style="${agBorder}padding:5px 4px;text-align:center;font-weight:800;">Câu</th>
+                  <th style="${agBorder}padding:5px 4px;text-align:center;font-weight:800;">${groupedEssay4ab ? 'Bài' : 'Câu'}</th>
                   <th style="${agBorder}padding:5px 8px;text-align:center;font-weight:800;">Nội dung</th>
                   <th style="${agBorder}padding:5px 4px;text-align:center;font-weight:800;">Điểm</th>
                 </tr>
@@ -1335,13 +1396,14 @@ function buildExamPaperPdfBlocks(
         });
 
         essayList.forEach((q, idx) => {
+          const essayLabel = getEssayRowLabel(idx, groupedEssay4ab);
           const steps =
             q.essayRubric && q.essayRubric.length > 0
               ? q.essayRubric
               : [
                   {
                     step: q.essaySolution || q.explanation || 'Trình bày lời giải chi tiết đúng yêu cầu.',
-                    points: config.essayPoints,
+                    points: getQuestionPointValue(q, config, config.essayPoints),
                   },
                 ];
 
@@ -1349,7 +1411,7 @@ function buildExamPaperPdfBlocks(
             .map((r, rIdx) => {
               const firstCol =
                 rIdx === 0
-                  ? `<td rowspan="${steps.length}" style="${agBorder}padding:5px 4px;text-align:center;vertical-align:middle;font-weight:400;">${idx + 1}</td>`
+                  ? `<td rowspan="${steps.length}" style="${agBorder}padding:5px 4px;text-align:center;vertical-align:middle;font-weight:400;">${essayLabel}</td>`
                   : '';
               return `
                 <tr>
@@ -1529,10 +1591,15 @@ function buildExamPaperPdfBlocks(
               ? `${renderMathToHtml(q.essaySolution)}${q.explanation ? `<div style="margin-top:3px;color:#475569;">${renderMathToHtml(q.explanation)}</div>` : ''}`
               : renderMathToHtml(q.explanation);
 
+          const isGroupedEssay =
+            q.type === 'essay' && isGroupedEssay4ab(list, config);
+          const itemHeading = isGroupedEssay
+            ? `${prefix} — Bài ${getEssayRowLabel(idx, true)}:`
+            : `${prefix} — Câu ${idx + 1}:`;
           blocks.push({
             html: `
               <div style="margin-bottom:8px;padding:7px 9px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;font-size:11px;">
-                <div style="font-weight:800;color:#1e3a8a;margin-bottom:2px;">${prefix} — Câu ${idx + 1}:</div>
+                <div style="font-weight:800;color:#1e3a8a;margin-bottom:2px;">${itemHeading}</div>
                 <div style="color:#1e293b;">${solBody}</div>
                 ${rubricHtml}
               </div>
@@ -1848,10 +1915,10 @@ export async function exportMixedExamSetToPdf(
     const shortList = questions.filter((q) => q.type === 'short_answer');
     const essayList = questions.filter((q) => q.type === 'essay');
 
-    const mcqTotal = Number((mcqList.length * config.mcqPoints).toFixed(2));
-    const tfTotal = Number((tfList.length * config.tfPoints).toFixed(2));
-    const shortTotal = Number((shortList.length * config.shortPoints).toFixed(2));
-    const essayTotal = Number((essayList.length * config.essayPoints).toFixed(2));
+    const mcqTotal = sumQuestionsPointValue(mcqList, config, config.mcqPoints);
+    const tfTotal = sumQuestionsPointValue(tfList, config, config.tfPoints);
+    const shortTotal = sumQuestionsPointValue(shortList, config, config.shortPoints);
+    const essayTotal = sumQuestionsPointValue(essayList, config, config.essayPoints);
     const grandTotal = Number((mcqTotal + tfTotal + shortTotal + essayTotal).toFixed(2));
 
     blocks.push({
@@ -2012,6 +2079,7 @@ export async function exportMixedExamSetToPdf(
     }
 
     if (essayList.length > 0) {
+      const groupedEssay4ab = isGroupedEssay4ab(essayList, config);
       blocks.push({
         keepWithNext: true,
         html: `
@@ -2020,17 +2088,38 @@ export async function exportMixedExamSetToPdf(
               PHẦN IV. Tự luận (${formatScore(essayTotal)} điểm)
             </div>
             <div style="font-size:11px;font-style:italic;color:#475569;">
-              Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.
+              ${
+                groupedEssay4ab
+                  ? 'Thí sinh trình bày lời giải chi tiết từ bài 1 đến bài 4.'
+                  : `Thí sinh trình bày lời giải chi tiết từ câu 1 đến câu ${essayList.length}.`
+              }
             </div>
           </div>
         `,
       });
       essayList.forEach((q, idx) => {
+        const qEssayPts = getQuestionPointValue(q, config, config.essayPoints);
+        const nextPts =
+          groupedEssay4ab && idx === 3
+            ? getQuestionPointValue(essayList[4], config, config.essayPoints)
+            : 0;
+        const bai4Header =
+          groupedEssay4ab && idx === 3
+            ? `<div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px;">Bài 4 (${formatScore(Number((qEssayPts + nextPts).toFixed(2)))} điểm).</div>`
+            : '';
+        const prefixLabel = groupedEssay4ab
+          ? idx === 3
+            ? `a) (${formatScore(qEssayPts)} điểm).`
+            : idx === 4
+            ? `b) (${formatScore(qEssayPts)} điểm).`
+            : `Bài ${idx + 1} (${formatScore(qEssayPts)} điểm).`
+          : `Câu ${idx + 1} (${formatScore(qEssayPts)} điểm).`;
         blocks.push({
           html: `
-            <div style="margin-bottom:12px;">
-              <div style="font-size:12px;color:#0f172a;">
-                <strong>Câu ${idx + 1} (${formatScore(config.essayPoints)} điểm).</strong> ${renderMathToHtml(q.prompt, q.images)}${renderStandaloneQuestionImagesHtml(q)}
+            <div style="margin-bottom:${groupedEssay4ab && idx === 3 ? 6 : 12}px;">
+              ${bai4Header}
+              <div style="font-size:12px;color:#0f172a;${groupedEssay4ab && (idx === 3 || idx === 4) ? 'padding-left:10px;' : ''}">
+                <strong>${prefixLabel}</strong> ${renderMathToHtml(q.prompt, q.images)}${renderStandaloneQuestionImagesHtml(q)}
               </div>
             </div>
           `,
@@ -2202,10 +2291,15 @@ export async function exportMixedExamSetToPdf(
               ? `${renderMathToHtml(q.essaySolution, q.images)}${q.explanation ? `<div style="margin-top:3px;color:#475569;">${renderMathToHtml(q.explanation, q.images)}</div>` : ''}`
               : renderMathToHtml(q.explanation || 'Xem đáp án chuẩn.', q.images);
 
+          const isGroupedEssay =
+            q.type === 'essay' && isGroupedEssay4ab(list, config);
+          const itemHeading = isGroupedEssay
+            ? `${label} — Bài ${getEssayRowLabel(idx, true)}`
+            : `${label} — Câu ${idx + 1}`;
           blocks.push({
             html: `
               <div style="margin-bottom:6px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;font-size:10.8px;">
-                <div style="font-weight:800;color:#1e3a8a;margin-bottom:2px;">${label} — Câu ${idx + 1}<span style="color:#047857;">${escapeHtml(keyBadge)}</span></div>
+                <div style="font-weight:800;color:#1e3a8a;margin-bottom:2px;">${itemHeading}<span style="color:#047857;">${escapeHtml(keyBadge)}</span></div>
                 <div style="color:#1e293b;">${solText}</div>
               </div>
             `,
@@ -2250,7 +2344,9 @@ export async function exportMatrixDossierToPdf(
   const blocks: PdfBlock[] = [];
 
   if (levelMode === '3_levels') {
-    const report = buildAnGiangMatrixReportData(rows, pointsPerType, assignments);
+    const tfCountMode = dossier.tfCountMode || 'question';
+    const isStatementMatrix = tfCountMode === 'statement';
+    const report = buildAnGiangMatrixReportData(rows, pointsPerType, assignments, tfCountMode);
     const agencyLine = (
       dossier.headerAgencyLine || 'SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG'
     ).toUpperCase();
@@ -2278,6 +2374,148 @@ export async function exportMatrixDossierToPdf(
 
     const cellBorder = 'border:1px solid #334155;';
 
+    if (isStatementMatrix) {
+      // PAGE 1: MA TRẬN ĐỀ KIỂM TRA (19 cols, exact 706px colgroup)
+      const finalColGroup = `
+        <colgroup>
+          <col style="width:22px;" />
+          <col style="width:88px;" />
+          <col style="width:146px;" />
+          ${Array.from({ length: 15 }).map(() => '<col style="width:27px;" />').join('')}
+          <col style="width:45px;" />
+        </colgroup>
+      `;
+
+      const finalBodyHtml = report.chapterGroups
+        .map((grp) =>
+          grp.units
+            .map((unit, uIdx) => {
+              const mergedPrefix =
+                uIdx === 0
+                  ? `
+                    <td rowspan="${grp.units.length}" style="${cellBorder}padding:4px 2px;text-align:center;vertical-align:middle;">${grp.orderIndex}</td>
+                    <td rowspan="${grp.units.length}" style="${cellBorder}padding:4px 5px;text-align:left;vertical-align:middle;">${escapeHtml(grp.chapterTitle)}</td>
+                  `
+                  : '';
+              const typeCells = QUESTION_TYPES.flatMap((t) =>
+                LEVELS_3.map((lvl) => {
+                  const c = unit.counts[t][lvl];
+                  return `<td style="${cellBorder}padding:4px 1px;text-align:center;">${c > 0 ? c : ''}</td>`;
+                })
+              ).join('');
+              const totCells = LEVELS_3.map((lvl) => {
+                const c = unit.totalByLevel[lvl];
+                return `<td style="${cellBorder}padding:4px 1px;text-align:center;">${c > 0 ? c : ''}</td>`;
+              }).join('');
+              return `
+                <tr>
+                  ${mergedPrefix}
+                  <td style="${cellBorder}padding:4px 5px;text-align:left;vertical-align:middle;">${escapeHtml(unit.unitTitle)}</td>
+                  ${typeCells}
+                  ${totCells}
+                  <td style="${cellBorder}padding:4px 2px;text-align:center;">${formatPctComma(unit.unitPointsPct)}</td>
+                </tr>
+              `;
+            })
+            .join('')
+        )
+        .join('');
+
+      const finalFooterCountHtml = `
+        <tr style="font-weight:700;">
+          <td colspan="3" style="${cellBorder}padding:4px 6px;text-align:center;">Tổng số câu</td>
+          ${QUESTION_TYPES.flatMap((t) =>
+            LEVELS_3.map((lvl) => {
+              const c = report.totalCountByTypeLevel[t][lvl];
+              return `<td style="${cellBorder}padding:4px 1px;text-align:center;">${c > 0 ? c : ''}</td>`;
+            })
+          ).join('')}
+          ${LEVELS_3.map((lvl) => `<td style="${cellBorder}padding:4px 1px;text-align:center;">${report.totalCountByLevel[lvl]}</td>`).join('')}
+          <td style="${cellBorder}padding:4px 2px;text-align:center;">${report.totalQuestions}</td>
+        </tr>
+      `;
+
+      const finalFooterScoreHtml = `
+        <tr style="font-weight:700;">
+          <td colspan="3" style="${cellBorder}padding:4px 6px;text-align:center;">Tổng số điểm</td>
+          ${QUESTION_TYPES.map((t) => {
+            const pSum = LEVELS_3.reduce((s, lvl) => s + report.totalPointsByTypeLevel[t][lvl], 0);
+            return `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${formatScoreComma(pSum)}</td>`;
+          }).join('')}
+          ${LEVELS_3.map((lvl) => `<td style="${cellBorder}padding:4px 1px;text-align:center;font-size:10px;">${formatScoreComma(report.totalPointsByLevel[lvl])}</td>`).join('')}
+          <td style="${cellBorder}padding:4px 2px;text-align:center;">${formatScoreComma(report.totalPoints)}</td>
+        </tr>
+      `;
+
+      const finalFooterPctHtml = `
+        <tr style="font-weight:700;">
+          <td colspan="3" style="${cellBorder}padding:4px 6px;text-align:center;">Tỉ lệ %</td>
+          ${QUESTION_TYPES.map((t) => `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${formatPctComma(report.partPointsPct[t])}</td>`).join('')}
+          ${LEVELS_3.map((lvl) => `<td style="${cellBorder}padding:4px 1px;text-align:center;">${formatPctComma(report.levelPointsPct[lvl])}</td>`).join('')}
+          <td style="${cellBorder}padding:4px 2px;text-align:center;">100</td>
+        </tr>
+      `;
+
+      const notesHtml =
+        dossier.matrixNotes && dossier.matrixNotes.length > 0
+          ? `
+            <div style="margin-top:10px;font-size:11px;line-height:1.4;color:#0f172a;">
+              <div style="font-weight:800;margin-bottom:3px;">Ghi chú:</div>
+              ${dossier.matrixNotes
+                .map((note) => `<div style="padding-left:14px;margin-bottom:2px;">- ${escapeHtml(note)}</div>`)
+                .join('')}
+            </div>
+          `
+          : '';
+
+      blocks.push({
+        html: `
+          ${anGiangHeaderHtml}
+          <div style="text-align:center;font-size:13.5px;font-weight:900;color:#0f172a;margin:8px 0 10px 0;">
+            MA TRẬN ĐỀ KIỂM TRA
+          </div>
+          <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:10.5px;line-height:1.28;">
+            ${finalColGroup}
+            <thead>
+              <tr>
+                <th rowspan="4" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">TT</th>
+                <th rowspan="4" style="${cellBorder}padding:4px 4px;text-align:center;font-weight:800;">Chủ đề/Chương</th>
+                <th rowspan="4" style="${cellBorder}padding:4px 4px;text-align:center;font-weight:800;">Nội dung/đơn vị kiến thức</th>
+                <th colspan="12" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">Mức độ đánh giá</th>
+                <th colspan="3" rowspan="3" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">Tổng</th>
+                <th rowspan="4" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">Tỉ lệ<br/>%<br/>điểm</th>
+              </tr>
+              <tr>
+                <th colspan="9" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">TNKQ</th>
+                <th colspan="3" rowspan="2" style="${cellBorder}padding:4px 2px;text-align:center;font-weight:800;">Tự luận</th>
+              </tr>
+              <tr>
+                <th colspan="3" style="${cellBorder}padding:3px 2px;text-align:center;font-weight:600;font-size:9.8px;">Nhiều lựa chọn</th>
+                <th colspan="3" style="${cellBorder}padding:3px 2px;text-align:center;font-weight:600;font-size:9.8px;">Đúng - Sai</th>
+                <th colspan="3" style="${cellBorder}padding:3px 2px;text-align:center;font-weight:600;font-size:9.8px;">Trả lời ngắn</th>
+              </tr>
+              <tr>
+                ${Array.from({ length: 5 })
+                  .flatMap(() =>
+                    LEVELS_3.map(
+                      (lvl) =>
+                        `<th style="${cellBorder}padding:3px 1px;text-align:center;font-weight:800;font-size:9.4px;white-space:nowrap;">${LEVEL_3_LABELS[lvl]}</th>`
+                    )
+                  )
+                  .join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${finalBodyHtml}
+              ${finalFooterCountHtml}
+              ${finalFooterScoreHtml}
+              ${finalFooterPctHtml}
+            </tbody>
+          </table>
+          ${notesHtml}
+        `,
+      });
+    } else {
     // PAGE 1: MA TRẬN CHUNG (18 cols, exact 706px colgroup)
     const chungColGroup = `
       <colgroup>
@@ -2306,7 +2544,7 @@ export async function exportMatrixDossierToPdf(
             <td style="${cellBorder}padding:4px 6px;font-weight:700;text-align:left;">${escapeHtml(grp.chapterTitle)}.</td>
             ${typeCells}
             ${totCells}
-            <td style="${cellBorder}padding:4px 2px;text-align:center;font-weight:700;">${grp.chapterPointsPct}</td>
+            <td style="${cellBorder}padding:4px 2px;text-align:center;font-weight:700;">${formatPctComma(grp.chapterPointsPct)}</td>
           </tr>
         `;
       })
@@ -2343,8 +2581,8 @@ export async function exportMatrixDossierToPdf(
     const chungFooterPctHtml = `
       <tr style="background:#cffafe;font-weight:800;">
         <td colspan="2" style="${cellBorder}padding:4px 6px;text-align:left;">Tỉ lệ %</td>
-        ${QUESTION_TYPES.map((t) => `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${report.partPointsPct[t]}</td>`).join('')}
-        ${LEVELS_3.map((lvl) => `<td style="${cellBorder}padding:4px 1px;text-align:center;color:#dc2626;">${report.levelPointsPct[lvl]}</td>`).join('')}
+        ${QUESTION_TYPES.map((t) => `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${formatPctComma(report.partPointsPct[t])}</td>`).join('')}
+        ${LEVELS_3.map((lvl) => `<td style="${cellBorder}padding:4px 1px;text-align:center;color:#dc2626;">${formatPctComma(report.levelPointsPct[lvl])}</td>`).join('')}
         <td style="${cellBorder}padding:4px 2px;text-align:center;">100</td>
       </tr>
     `;
@@ -2394,6 +2632,7 @@ export async function exportMatrixDossierToPdf(
         </table>
       `,
     });
+    }
 
     // PAGE 2+: MA TRẬN ĐẶC TẢ (16 cols, exact 706px colgroup, chunked cleanly per chapter so rowspan never breaks across pages)
     const specColGroup = `
@@ -2511,7 +2750,7 @@ export async function exportMatrixDossierToPdf(
             </tr>
             <tr style="font-weight:800;">
               <td colspan="4" style="${cellBorder}padding:4px 6px;text-align:center;">Tỉ lệ %</td>
-              ${QUESTION_TYPES.map((t) => `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${report.partPointsPct[t]}</td>`).join('')}
+              ${QUESTION_TYPES.map((t) => `<td colspan="3" style="${cellBorder}padding:4px 2px;text-align:center;">${formatPctComma(report.partPointsPct[t])}</td>`).join('')}
             </tr>
           </tbody>
         </table>

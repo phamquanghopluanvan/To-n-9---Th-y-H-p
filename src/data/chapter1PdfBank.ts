@@ -121,16 +121,16 @@ export const TOAN9_CHAPTER1_BANK: Question[] = [
     type: 'mcq',
     difficulty: 'NB',
     prompt:
-      'Hệ phương trình $\\begin{cases} 1{,}5x - 0{,}6y = 0{,}3 \\\\ -2x + y = -2 \\end{cases}$ (Bài 1.21 SGK)',
+      'Hệ phương trình $\\begin{cases} 1{,}5x - 0{,}6y = 0{,}3 \\\\ -2x + y = -2 \\end{cases}$:',
     options: [
-      'A. có nghiệm là $(0; -0{,}5)$.',
-      'B. có nghiệm là $(1; 0)$.',
-      'C. có nghiệm là $(-3; -8)$.',
-      'D. vô nghiệm.',
+      'A. Có nghiệm là $(0; -0{,}5)$.',
+      'B. Có nghiệm là $(1; 0)$.',
+      'C. Có nghiệm là $(-3; -8)$.',
+      'D. Vô nghiệm.',
     ],
     correctOptionIndex: 2,
     explanation:
-      'Từ phương trình thứ hai rút $y = 2x - 2$, thế vào phương trình thứ nhất: $1{,}5x - 0{,}6(2x - 2) = 0{,}3 \\Leftrightarrow 0{,}3x = -0{,}9 \\Leftrightarrow x = -3 \\Rightarrow y = -8$.',
+      'Từ phương trình thứ hai rút $y = 2x - 2$, thế vào phương trình thứ nhất: $1{,}5x - 0{,}6(2x - 2) = 0{,}3 \\Leftrightarrow 0{,}3x = -0{,}9 \\Leftrightarrow x = -3 \\Rightarrow y = -8$. (Bài 1.21 SGK).',
     defaultPoints: 0.25,
   },
   {
@@ -141,16 +141,16 @@ export const TOAN9_CHAPTER1_BANK: Question[] = [
     type: 'mcq',
     difficulty: 'NB',
     prompt:
-      'Hệ phương trình $\\begin{cases} 0{,}6x + 0{,}3y = 1{,}8 \\\\ 2x + y = -6 \\end{cases}$ (Bài 1.22 SGK)',
+      'Hệ phương trình $\\begin{cases} 0{,}6x + 0{,}3y = 1{,}8 \\\\ 2x + y = -6 \\end{cases}$:',
     options: [
-      'A. có một nghiệm.',
-      'B. vô nghiệm.',
-      'C. có vô số nghiệm.',
-      'D. có hai nghiệm.',
+      'A. Có một nghiệm.',
+      'B. Vô nghiệm.',
+      'C. Có vô số nghiệm.',
+      'D. Có hai nghiệm.',
     ],
     correctOptionIndex: 1,
     explanation:
-      'Chia hai vế phương trình thứ nhất cho $0{,}3$ được $2x + y = 6$. So sánh với phương trình thứ hai $2x + y = -6$, ta thấy hai đường thẳng song song nên hệ vô nghiệm.',
+      'Chia hai vế phương trình thứ nhất cho $0{,}3$ được $2x + y = 6$. So sánh với phương trình thứ hai $2x + y = -6$, ta thấy hai đường thẳng song song nên hệ vô nghiệm. (Bài 1.22 SGK).',
     defaultPoints: 0.25,
   },
   {
@@ -443,5 +443,64 @@ export const TOAN9_CHAPTER1_BANK: Question[] = [
     ],
     explanation: 'Áp dụng quy trình 3 bước giải bài toán bằng cách lập hệ phương trình (dạng làm chung công việc).',
     defaultPoints: 1.5,
+  },
+  {
+    id: 't9-c1-essay-3',
+    chapterId: 'chuong-1',
+    lessonId: 'bai-3',
+    chapterTitle: 'Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn',
+    type: 'essay',
+    difficulty: 'VD',
+    isRealLife: true,
+    examType: 'cuoi-hk1',
+    prompt:
+      'Hai đội công nhân cùng làm một đoạn đường trong $12$ ngày thì xong. Nếu đội thứ nhất làm một mình trong $4$ ngày rồi nghỉ, đội thứ hai làm tiếp một mình trong $9$ ngày thì cả hai đội hoàn thành được $50\\%$ công việc. Hỏi nếu làm riêng thì mỗi đội hoàn thành đoạn đường đó trong bao nhiêu ngày?',
+    essaySolution:
+      'Gọi thời gian đội thứ nhất và đội thứ hai làm riêng hoàn thành đoạn đường lần lượt là $x$ và $y$ (ngày; điều kiện $x, y > 12$).\n' +
+      'Trong $1$ ngày, đội thứ nhất làm được $\\dfrac{1}{x}$ công việc, đội thứ hai làm được $\\dfrac{1}{y}$ công việc.\n' +
+      'Theo đề bài ta có hệ phương trình:\n' +
+      '$$\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{12} \\\\ \\dfrac{4}{x} + \\dfrac{9}{y} = \\dfrac{1}{2} \\end{cases}$$\n' +
+      'Đặt $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$ ($u, v > 0$), ta được $\\begin{cases} u + v = \\dfrac{1}{12} \\\\ 4u + 9v = \\dfrac{1}{2} \\end{cases}$.\n' +
+      'Nhân phương trình thứ nhất với $4$ rồi trừ vế theo vế: $5v = \\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6} \\Rightarrow v = \\dfrac{1}{30}$, suy ra $u = \\dfrac{1}{12} - \\dfrac{1}{30} = \\dfrac{1}{20}$.\n' +
+      'Do đó $x = 20$ (nhận) và $y = 30$ (nhận).\n' +
+      'Vậy làm riêng thì đội thứ nhất hoàn thành trong $20$ ngày, đội thứ hai hoàn thành trong $30$ ngày.',
+    essayRubric: [
+      { step: 'Chọn ẩn $x, y$, đặt điều kiện $x, y > 12$ và biểu diễn năng suất mỗi ngày', points: 0.25 },
+      { step: 'Lập đúng hệ phương trình $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{12}$ và $\\frac{4}{x} + \\frac{9}{y} = \\frac{1}{2}$', points: 0.25 },
+      { step: 'Giải hệ tìm đúng $x = 20, y = 30$ và đối chiếu điều kiện', points: 0.25 },
+      { step: 'Kết luận chính xác thời gian mỗi đội làm riêng', points: 0.25 },
+    ],
+    explanation: 'Đặt ẩn phụ $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$ giải hệ phương trình tìm được $x = 20$ ngày và $y = 30$ ngày.',
+    defaultPoints: 1.0,
+  },
+  {
+    id: 't9-c1-essay-4',
+    chapterId: 'chuong-1',
+    lessonId: 'bai-3',
+    chapterTitle: 'Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn',
+    type: 'essay',
+    difficulty: 'VD',
+    isRealLife: true,
+    examType: 'cuoi-hk1',
+    prompt:
+      'Trong một kì thi, hai lớp 9A và 9B có tổng cộng $80$ học sinh dự thi và kết quả có $68$ học sinh đạt điểm giỏi. Tính số học sinh dự thi của mỗi lớp, biết rằng lớp 9A có $80\\%$ học sinh đạt điểm giỏi và lớp 9B có $90\\%$ học sinh đạt điểm giỏi.',
+    essaySolution:
+      'Gọi số học sinh dự thi của lớp 9A và lớp 9B lần lượt là $x$ và $y$ (học sinh; $x, y \\in \\mathbb{N}^*$).\n' +
+      '- Tổng số học sinh dự thi của hai lớp là $80$ nên $x + y = 80$.\n' +
+      '- Tổng số học sinh đạt điểm giỏi là $68$ nên $0{,}8x + 0{,}9y = 68$.\n' +
+      'Ta có hệ phương trình:\n' +
+      '$$\\begin{cases} x + y = 80 \\\\ 0{,}8x + 0{,}9y = 68 \\end{cases}$$\n' +
+      'Từ phương trình thứ nhất suy ra $x = 80 - y$, thế vào phương trình thứ hai:\n' +
+      '$0{,}8(80 - y) + 0{,}9y = 68 \\Leftrightarrow 64 + 0{,}1y = 68 \\Leftrightarrow y = 40$ (nhận).\n' +
+      'Suy ra $x = 80 - 40 = 40$ (nhận).\n' +
+      'Vậy lớp 9A có $40$ học sinh dự thi, lớp 9B có $40$ học sinh dự thi.',
+    essayRubric: [
+      { step: 'Chọn ẩn $x, y$ và đặt đúng điều kiện ($x, y \\in \\mathbb{N}^*$, $x, y < 80$)', points: 0.25 },
+      { step: 'Lập đúng hệ phương trình $\\begin{cases} x + y = 80 \\\\ 0{,}8x + 0{,}9y = 68 \\end{cases}$', points: 0.25 },
+      { step: 'Giải hệ phương trình tìm đúng $x = 40, y = 40$', points: 0.25 },
+      { step: 'Đối chiếu điều kiện và kết luận chính xác', points: 0.25 },
+    ],
+    explanation: 'Lập hệ phương trình từ tổng số học sinh ($x + y = 80$) và số học sinh giỏi ($0{,}8x + 0{,}9y = 68$), giải được $x = 40, y = 40$.',
+    defaultPoints: 1.0,
   },
 ];

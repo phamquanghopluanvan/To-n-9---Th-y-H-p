@@ -5,6 +5,7 @@ import { ExamConfig, StudentInfo } from '../types/math';
 import { formatOnlineExamError, saveExamTemplateToCloud } from '../services/onlineExamService';
 import { useAuth } from '../contexts/AuthContext';
 import { SYSTEM_BRAND_NAME } from '../utils/branding';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 import { ExamMatrixBuilderPanel } from './ExamMatrixBuilderPanel';
 import { DraftStatusBar } from './DraftStatusBar';
 import { useDraftGuard } from '../contexts/DraftGuardContext';
@@ -424,7 +425,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
     setSelectedLesson(lessonId);
     if (lessonId === 'all') {
       if (currentChapterObj && activePreset === 'lesson_review') {
-        setExamTitle(`Kiểm tra ôn tập Chương ${currentChapterObj.number}: ${currentChapterObj.title}`);
+        setExamTitle(`Kiểm tra ôn tập ${formatChapterDisplayTitle(currentChapterObj)}`);
       }
       return;
     }
@@ -438,7 +439,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
       setSelectedChapter(parentChapter.id);
     }
     if (lesson) {
-      setExamTitle(`Kiểm tra ôn tập Bài ${lesson.number}: ${lesson.title}`);
+      setExamTitle(`Kiểm tra ôn tập ${formatLessonDisplayTitle(lesson)}`);
     }
   };
 
@@ -474,7 +475,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
     chapterFilter: selectedChapter,
     lessonFilter: selectedLesson,
     lessonTitle: currentLessonObj
-      ? `Bài ${currentLessonObj.number}: ${currentLessonObj.title}`
+      ? formatLessonDisplayTitle(currentLessonObj)
       : undefined,
     mcqCount,
     mcqPoints,
@@ -578,7 +579,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
       }
       setExamTitle(
         targetLesson
-          ? `Kiểm tra ôn tập Bài ${targetLesson.number}: ${targetLesson.title}`
+          ? `Kiểm tra ôn tập ${formatLessonDisplayTitle(targetLesson)}`
           : 'Kiểm tra ôn tập theo từng bài học'
       );
       setMcqCount(6);
@@ -997,7 +998,9 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
                 </option>
                 {TOAN_9_CHAPTERS.map((c) => (
                   <option key={c.id} value={c.id}>
-                    Chương {c.number}: {c.title} ({c.termLabel})
+                    {c.term === 'chuyende'
+                      ? `${c.title} (${c.termLabel})`
+                      : `Chương ${c.number}: ${c.title} (${c.termLabel})`}
                   </option>
                 ))}
               </select>
@@ -1025,7 +1028,11 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
                 <option value="all">
                   {selectedChapter === 'all'
                     ? '-- Tất cả các bài (hoặc chọn nhanh 1 bài bên dưới) --'
-                    : `Tất cả các bài trong Chương ${currentChapterObj?.number}`}
+                    : `Tất cả các bài trong ${
+                        currentChapterObj?.term === 'chuyende'
+                          ? currentChapterObj.title
+                          : `Chương ${currentChapterObj?.number}`
+                      }`}
                 </option>
                 {selectedChapter !== 'all' && currentChapterObj
                   ? currentChapterObj.lessons.map((lesson) => {
@@ -1034,7 +1041,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
                       ).length;
                       return (
                         <option key={lesson.id} value={lesson.id}>
-                          Bài {lesson.number}: {lesson.title}
+                          {formatLessonDisplayTitle(lesson)}
                           {count > 0 ? ` (${count} câu chuyên biệt)` : ''}
                         </option>
                       );
@@ -1042,7 +1049,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
                   : TOAN_9_CHAPTERS.map((chap) => (
                       <optgroup
                         key={chap.id}
-                        label={`Chương ${chap.number}: ${chap.title}`}
+                        label={formatChapterDisplayTitle(chap)}
                       >
                         {chap.lessons.map((lesson) => {
                           const count = allQuestions.filter(
@@ -1050,7 +1057,7 @@ export const ExamGeneratorModal: React.FC<ExamGeneratorModalProps> = ({
                           ).length;
                           return (
                             <option key={lesson.id} value={lesson.id}>
-                              Bài {lesson.number}: {lesson.title}
+                              {formatLessonDisplayTitle(lesson)}
                               {count > 0 ? ` (${count} câu)` : ''}
                             </option>
                           );

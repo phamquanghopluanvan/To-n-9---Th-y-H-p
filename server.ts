@@ -2740,12 +2740,19 @@ QUY TẮC BẮT BUỘC:
   const wss = new WebSocketServer({ noServer: true });
 
   server.on('upgrade', (request, socket, head) => {
-    const pathname = new URL(request.url || '/', `http://${request.headers.host}`).pathname;
-    if (pathname === '/api/gemini/live') {
-      wss.handleUpgrade(request, socket, head, (ws) => {
-        wss.emit('connection', ws, request);
-      });
-    } else {
+    try {
+      const pathname = new URL(
+        request.url || '/',
+        `http://${request.headers.host || 'localhost'}`
+      ).pathname;
+      if (pathname === '/api/gemini/live') {
+        wss.handleUpgrade(request, socket, head, (ws) => {
+          wss.emit('connection', ws, request);
+        });
+      } else {
+        socket.destroy();
+      }
+    } catch {
       socket.destroy();
     }
   });
@@ -2866,16 +2873,7 @@ QUY TẮC BẮT BUỘC:
       }
       next();
     });
-    const { createServer: createViteServer } = await import('vite');
     const disableHmr = process.env.DISABLE_HMR === 'true';
-    const vite = await createViteServer({
-      server: {
-        middlewareMode: true,
-        hmr: !disableHmr,
-        ws: disableHmr ? false : undefined,
-      },
-      appType: 'spa',
-    });
     if (disableHmr) {
       app.get('/@vite/client', (_req, res) => {
         res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
@@ -2927,7 +2925,31 @@ export class ErrorOverlay {}
 `);
       });
     }
-    app.use(vite.middlewares);
+
+    const vitePromise = (async () => {
+      const { createServer: createViteServer } = await import('vite');
+      return createViteServer({
+        server: {
+          middlewareMode: true,
+          hmr: !disableHmr,
+          ws: disableHmr ? false : undefined,
+        },
+        appType: 'spa',
+      });
+    })();
+
+    vitePromise.catch((err) => {
+      console.error('Fatal Vite initialization error:', err);
+      process.exit(1);
+    });
+
+    app.use((req, res, next) => {
+      vitePromise
+        .then((vite) => {
+          vite.middlewares(req, res, next);
+        })
+        .catch(next);
+    });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(

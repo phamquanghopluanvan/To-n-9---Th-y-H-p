@@ -1,9 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Download, FileText, Loader2, ZoomIn, ZoomOut } from 'lucide-react';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+import { loadPdfJs, type PdfLoadingTask } from '../utils/pdfjsLoader';
 
 interface PdfWebPreviewProps {
   title: string;
@@ -53,14 +50,14 @@ export const PdfWebPreview: React.FC<PdfWebPreviewProps> = ({
     }
 
     let cancelled = false;
-    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let loadingTask: PdfLoadingTask | null = null;
 
     const renderPdfBlob = async () => {
       setIsRenderingBlob(true);
       setBlobRenderError(null);
       setRenderedCanvases([]);
       try {
-        const buffer = await pdfBlob.arrayBuffer();
+        const [pdfjsLib, buffer] = await Promise.all([loadPdfJs(), pdfBlob.arrayBuffer()]);
         if (cancelled) return;
 
         loadingTask = pdfjsLib.getDocument({

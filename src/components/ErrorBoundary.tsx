@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { isDynamicImportError } from '../utils/lazyWithRetry';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -30,7 +31,10 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       let friendlyText =
         'Hệ thống gặp sự cố tạm thời khi tải dữ liệu. Vui lòng tải lại trang.';
-      if (this.state.message.includes('permission') || this.state.message.includes('PERMISSION_DENIED')) {
+      if (isDynamicImportError(new Error(this.state.message))) {
+        friendlyText =
+          'Phiên bản ứng dụng vừa được cập nhật hoặc kết nối máy chủ tạm gián đoạn khi tải mô-đun. Vui lòng bấm tải lại ứng dụng để tiếp tục.';
+      } else if (this.state.message.includes('permission') || this.state.message.includes('PERMISSION_DENIED')) {
         friendlyText =
           'Bạn không có quyền truy cập dữ liệu này hoặc phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại bằng Google.';
       }

@@ -8,6 +8,7 @@ import type {
   ViolationLog,
 } from '../types/math';
 import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 
 export function getExamScopeLabel(config: ExamConfig): string {
   if (config.chapterFilter === 'matrix') {
@@ -30,11 +31,11 @@ export function getExamScopeLabel(config: ExamConfig): string {
   }
   if (config.chapterFilter === 'all') return 'Toàn bộ chương trình Toán 9';
   const chap = TOAN_9_CHAPTERS.find((c) => c.id === config.chapterFilter);
-  const chapLabel = chap ? `Chương ${chap.number}: ${chap.title}` : config.chapterFilter;
+  const chapLabel = chap ? formatChapterDisplayTitle(chap) : config.chapterFilter;
   if (config.lessonFilter && config.lessonFilter !== 'all') {
     const lesson = chap?.lessons.find((l) => l.id === config.lessonFilter);
     const lessonLabel =
-      config.lessonTitle || (lesson ? `Bài ${lesson.number}: ${lesson.title}` : config.lessonFilter);
+      config.lessonTitle || (lesson ? formatLessonDisplayTitle(lesson) : config.lessonFilter);
     return `${chapLabel} — ${lessonLabel}`;
   }
   return chapLabel;
@@ -142,7 +143,10 @@ export function gradeExamSubmission(params: {
 
     // Part IV: Essay
     if (q.type === 'essay') {
-      const qMax = config.essayPoints;
+      const qMax =
+        config.hasVariablePoints && typeof q.defaultPoints === 'number' && q.defaultPoints >= 0
+          ? q.defaultPoints
+          : config.essayPoints;
       const studentText = (ans?.essayAnswerText || '').trim();
       const qEarned = studentText.length > 20 ? qMax * 0.8 : 0;
       essayMax += qMax;

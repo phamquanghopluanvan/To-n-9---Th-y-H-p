@@ -21,6 +21,7 @@ import {
   writeDraftToStorage,
 } from '../utils/draftStorage';
 import { normalizeClientAiErrorMessage } from '../utils/aiError';
+import { formatLessonDisplayTitle, formatLessonShortTitle } from '../utils/lessonFormat';
 import {
   extractQuestionsFromSources,
   ImportProgressEvent,
@@ -390,7 +391,7 @@ export const QuestionImporterPanel: React.FC = () => {
           ? currentChapter.title
           : `Chương ${currentChapter.number}: ${currentChapter.title}`;
       const lessonTitle = currentLesson
-        ? `Bài ${currentLesson.number}: ${currentLesson.title}`
+        ? formatLessonDisplayTitle(currentLesson)
         : undefined;
 
       const data = await extractQuestionsFromSources({
@@ -684,7 +685,7 @@ export const QuestionImporterPanel: React.FC = () => {
               </option>
               {currentChapter.lessons.map((lesson) => (
                 <option key={lesson.id} value={lesson.id}>
-                  Bài {lesson.number}: {lesson.title}
+                  {formatLessonDisplayTitle(lesson)}
                 </option>
               ))}
             </select>
@@ -1774,7 +1775,7 @@ function BankExplore731({questions,custom,active,owner}:{owner:string;questions:
   const top=useRef<HTMLDivElement>(null);
   const chapterData=TOAN_9_CHAPTERS.find(c=>c.id===chapter);
   const choices=useMemo(()=>TOAN_9_CHAPTERS.flatMap(c=>c.lessons.flatMap(l=>
-    (l.exerciseTypes||[]).map((t,i)=>({chapter:c.id,lesson:l.id,term:String(c.term),id:l.id+'#'+(i+1),title:'Bài '+l.number+' · '+t.title.replace(/\$/g,''),formatted:t.title}))
+    (l.exerciseTypes||[]).map((t,i)=>({chapter:c.id,lesson:l.id,term:String(c.term),id:l.id+'#'+(i+1),title:formatLessonShortTitle(l)+' · '+t.title.replace(/\$/g,''),formatted:t.title}))
   )),[]);
   const index=useMemo(()=>{
     const added=new Set(custom.map(q=>q.id));

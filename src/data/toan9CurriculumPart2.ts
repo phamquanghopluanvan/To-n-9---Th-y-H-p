@@ -185,6 +185,42 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
         ],
       },
       {
+        id: 'luyen-tap-chung-6-1',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 18 – Bài 19)',
+        summary: 'Luyện tập vẽ đồ thị hàm số $y = ax^2$ ($a \\ne 0$), xác định hệ số $a$, giải phương trình bậc hai một ẩn bằng công thức nghiệm và tìm giao điểm parabol – đường thẳng.',
+        diagramType: 'parabola',
+        proTips: [
+          'Để tìm tọa độ giao điểm của $(P): y = ax^2$ và $(d): y = mx + n$, lập phương trình hoành độ giao điểm $ax^2 - mx - n = 0$ rồi dùng $\\Delta$ xét số giao điểm.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Phương trình hoành độ giao điểm Parabol & Đường thẳng',
+            formula: 'ax^2 = mx + n \\iff ax^2 - mx - n = 0',
+            note: '$\\Delta > 0$: cắt tại 2 điểm phân biệt; $\\Delta = 0$: tiếp xúc; $\\Delta < 0$: không giao nhau.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Củng cố đồ thị y = ax² và Công thức nghiệm phương trình bậc hai',
+            content: 'Phối hợp vẽ parabol qua 5 điểm đối xứng và giải phương trình bậc hai bằng $\\Delta$ hoặc $\\Delta\'$.',
+            bulletPoints: [
+              'Đồ thị $y = ax^2$ luôn nhận trục tung $Oy$ làm trục đối xứng.',
+              'Dùng công thức thu gọn $\\Delta\' = b\'^2 - ac$ khi $b$ chẵn để rút gọn tính toán.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 6.13 SGK',
+            question: 'Cho parabol $(P): y = x^2$ và đường thẳng $(d): y = 2x + 3$. Tìm tọa độ các giao điểm của $(P)$ và $(d)$.',
+            solution: 'Phương trình hoành độ giao điểm: $x^2 = 2x + 3 \\Leftrightarrow x^2 - 2x - 3 = 0$.\nTa có $a - b + c = 1 - (-2) + (-3) = 0 \\Rightarrow x_1 = -1$ (với $y_1 = 1$), $x_2 = 3$ (với $y_2 = 9$).\nVậy hai giao điểm là $(-1; 1)$ và $(3; 9)$.',
+            difficulty: 'TH',
+            diagramType: 'parabola',
+          },
+        ],
+      },
+      {
         id: 'bai-20',
         number: 20,
         title: 'Định lí Viète và ứng dụng',
@@ -300,6 +336,75 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
           },
         ],
       },
+      {
+        id: 'luyen-tap-chung-6-2',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 20 – Bài 21)',
+        summary: 'Củng cố vận dụng định lí Viète tính biểu thức đối xứng giữa hai nghiệm, tìm tham số $m$ thỏa điều kiện nghiệm và giải bài toán thực tế bằng cách lập phương trình bậc hai.',
+        proTips: [
+          'Trước khi áp dụng Viète tìm $m$, luôn viết điều kiện $\\Delta \\ge 0$ (hoặc $\\Delta > 0$ nếu hai nghiệm phân biệt) và cuối bài phải đối chiếu điều kiện này.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Các biểu thức đối xứng của nghiệm hay gặp',
+            formula: 'x_1^2 + x_2^2 = S^2 - 2P; \\quad \\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{S}{P}; \\quad |x_1 - x_2| = \\sqrt{S^2 - 4P}',
+            note: 'Với $S = x_1 + x_2 = -\\frac{b}{a}$ và $P = x_1 x_2 = \\frac{c}{a}$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thức Viète và Lập phương trình bậc hai',
+            content: 'Phối hợp hai mảng toán phân loại trong đề thi học kì II và tuyển sinh vào lớp 10: bài toán chứa tham số với định lí Viète và bài toán thực tế năng suất, chuyển động.',
+            bulletPoints: [
+              'Kiểm tra nhanh nhẩm nghiệm khi $a + b + c = 0$ hoặc $a - b + c = 0$.',
+              'Đặt điều kiện thực tế cho ẩn (thời gian, vận tốc, kích thước phải dương).',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 6.26 SGK',
+            question: 'Cho phương trình $x^2 - 7x + 5 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, hãy tính $A = x_1^2 + x_2^2$ và $B = x_1^2 x_2 + x_1 x_2^2$.',
+            solution: 'Ta có $\\Delta = 49 - 20 = 29 > 0$. Theo Viète: $x_1 + x_2 = 7,\\; x_1x_2 = 5$.\n$A = 7^2 - 2\\cdot 5 = 39$.\n$B = x_1 x_2 (x_1 + x_2) = 5 \\cdot 7 = 35$.',
+            difficulty: 'TH',
+          },
+        ],
+      },
+      {
+        id: 'bai-cuoi-chuong-6',
+        number: 'ÔT',
+        title: 'Bài tập cuối chương VI',
+        summary: 'Tổng ôn toàn diện Chương VI: hàm số $y = ax^2$ ($a \\ne 0$), phương trình bậc hai một ẩn, định lí Viète chứa tham số $m$ và giải bài toán thực tế bằng cách lập phương trình.',
+        diagramType: 'parabola',
+        proTips: [
+          'Với câu hỏi tìm $m$ để hai nghiệm thỏa mãn điều kiện không đối xứng (như $x_1 = 2x_2$), hãy giải hệ giữa $x_1 + x_2 = -b/a$ và điều kiện đề cho để tìm $x_1, x_2$ theo $m$, rồi thay vào $x_1 x_2 = c/a$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Tổng hợp Chương VI: Parabol – Δ – Viète',
+            formula: 'y = ax^2; \\quad \\Delta = b^2 - 4ac; \\quad x_1 + x_2 = -\\dfrac{b}{a},\\; x_1 x_2 = \\dfrac{c}{a}',
+            note: 'Ba kiến thức trọng tâm xuất hiện đều đặn trong mọi đề thi vào lớp 10.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thống hóa kiến thức Chương VI',
+            content: 'Kết nối giữa đồ thị parabol $y = ax^2$, công thức nghiệm phương trình bậc hai, định lí Viète và mô hình hóa bài toán thực tế.',
+            bulletPoints: [
+              'Đọc được bề lõm, sự biến thiên và vẽ chuẩn parabol $y = ax^2$.',
+              'Thành thạo biến đổi biểu thức nghiệm đối xứng theo $S$ và $P$.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 6.30 SGK',
+            question: 'Tìm giá trị của $m$ để phương trình $x^2 - 2mx + m^2 - 1 = 0$ có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$.',
+            solution: '$\\Delta\' = m^2 - (m^2 - 1) = 1 > 0$ với mọi $m$.\nTheo Viète: $x_1 + x_2 = 2m$, $x_1 x_2 = m^2 - 1$.\nTa có $x_1^2 + x_2^2 = 4m^2 - 2(m^2 - 1) = 2m^2 + 2 = 10 \\Leftrightarrow m^2 = 4 \\Leftrightarrow m = \\pm 2$.',
+            difficulty: 'VD',
+          },
+        ],
+      },
     ],
   },
 
@@ -396,6 +501,40 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
         ],
       },
       {
+        id: 'luyen-tap-chung-7-1',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 22 – Bài 23)',
+        summary: 'Luyện tập lập bảng tần số, bảng tần số tương đối, đọc và vẽ biểu đồ cột, biểu đồ đoạn thẳng và biểu đồ hình quạt tròn.',
+        proTips: [
+          'Để tính nhanh số đo góc ở tâm trên biểu đồ hình quạt tròn từ tỉ lệ $p\\%$, lấy $p \\times 3{,}6^\\circ$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Tần số, Tần số tương đối & Góc ở tâm quạt tròn',
+            formula: 'N = \\sum m_i; \\quad f_i = \\dfrac{m_i}{N} \\cdot 100\\%; \\quad \\alpha_i = \\dfrac{m_i}{N} \\cdot 360^\\circ',
+            note: 'Kiểm tra tổng tần số đúng bằng $N$ và tổng tần số tương đối bằng $100\\%$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Tổng hợp bảng và biểu đồ tần số, tần số tương đối',
+            content: 'Phân biệt vai trò của biểu đồ tần số (so sánh số lượng tuyệt đối) và biểu đồ tần số tương đối (so sánh cơ cấu, tỉ lệ phần trăm).',
+            bulletPoints: [
+              'Tính tần số $m_i = f_i \\cdot N$ khi biết tần số tương đối và cỡ mẫu $N$.',
+              'Đọc đúng tỉ lệ phần trăm trên biểu đồ hình quạt tròn để suy ra số lượng cụ thể.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 7.9 SGK',
+            question: 'Biểu đồ hình quạt tròn thống kê xếp loại học lực của $200$ học sinh khối 9 cho thấy: Tốt chiếm $25\\%$, Khá chiếm $45\\%$, Đạt chiếm $25\\%$, Chưa đạt chiếm $5\\%$. Tính số học sinh mỗi loại.',
+            solution: 'Tốt: $200 \\cdot 25\\% = 50$ HS; Khá: $200 \\cdot 45\\% = 90$ HS; Đạt: $200 \\cdot 25\\% = 50$ HS; Chưa đạt: $200 \\cdot 5\\% = 10$ HS.',
+            difficulty: 'NB',
+          },
+        ],
+      },
+      {
         id: 'bai-24',
         number: 24,
         title: 'Bảng tần số, tần số tương đối ghép nhóm và biểu đồ',
@@ -429,6 +568,40 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
             question: 'Thời gian chạy $100\\text{ m}$ (giây) của $20$ học sinh thuộc nhóm $[13; 14)$ có $6$ em, $[14; 15)$ có $10$ em, $[15; 16)$ có $4$ em. Tính tần số tương đối của từng nhóm.',
             solution: 'Nhóm $[13; 14)$: $\\frac{6}{20}=30\\%$; nhóm $[14; 15)$: $\\frac{10}{20}=50\\%$; nhóm $[15; 16)$: $\\frac{4}{20}=20\\%$.',
             difficulty: 'NB',
+          },
+        ],
+      },
+      {
+        id: 'bai-cuoi-chuong-7',
+        number: 'ÔT',
+        title: 'Bài tập cuối chương VII',
+        summary: 'Tổng kết Chương VII: bảng và biểu đồ tần số, tần số tương đối, mẫu số liệu ghép nhóm theo nửa khoảng $[a_i; a_{i+1})$ và biểu đồ tần số tương đối ghép nhóm.',
+        proTips: [
+          'Trong mẫu số liệu ghép nhóm, luôn kiểm tra cẩn thận giá trị bằng đúng đầu mút phải $b$: nó thuộc nhóm $[b; c)$ chứ không thuộc $[a; b)$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Tổng hợp Thống kê Chương VII',
+            formula: 'f_i = \\dfrac{m_i}{N} \\cdot 100\\%; \\qquad \\text{Nhóm } [a_i; a_{i+1}) \\text{ gồm các giá trị } a_i \\le x < a_{i+1}',
+            note: 'Biểu đồ tần số tương đối ghép nhóm có các cột hình chữ nhật đứng liền kề nhau.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thống hóa kiến thức Chương VII',
+            content: 'Ôn tập cách tổ chức dữ liệu không ghép nhóm và ghép nhóm, chuyển đổi giữa bảng số liệu và các dạng biểu đồ (cột, đoạn thẳng, quạt tròn, cột liền kề).',
+            bulletPoints: [
+              'Đọc và kiểm chứng tính hợp lí của biểu đồ thống kê.',
+              'Lập bảng tần số – tần số tương đối ghép nhóm từ dãy số liệu đo đạc.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 7.16 SGK',
+            question: 'Khảo sát chiều cao (cm) của $25$ học sinh, có $5$ học sinh cao từ $155\\text{ cm}$ đến dưới $160\\text{ cm}$ và $12$ học sinh từ $160\\text{ cm}$ đến dưới $165\\text{ cm}$. Tính tỉ lệ phần trăm học sinh cao dưới $165\\text{ cm}$ biết còn lại $8$ bạn cao từ $165\\text{ cm}$ trở lên.',
+            solution: 'Số học sinh cao dưới $165\\text{ cm}$ là $5 + 12 = 17$ em. Tỉ lệ phần trăm: $\\dfrac{17}{25} \\cdot 100\\% = 68\\%$.',
+            difficulty: 'TH',
           },
         ],
       },
@@ -531,6 +704,77 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
           },
         ],
       },
+      {
+        id: 'luyen-tap-chung-8-1',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 25 – Bài 26)',
+        summary: 'Luyện tập mô tả không gian mẫu $\\Omega$ bằng liệt kê hoặc sơ đồ hình cây và tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$ cho các phép thử đồng khả năng.',
+        diagramType: 'tree_diagram',
+        proTips: [
+          'Với phép thử chọn 2 phần tử không hoàn lại có thứ tự và không thứ tự, phải đọc kĩ cụm từ "lấy lần lượt" hay "lấy ngẫu nhiên đồng thời" để đếm đúng $n(\\Omega)$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Quy tắc tính xác suất cổ điển',
+            formula: 'P(A) = \\dfrac{n(A)}{n(\\Omega)}; \\qquad 0 \\le P(A) \\le 1',
+            note: 'Chỉ áp dụng khi mọi kết quả trong không gian mẫu $\\Omega$ có cùng khả năng xảy ra.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Củng cố xác định không gian mẫu và tính xác suất',
+            content: 'Thực hành bài toán gieo đồng xu, gieo xúc xắc, rút thẻ đánh số và chọn ngẫu nhiên học sinh.',
+            bulletPoints: [
+              'Kiểm tra tính đồng khả năng của các kết quả sơ cấp.',
+              'Đếm đủ không sót, không trùng các phần tử thuận lợi cho biến cố $A$.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 8.9 SGK',
+            question: 'Một túi đựng $4$ tấm thẻ ghi các số $1, 2, 3, 4$. Rút ngẫu nhiên lần lượt hai tấm thẻ (rút thẻ đầu không bỏ lại, rồi rút thẻ thứ hai) để tạo thành số có hai chữ số. Tính xác suất để số tạo thành là số chẵn.',
+            solution: 'Số kết quả có thể: $n(\\Omega) = 4 \\cdot 3 = 12$.\nCác số chẵn tạo thành: $12, 32, 42, 14, 24, 34 \\Rightarrow n(A) = 6$.\nVậy $P(A) = \\dfrac{6}{12} = \\dfrac{1}{2}$.',
+            difficulty: 'TH',
+            diagramType: 'tree_diagram',
+          },
+        ],
+      },
+      {
+        id: 'bai-cuoi-chuong-8',
+        number: 'ÔT',
+        title: 'Bài tập cuối chương VIII',
+        summary: 'Tổng kết Chương VIII: phép thử ngẫu nhiên, không gian mẫu $\\Omega$, nhận biết kết quả đồng khả năng và tính xác suất của các biến cố thường gặp.',
+        diagramType: 'tree_diagram',
+        proTips: [
+          'Các số nguyên tố nhỏ hơn $20$: $2, 3, 5, 7, 11, 13, 17, 19$ (chú ý số $1$ KHÔNG phải số nguyên tố, và $2$ là số nguyên tố chẵn duy nhất!).',
+        ],
+        keyFormulas: [
+          {
+            name: 'Công thức Xác suất biến cố',
+            formula: 'P(A) = \\dfrac{n(A)}{n(\\Omega)}',
+            note: 'Rút gọn phân số kết quả hoặc viết dưới dạng số thập phân / phần trăm theo yêu cầu.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thống hóa kiến thức Chương VIII',
+            content: 'Củng cố kĩ năng liệt kê không gian mẫu $\\Omega$ bằng bảng 2 chiều hoặc sơ đồ hình cây cho phép thử 2–3 bước và tính xác suất biến cố.',
+            bulletPoints: [
+              'Phép thử ngẫu nhiên, kết quả và không gian mẫu $\\Omega$.',
+              'Xác suất của biến cố gắn với bài toán số học (chia hết, nguyên tố, chính phương) và thực tế.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 8.13 SGK',
+            question: 'Viết ngẫu nhiên một số tự nhiên có một chữ số lớn hơn $0$. Tính xác suất của biến cố: "Số viết được là số nguyên tố".',
+            solution: '$\\Omega = \\{1; 2; 3; 4; 5; 6; 7; 8; 9\\}$, $n(\\Omega) = 9$.\nCác số nguyên tố là $2, 3, 5, 7$ nên $n(A) = 4$. Vậy $P(A) = \\dfrac{4}{9}$.',
+            difficulty: 'NB',
+          },
+        ],
+      },
     ],
   },
 
@@ -626,6 +870,41 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
         ],
       },
       {
+        id: 'luyen-tap-chung-9-1',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 27 – Bài 28)',
+        summary: 'Luyện tập vận dụng tính chất góc nội tiếp (cùng chắn một cung, chắn nửa đường tròn) và xác định tâm, tính bán kính đường tròn ngoại tiếp – nội tiếp tam giác.',
+        diagramType: 'circle_plane',
+        proTips: [
+          'Khi thấy đường kính $AB$ và điểm $C$ trên đường tròn, nối $CA, CB$ để dùng ngay $\\widehat{ACB} = 90^\\circ$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Góc nội tiếp & Đường tròn ngoại tiếp, nội tiếp tam giác',
+            formula: '\\widehat{ABC} = \\dfrac{1}{2}\\text{sđ}\\wideparen{AC}; \\quad R_{\\text{vuông}} = \\dfrac{c}{2}; \\quad R_{\\text{đều}} = \\dfrac{a\\sqrt{3}}{3}; \\quad r_{\\text{đều}} = \\dfrac{a\\sqrt{3}}{6}',
+            note: 'Bán kính nội tiếp $r$ của tam giác vuông có hai cạnh góc vuông $a, b$ và cạnh huyền $c$ là $r = \\dfrac{a + b - c}{2}$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Tổng hợp góc nội tiếp và đường tròn liên kết với tam giác',
+            content: 'Phối hợp góc nội tiếp với tam giác đồng dạng để chứng minh đẳng thức tích $MA\\cdot MB = MC\\cdot MD$ và tính bán kính $R, r$.',
+            bulletPoints: [
+              'Hai góc nội tiếp cùng chắn một cung thì bằng nhau.',
+              'Tâm đường tròn ngoại tiếp tam giác vuông là trung điểm cạnh huyền.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 9.11 SGK',
+            question: 'Cho $\\triangle ABC$ vuông tại $A$ có $AB = 9\\text{ cm}, AC = 12\\text{ cm}$. Tính bán kính đường tròn ngoại tiếp tam giác $ABC$.',
+            solution: 'Cạnh huyền $BC = \\sqrt{9^2 + 12^2} = 15\\text{ cm}$.\nBán kính đường tròn ngoại tiếp là $R = \\dfrac{BC}{2} = 7{,}5\\text{ cm}$.',
+            difficulty: 'NB',
+          },
+        ],
+      },
+      {
         id: 'bai-29',
         number: 29,
         title: 'Tứ giác nội tiếp',
@@ -699,6 +978,77 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
             number: 'Bài 9.21 SGK',
             question: 'Tính số đo mỗi góc trong của một lục giác đều và một bát giác đều.',
             solution: 'Lục giác đều ($n=6$): $\\frac{(6-2)\\cdot 180^\\circ}{6} = 120^\\circ$.\nBát giác đều ($n=8$): $\\frac{(8-2)\\cdot 180^\\circ}{8} = 135^\\circ$.',
+            difficulty: 'NB',
+          },
+        ],
+      },
+      {
+        id: 'luyen-tap-chung-9-2',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 29 – Bài 30)',
+        summary: 'Luyện tập chứng minh tứ giác nội tiếp, vận dụng tổng hai góc đối $180^\\circ$ để tính góc và giải quyết các bài toán về đa giác đều, phép quay giữ nguyên đa giác đều.',
+        diagramType: 'circle_plane',
+        proTips: [
+          'Khi chứng minh tứ giác $ABCD$ nội tiếp trong đề thi, kiểm tra nhanh xem có hai góc đối bằng $90^\\circ$ ($\\widehat{A} + \\widehat{C} = 180^\\circ$) hay hai đỉnh kề cùng nhìn 1 cạnh dưới góc $90^\\circ$ hay không.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Tứ giác nội tiếp & Đa giác đều n cạnh',
+            formula: '\\widehat{A} + \\widehat{C} = 180^\\circ; \\qquad \\text{Góc trong } = \\dfrac{(n - 2)\\cdot 180^\\circ}{n}',
+            note: 'Phép quay giữ nguyên đa giác đều $n$ cạnh có góc quay là bội của $\\frac{360^\\circ}{n}$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Tổng hợp Tứ giác nội tiếp và Đa giác đều',
+            content: 'Kết hợp dấu hiệu nhận biết tứ giác nội tiếp với góc nội tiếp và tính chất đối xứng, phép quay của đa giác đều.',
+            bulletPoints: [
+              'Tứ giác nội tiếp giúp chuyển đổi góc bằng nhau nhờ các góc nội tiếp cùng chắn một cung.',
+              'Mọi đa giác đều đều có đường tròn ngoại tiếp và nội tiếp đồng tâm.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 9.25 SGK',
+            question: 'Cho hình vuông $ABCD$ nội tiếp đường tròn $(O; 4\\text{ cm})$. Tính độ dài cạnh hình vuông và góc quay nhỏ nhất theo chiều dương quanh tâm $O$ biến hình vuông thành chính nó.',
+            solution: 'Đường chéo $AC = 2R = 8\\text{ cm} \\Rightarrow$ cạnh $AB = \\dfrac{8}{\\sqrt{2}} = 4\\sqrt{2}\\text{ cm}$.\nGóc quay nhỏ nhất theo chiều dương biến hình vuông thành chính nó là $\\dfrac{360^\\circ}{4} = 90^\\circ$.',
+            difficulty: 'TH',
+            diagramType: 'circle_plane',
+          },
+        ],
+      },
+      {
+        id: 'bai-cuoi-chuong-9',
+        number: 'ÔT',
+        title: 'Bài tập cuối chương IX',
+        summary: 'Tổng kết Chương IX: góc nội tiếp, đường tròn ngoại tiếp – nội tiếp tam giác, chứng minh tứ giác nội tiếp nhiều ý liên hoàn và tính chất đa giác đều.',
+        diagramType: 'circle_plane',
+        proTips: [
+          'Trong bài hình học tổng hợp 3 ý, kết quả chứng minh tứ giác nội tiếp ở ý (a) thường được dùng ngay để suy ra các cặp góc bằng nhau ở ý (b) và (c)!',
+        ],
+        keyFormulas: [
+          {
+            name: 'Hệ thống công thức Chương IX',
+            formula: '\\widehat{ABC} = \\dfrac{1}{2}\\text{sđ}\\wideparen{AC}; \\quad \\widehat{A} + \\widehat{C} = 180^\\circ; \\quad R_{\\text{đều}} = \\dfrac{a\\sqrt{3}}{3}',
+            note: 'Tam giác cân có góc ở đỉnh bằng $60^\\circ$ là tam giác đều.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thống hóa kiến thức Chương IX',
+            content: 'Tổng ôn toàn bộ hình học đường tròn học kì II: góc nội tiếp, đường tròn tam giác, tứ giác nội tiếp và đa giác đều.',
+            bulletPoints: [
+              'Thành thạo hai dấu hiệu chứng minh tứ giác nội tiếp trọng tâm.',
+              'Tính chính xác góc, cạnh, bán kính trong tam giác đều, hình vuông, lục giác đều.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 9.29 SGK',
+            question: 'Cho ngũ giác đều $ABCDE$ nội tiếp đường tròn tâm $O$. Tính số đo $\\widehat{AOB}$ và số đo mỗi góc trong của ngũ giác đều.',
+            solution: 'Số đo góc ở tâm $\\widehat{AOB} = \\dfrac{360^\\circ}{5} = 72^\\circ$.\nMỗi góc trong của ngũ giác đều bằng $\\dfrac{(5 - 2)\\cdot 180^\\circ}{5} = 108^\\circ$.',
             difficulty: 'NB',
           },
         ],
@@ -812,6 +1162,75 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
           },
         ],
       },
+      {
+        id: 'luyen-tap-chung-10-1',
+        number: 'LTC',
+        title: 'Luyện tập chung (Bài 31 – Bài 32)',
+        summary: 'Luyện tập tính diện tích xung quanh, diện tích toàn phần và thể tích của hình trụ, hình nón, hình cầu và các vật thể ghép khối trong thực tế.',
+        proTips: [
+          'Với vật thể ghép khối (như viên thuốc con nhộng gồm hình trụ + 2 nửa hình cầu, hoặc tháp gồm hình trụ + hình nón), hãy tách thành các khối cơ bản rồi cộng thể tích.',
+          'Chú ý phần mặt tiếp giáp giữa hai khối KHÔNG được tính vào diện tích bề mặt ngoài!',
+        ],
+        keyFormulas: [
+          {
+            name: 'Diện tích & Thể tích Trụ – Nón – Cầu',
+            formula: 'V_{\\text{trụ}} = \\pi r^2 h; \\quad V_{\\text{nón}} = \\dfrac{1}{3}\\pi r^2 h; \\quad V_{\\text{cầu}} = \\dfrac{4}{3}\\pi R^3; \\quad S_{\\text{cầu}} = 4\\pi R^2',
+            note: 'Luôn kiểm tra đơn vị độ dài và quy đổi lít ($1\\text{ dm}^3 = 1\\text{ lít}$, $1\\text{ m}^3 = 1000\\text{ lít}$).',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Tính toán hình khối ghép và bài toán thực tiễn',
+            content: 'Phối hợp công thức của hình trụ, hình nón và hình cầu để giải các bài toán sản xuất bao bì, bồn chứa, dụng cụ thể thao.',
+            bulletPoints: [
+              'Độ dài đường sinh hình nón: $l = \\sqrt{r^2 + h^2}$.',
+              'Hai nửa hình cầu cùng bán kính $R$ ghép lại có thể tích đúng bằng $1$ hình cầu bán kính $R$.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 10.12 SGK',
+            question: 'Một chiếc xô hình nón cụt hoặc một bồn gồm phần thân hình trụ cao $2\\text{ m}$, bán kính đáy $0{,}5\\text{ m}$ và phần đáy dưới là nửa hình cầu bán kính $0{,}5\\text{ m}$. Tính thể tích của bồn (làm tròn đến hàng phần trăm, $\\pi \\approx 3{,}14$).',
+            solution: '$V_{\\text{trụ}} = \\pi \\cdot 0{,}5^2 \\cdot 2 = 0{,}5\\pi\\text{ m}^3$.\n$V_{\\text{nửa cầu}} = \\dfrac{1}{2} \\cdot \\dfrac{4}{3}\\pi \\cdot 0{,}5^3 = \\dfrac{\\pi}{12}\\text{ m}^3$.\nTổng thể tích $V = \\left(0{,}5 + \\dfrac{1}{12}\\right)\\pi = \\dfrac{7\\pi}{12} \\approx 1{,}83\\text{ m}^3$.',
+            difficulty: 'VD',
+          },
+        ],
+      },
+      {
+        id: 'bai-cuoi-chuong-10',
+        number: 'ÔT',
+        title: 'Bài tập cuối chương X',
+        summary: 'Tổng kết Chương X: hình trụ, hình nón, hình cầu — các công thức tính diện tích xung quanh, diện tích toàn phần, thể tích và ứng dụng thực tiễn.',
+        proTips: [
+          'Nhớ kĩ: $S_{xq\\text{ trụ}} = 2\\pi r h$, $S_{xq\\text{ nón}} = \\pi r l$, $S_{\\text{mặt cầu}} = 4\\pi R^2$.',
+        ],
+        keyFormulas: [
+          {
+            name: 'Bảng tổng hợp Hình khối thực tiễn Chương X',
+            formula: 'S_{xq\\text{ trụ}} = 2\\pi rh; \\quad S_{xq\\text{ nón}} = \\pi rl \\; (l^2 = r^2+h^2); \\quad S_{\\text{cầu}} = 4\\pi R^2',
+            note: 'Chú ý trường hợp đồ vật không có nắp thì chỉ cộng 1 diện tích đáy $\\pi r^2$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Hệ thống hóa kiến thức Chương X',
+            content: 'So sánh và ghi nhớ bộ công thức diện tích, thể tích của 3 khối tròn xoay cơ bản trong chương trình Toán 9.',
+            bulletPoints: [
+              'Hình trụ quay từ hình chữ nhật; hình nón quay từ tam giác vuông; hình cầu quay từ nửa hình tròn.',
+              'Thả vật chìm hoàn toàn vào nước làm mực nước dâng lên phần thể tích đúng bằng thể tích vật.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Bài 10.16 SGK',
+            question: 'Một hình trụ và một hình nón có cùng bán kính đáy $r = 3\\text{ cm}$ và cùng chiều cao $h = 4\\text{ cm}$. Tính tỉ số diện tích xung quanh của hình trụ và hình nón.',
+            solution: 'Đường sinh hình nón $l = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$.\n$S_{xq\\text{ trụ}} = 2\\pi \\cdot 3 \\cdot 4 = 24\\pi$; $S_{xq\\text{ nón}} = \\pi \\cdot 3 \\cdot 5 = 15\\pi$.\nTỉ số $\\dfrac{24\\pi}{15\\pi} = \\dfrac{8}{5} = 1{,}6$.',
+            difficulty: 'TH',
+          },
+        ],
+      },
     ],
   },
 
@@ -822,72 +1241,177 @@ export const TOAN_9_CHAPTERS_PART2: Chapter[] = [
     term: 'chuyende',
     termLabel: 'Hoạt động thực hành',
     badgeColor: 'from-amber-500 to-yellow-500',
-    description: 'Pha chế dung dịch theo nồng độ, đo chiều cao khoảng cách thực tế, vẽ đồ thị và hình học bằng GeoGebra, xử lí biểu đồ tần số bằng Excel.',
+    description: 'Pha chế dung dịch theo nồng độ, tính chiều cao và xác định khoảng cách, thực hành GeoGebra, Excel và tổng ôn cuối năm.',
     lessons: [
       {
-        id: 'th-1',
-        number: 1,
-        title: 'Pha chế dung dịch & Đo chiều cao, khoảng cách thực tế',
-        summary: 'Ứng dụng hệ phương trình bậc nhất hai ẩn để tính khối lượng pha chế dung dịch và ứng dụng tỉ số lượng giác để đo gián tiếp chiều cao, khoảng cách.',
-        diagramType: 'tower_height',
+        id: 'th-1a',
+        number: 'HĐ1',
+        title: 'Pha chế dung dịch theo nồng độ yêu cầu',
+        summary: 'Hoạt động thực hành Tập 1: Ứng dụng hệ phương trình bậc nhất hai ẩn để tính toán khối lượng chất tan và dung môi khi pha chế dung dịch theo nồng độ phần trăm ($C\\%$).',
         keyFormulas: [
           {
             name: 'Công thức nồng độ phần trăm (C%)',
-            formula: 'C\\% = \\dfrac{m_{\\text{chất tan}}}{m_{\\text{dung dịch}}} \\cdot 100\\%',
-            note: 'Thiết lập hệ phương trình cân bằng khối lượng dung dịch và lượng chất tan.',
-          },
-          {
-            name: 'Đo gián tiếp chiều cao bằng giác kế',
-            formula: 'h = d \\cdot \\tan\\alpha + h_{\\text{giác kế}}',
-            note: 'Đo góc nâng $\\alpha$ và khoảng cách ngang $d$ tới chân vật thể.',
+            formula: 'C\\% = \\dfrac{m_{\\text{chất tan}}}{m_{\\text{dung dịch}}} \\cdot 100\\%; \\qquad m_{\\text{chất tan}} = \\dfrac{C\\% \\cdot m_{\\text{dung dịch}}}{100\\%}',
+            note: 'Tổng khối lượng dung dịch thu được bằng tổng khối lượng hai dung dịch đem trộn.',
           },
         ],
         theorySections: [
           {
-            title: '1. Ứng dụng liên môn Hóa học & Đo đạc thực địa',
-            content: 'Sử dụng hệ hai phương trình bậc nhất hai ẩn giải quyết bài toán trộn hai dung dịch có nồng độ khác nhau để thu được dung dịch nồng độ mong muốn; dùng tỉ số lượng giác $\\tan\\alpha$ đo chiều cao cột cờ, tòa nhà.',
+            title: '1. Ứng dụng hệ phương trình trong pha chế dung dịch',
+            content: 'Thiết lập hệ hai phương trình bậc nhất hai ẩn biểu diễn bảo toàn khối lượng dung dịch và bảo toàn khối lượng chất tan.',
             bulletPoints: [
-              'Đo chiều cao vật thể không tới chân bằng 2 vị trí ngắm thẳng hàng: $h = \\dfrac{d}{\\cot\\alpha - \\cot\\beta}$.',
+              'Phương trình 1: $x + y = m_{\\text{mục tiêu}}$.',
+              'Phương trình 2: $C_1\\%\\cdot x + C_2\\%\\cdot y = C_{\\text{mục tiêu}}\\%\\cdot m_{\\text{mục tiêu}}$.',
             ],
+            sampleExample: {
+              problem: 'Cần trộn bao nhiêu gam dung dịch muối ăn $10\\%$ với bao nhiêu gam dung dịch muối ăn $25\\%$ để thu được $300\\text{ g}$ dung dịch muối ăn $15\\%$?',
+              solution: 'Gọi $x, y$ ($\\text{g}$, $x, y > 0$) là khối lượng hai dung dịch.\nHệ: $\\begin{cases} x + y = 300 \\\\ 0{,}1x + 0{,}25y = 0{,}15\\cdot 300 = 45 \\end{cases} \\Leftrightarrow \\begin{cases} x = 200 \\\\ y = 100 \\end{cases}$.',
+            },
           },
         ],
         sgkExercises: [
           {
-            number: 'Thực hành 1',
-            question: 'Cần trộn bao nhiêu gam dung dịch muối ăn $10\\%$ với bao nhiêu gam dung dịch muối ăn $25\\%$ để thu được $300\\text{ g}$ dung dịch muối ăn $15\\%$?',
-            solution: 'Gọi $x, y$ ($\\text{g}$) là khối lượng hai dung dịch. Ta có $\\begin{cases} x + y = 300 \\\\ 0{,}1x + 0{,}25y = 45 \\end{cases} \\Leftrightarrow \\begin{cases} x = 200 \\\\ y = 100 \\end{cases}$.',
+            number: 'Thực hành Tập 1.1',
+            question: 'Để pha chế $500\\text{ g}$ dung dịch nước muối sinh lí $0{,}9\\%$ từ nước cất ($0\\%$) và dung dịch muối $3\\%$, cần lấy bao nhiêu gam mỗi loại?',
+            solution: 'Gọi $x, y$ là khối lượng dung dịch $3\\%$ và nước cất ($x, y > 0$). Ta có $0{,}03x = 0{,}009\\cdot 500 = 4{,}5 \\Rightarrow x = 150\\text{ g}$, $y = 350\\text{ g}$.',
             difficulty: 'VD',
           },
         ],
       },
       {
-        id: 'th-2',
-        number: 2,
-        title: 'GeoGebra & Excel trong Học tập Toán 9',
-        summary: 'Giải hệ phương trình, vẽ đồ thị $y = ax^2$, dựng đa giác đều trên GeoGebra và tính tần số, vẽ biểu đồ thống kê bằng Excel.',
+        id: 'th-1',
+        number: 'HĐ2',
+        title: 'Tính chiều cao và xác định khoảng cách',
+        summary: 'Hoạt động thực hành Tập 1: Vận dụng tỉ số lượng giác góc nhọn và giác kế để đo gián tiếp chiều cao cột cờ, tòa nhà hoặc chiều rộng khúc sông.',
+        diagramType: 'tower_height',
         keyFormulas: [
           {
-            name: 'Hàm đếm tần số trong Excel',
-            formula: '=COUNTIF(\\text{vùng\\_dữ\\_liệu}; \\text{giá\\_trị})',
-            note: 'Dùng để đếm tự động tần số các giá trị hoặc phân nhóm dữ liệu lớn.',
+            name: 'Đo gián tiếp chiều cao bằng giác kế',
+            formula: 'H = d \\cdot \\tan\\alpha + h_{\\text{giác kế}}; \\qquad h = \\dfrac{d}{|\\cot\\alpha - \\cot\\beta|}',
+            note: 'Đo góc nâng $\\alpha$ từ đỉnh giác kế và khoảng cách ngang $d$ tới chân vật thể.',
           },
         ],
         theorySections: [
           {
-            title: '1. Thực hành phần mềm Toán học',
-            content: 'Kết hợp GeoGebra quan sát nghiệm hệ phương trình qua giao điểm hai đường thẳng, nghiệm phương trình bậc hai qua giao điểm parabol và trục hoành; kết hợp Excel tính nhanh tần số, tần số tương đối và vẽ biểu đồ cột/tròn.',
+            title: '1. Đo đạc thực địa bằng tam giác vuông',
+            content: 'Sử dụng thước dây và giác kế tự tạo đo góc nâng để tính chiều cao các công trình không thể đo trực tiếp.',
             bulletPoints: [
-              'Trên GeoGebra: nhập phương trình `y = a*x^2` kèm thanh trượt tham số `a`.',
-              'Trên Excel: dùng `COUNTIF` tính tần số và `Insert → Chart` để vẽ biểu đồ quạt tròn, biểu đồ cột.',
+              'Luôn cộng thêm chiều cao của giác kế (hoặc tầm mắt người đo) nếu đo từ mặt đất.',
+              'Với vật không tới được chân, ngắm từ hai vị trí thẳng hàng cách nhau khoảng $d$.',
             ],
           },
         ],
         sgkExercises: [
           {
-            number: 'Thực hành 2',
-            question: 'Nêu cách dùng phần mềm GeoGebra để tìm nghiệm gần đúng của hệ $\\begin{cases} 2x - y = 3 \\\\ x + y = 3 \\end{cases}$.',
-            solution: 'Nhập hai đường thẳng $2x - y = 3$ và $x + y = 3$ vào ô nhập lệnh của GeoGebra, dùng công cụ Giao điểm (Intersect) chọn hai đường thẳng để đọc tọa độ giao điểm $A(2; 1)$.',
+            number: 'Thực hành Tập 1.2',
+            question: 'Một bạn đặt giác kế cao $1{,}5\\text{ m}$ cách chân cột cờ $20\\text{ m}$ và đo được góc nâng nhìn tới đỉnh cột cờ là $35^\\circ$. Tính chiều cao cột cờ (làm tròn đến hàng phần mười).',
+            solution: '$H = 1{,}5 + 20\\cdot\\tan 35^\\circ \\approx 1{,}5 + 20\\cdot 0{,}7002 \\approx 15{,}5\\text{ m}$.',
+            difficulty: 'TH',
+            diagramType: 'tower_height',
+          },
+        ],
+      },
+      {
+        id: 'th-2',
+        number: 'HĐ3',
+        title: 'Giải phương trình, hệ phương trình và vẽ đồ thị hàm số với phần mềm GeoGebra',
+        summary: 'Hoạt động thực hành Tập 2: Dùng phần mềm GeoGebra biểu diễn tập nghiệm hệ phương trình, vẽ đồ thị parabol $y = ax^2$, đường thẳng và giải gần đúng phương trình.',
+        diagramType: 'parabola',
+        keyFormulas: [
+          {
+            name: 'Lệnh nhập hàm số & Giao điểm trong GeoGebra',
+            formula: 'y = a * x\\text{\\textasciicircum}2; \\qquad \\text{Intersect}(f, g)',
+            note: 'Hoành độ giao điểm của $y = ax^2$ và $y = mx + n$ là nghiệm phương trình $ax^2 - mx - n = 0$.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Thực hành phần mềm GeoGebra',
+            content: 'Quan sát trực quan nghiệm của hệ hai phương trình bậc nhất hai ẩn (giao điểm 2 đường thẳng) và sự biến đổi hình dạng parabol $y = ax^2$ khi thay đổi thanh trượt $a$.',
+            bulletPoints: [
+              'Tạo thanh trượt `a` từ $-5$ đến $5$ để quan sát bề lõm parabol đổi chiều khi $a$ đổi dấu.',
+              'Dùng công cụ Giao điểm (Intersect) để tìm tọa độ giao điểm giữa parabol và đường thẳng.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Thực hành GeoGebra',
+            question: 'Nêu các bước dùng GeoGebra để tìm nghiệm của hệ $\\begin{cases} 2x - y = 3 \\\\ x + y = 3 \\end{cases}$.',
+            solution: 'Bước 1: Nhập `2x - y = 3` và `x + y = 3` vào thanh nhập lệnh.\nBước 2: Chọn công cụ Giao điểm (Intersect) và nhấp vào hai đường thẳng.\nBước 3: Đọc tọa độ giao điểm $A(2; 1)$ — đó là nghiệm của hệ.',
             difficulty: 'NB',
+          },
+        ],
+      },
+      {
+        id: 'th-3',
+        number: 'HĐ4',
+        title: 'Xác định tần số, tần số tương đối, vẽ các biểu đồ bằng Excel',
+        summary: 'Hoạt động thực hành Tập 2: Dùng bảng tính Excel lập bảng tần số, tính tần số tương đối, phân nhóm dữ liệu và vẽ biểu đồ cột, biểu đồ hình quạt tròn.',
+        keyFormulas: [
+          {
+            name: 'Hàm đếm tần số và tần số ghép nhóm trong Excel',
+            formula: '=\\text{COUNTIF}(\\text{vùng};\\; \\text{điều\\_kiện}); \\qquad =\\text{COUNTIFS}(...)',
+            note: 'Dùng `Insert → Chart` để vẽ biểu đồ cột (Column) hoặc hình quạt tròn (Pie).',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Xử lí số liệu thống kê bằng Excel',
+            content: 'Tự động hóa việc đếm tần số $m_i$, tính tỉ lệ phần trăm $f_i = m_i / N$ và tạo biểu đồ trực quan.',
+            bulletPoints: [
+              'Dùng `=COUNTIF($A$2:$A$41; C2)` để đếm số lần xuất hiện của giá trị ở ô `C2`.',
+              'Dùng `=COUNTIFS($A$2:$A$41; ">=150"; $A$2:$A$41; "<155")` cho dữ liệu ghép nhóm $[150; 155)$.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Thực hành Excel',
+            question: 'Trong Excel, vùng dữ liệu điểm thi nằm từ ô `B2` đến `B31` ($N = 30$). Viết công thức đếm số học sinh đạt từ $8$ điểm trở lên và tính tần số tương đối tương ứng.',
+            solution: 'Số học sinh đạt từ 8 điểm trở lên: `=COUNTIF(B2:B31; ">=8")`.\nTần số tương đối: `=COUNTIF(B2:B31; ">=8")/COUNTA(B2:B31)` (định dạng Percentage `%`).',
+            difficulty: 'TH',
+          },
+        ],
+      },
+      {
+        id: 'on-tap-cuoi-nam',
+        number: 'ÔT',
+        title: 'Bài tập ôn tập cuối năm',
+        summary: 'Hệ thống toàn bộ kiến thức cốt lõi Toán 9 cả năm (Chương I – X): căn thức, hệ phương trình – bất phương trình, parabol & Viète, tam giác vuông – đường tròn – tứ giác nội tiếp, hình khối và thống kê – xác suất.',
+        proTips: [
+          'Cấu trúc đề thi vào lớp 10 thường gồm 5 mảng: (1) Rút gọn biểu thức chứa căn, (2) Lập PT/Hệ PT, (3) Hàm số $y = ax^2$ & Viète, (4) Hình học đường tròn – tứ giác nội tiếp, (5) Hình khối hoặc BĐT/Xác suất.',
+        ],
+        keyFormulas: [
+          {
+            name: '5 trụ cột ôn tập cuối năm Toán 9',
+            formula: '\\sqrt{A^2}=|A|; \\quad \\Delta=b^2-4ac; \\quad \\widehat{A}+\\widehat{C}=180^\\circ; \\quad P(A)=\\dfrac{n(A)}{n(\\Omega)}',
+            note: 'Rà soát đủ điều kiện xác định và đơn vị thực tế ở mọi bài toán.',
+          },
+        ],
+        theorySections: [
+          {
+            title: '1. Tổng ôn kiến thức cả năm Toán 9 (Tập 1 & Tập 2)',
+            content: 'Kết nối Đại số (Hệ PT, BPT, Căn thức, Parabol & Viète), Hình học & Đo lường (Hệ thức lượng, Đường tròn, Tứ giác nội tiếp, Trụ – Nón – Cầu) và Thống kê – Xác suất.',
+            bulletPoints: [
+              'Chú ý các bẫy điều kiện xác định $\\sqrt{A}$, mẫu thức $\\ne 0$ và $\\Delta \\ge 0$ trước khi dùng Viète.',
+              'Ôn luyện trình bày sạch, rõ luận điểm trong bài hình học chứng minh tứ giác nội tiếp.',
+            ],
+          },
+        ],
+        sgkExercises: [
+          {
+            number: 'Ôn tập cuối năm (Câu 1)',
+            question: 'Giải hệ phương trình $\\begin{cases} 2x + y = 5 \\\\ x - 3y = -1 \\end{cases}$ và phương trình $x^2 - 5x + 6 = 0$.',
+            solution: 'Hệ PT: rút $y = 5 - 2x$ thế vào $x - 3(5 - 2x) = -1 \\Leftrightarrow 7x = 14 \\Leftrightarrow x = 2,\\; y = 1$.\nPhương trình $x^2 - 5x + 6 = 0$ có $\\Delta = 25 - 24 = 1 \\Rightarrow x_1 = 3, x_2 = 2$.',
+            difficulty: 'NB',
+          },
+          {
+            number: 'Ôn tập cuối năm (Câu 2)',
+            question: 'Cho đường tròn $(O; R)$ đường kính $AB$, lấy $C$ thuộc $(O)$ ($C \\ne A, B$). Tiếp tuyến tại $A$ cắt $BC$ kéo dài tại $D$. Chứng minh $\\triangle ABC$ vuông và $AB^2 = BC \\cdot BD$.',
+            solution: '$\\widehat{ACB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn), suy ra $\\triangle ABC$ vuông tại $C$ và $AC \\perp BD$.\nVì $AD$ là tiếp tuyến tại $A$ nên $\\widehat{DAB} = 90^\\circ$. Trong $\\triangle ABD$ vuông tại $A$ có đường cao $AC$, ta có $\\triangle ABC \\sim \\triangle DBA$ (g.g) $\\Rightarrow \\dfrac{AB}{BD} = \\dfrac{BC}{AB} \\Rightarrow AB^2 = BC \\cdot BD$.',
+            difficulty: 'VD',
+            diagramType: 'circle_plane',
           },
         ],
       },

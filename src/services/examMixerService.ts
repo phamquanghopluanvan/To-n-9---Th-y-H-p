@@ -168,6 +168,7 @@ export function buildVariantFromSourcePool(
     | 'shortPoints'
     | 'essayCount'
     | 'essayPoints'
+    | 'hasVariablePoints'
     | 'shuffleQuestions'
     | 'shuffleOptions'
   >
@@ -178,7 +179,8 @@ export function buildVariantFromSourcePool(
     const safeCount = Math.max(0, Math.floor(requestedCount || 0));
     if (safeCount === 0) return [];
     const pool = sourceQuestions.filter((q) => q.type === type);
-    const ordered = config.shuffleQuestions ? shuffleArray(pool, rng) : [...pool];
+    const shouldShuffleType = config.shuffleQuestions && !(type === 'essay' && config.hasVariablePoints);
+    const ordered = shouldShuffleType ? shuffleArray(pool, rng) : [...pool];
     return ordered.slice(0, safeCount);
   };
 
@@ -261,13 +263,17 @@ export function generateMixedExamSet(
     const mcqCount = variantQuestions.filter((q) => q.type === 'mcq').length;
     const tfCount = variantQuestions.filter((q) => q.type === 'true_false').length;
     const shortCount = variantQuestions.filter((q) => q.type === 'short_answer').length;
-    const essayCount = variantQuestions.filter((q) => q.type === 'essay').length;
+    const essayQuestions = variantQuestions.filter((q) => q.type === 'essay');
+    const essayCount = essayQuestions.length;
+    const essayTotalScore = baseConfig.hasVariablePoints
+      ? essayQuestions.reduce((sum, q) => sum + (q.defaultPoints ?? baseConfig.essayPoints), 0)
+      : essayCount * baseConfig.essayPoints;
     const totalScore = Number(
       (
         mcqCount * baseConfig.mcqPoints +
         tfCount * baseConfig.tfPoints +
         shortCount * baseConfig.shortPoints +
-        essayCount * baseConfig.essayPoints
+        essayTotalScore
       ).toFixed(2)
     );
 

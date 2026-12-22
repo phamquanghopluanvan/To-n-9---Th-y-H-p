@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { TOAN_9_CHAPTERS } from '../data/toan9Curriculum';
 import { Chapter, LessonTheory, Difficulty } from '../types/math';
+import { formatChapterDisplayTitle, formatLessonDisplayTitle } from '../utils/lessonFormat';
 import { MathView } from './MathView';
 import { MathDiagram, DiagramType } from './MathDiagram';
 import { CurriculumTreeSidebar } from './CurriculumTreeSidebar';
@@ -332,8 +333,10 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
           </span>
           <span className="text-xs font-extrabold text-blue-900 block truncate max-w-[180px]">
             {currentLesson
-              ? `Bài ${currentLesson.number}: ${currentLesson.title}`
-              : `Toàn bộ Chương ${currentChapter.number}`}
+              ? formatLessonDisplayTitle(currentLesson)
+              : currentChapter.term === 'chuyende'
+                ? currentChapter.title
+                : `Toàn bộ Chương ${currentChapter.number}`}
           </span>
         </div>
       </div>
@@ -363,13 +366,13 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
                 <span className="text-slate-400">Toán 9</span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
                 <span className="text-blue-900 font-bold">
-                  Chương {currentChapter.number}: {currentChapter.title}
+                  {formatChapterDisplayTitle(currentChapter)}
                 </span>
                 {currentLesson && (
                   <>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
                     <span className="text-blue-700 font-extrabold bg-blue-50 px-2 py-0.5 rounded-md">
-                      Bài {currentLesson.number}: {currentLesson.title}
+                      {formatLessonDisplayTitle(currentLesson)}
                     </span>
                   </>
                 )}
@@ -381,7 +384,11 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
                   onClick={handleViewAllInChapter}
                   className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition cursor-pointer"
                 >
-                  Xem toàn bộ bài tập Chương {currentChapter.number} →
+                  Xem toàn bộ bài tập{' '}
+                  {currentChapter.term === 'chuyende'
+                    ? currentChapter.title
+                    : `Chương ${currentChapter.number}`}{' '}
+                  →
                 </button>
               )}
             </div>
@@ -457,7 +464,9 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
                             {lessonLabel}
                           </span>
                           <span className="text-[10px] text-slate-400 font-semibold block truncate">
-                            Chương {ex.chapterNumber}: {ex.chapterTitle}
+                            {ex.chapterNumber === 'TH'
+                              ? ex.chapterTitle
+                              : `Chương ${ex.chapterNumber}: ${ex.chapterTitle}`}
                           </span>
                         </div>
                       </div>
@@ -678,7 +687,10 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
                           exerciseNumber: ex.number,
                           question: ex.question,
                           lessonTitle: lessonLabel,
-                          chapterTitle: `Chương ${ex.chapterNumber}: ${ex.chapterTitle}`,
+                          chapterTitle:
+                            ex.chapterNumber === 'TH'
+                              ? ex.chapterTitle
+                              : `Chương ${ex.chapterNumber}: ${ex.chapterTitle}`,
                           difficulty: ex.difficulty,
                         },
                         { forceNew: true, overrideMode }

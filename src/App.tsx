@@ -30,31 +30,42 @@ import { useDraftGuard } from './contexts/DraftGuardContext';
 import { Navbar, ActiveTab } from './components/Navbar';
 import { StudentModal } from './components/StudentModal';
 import { OverviewView } from './components/OverviewView';
-const TheoryView = React.lazy(() => import('./components/TheoryView').then(m => ({default: m.TheoryView})));
+import { importWithRetry, lazyWithRetry } from './utils/lazyWithRetry';
 import type { AssessmentSubTab } from './components/AssessmentHubView';
-const AssessmentHubView = React.lazy(async () => {
+
+const loadRoom = () => importWithRetry(() => import('./components/ExamRoom'));
+const TheoryView = lazyWithRetry(() =>
+  import('./components/TheoryView').then((m) => ({ default: m.TheoryView }))
+);
+const AssessmentHubView = lazyWithRetry(async () => {
   const [view, bank] = await Promise.all([
-    import('./components/AssessmentHubView'), import('./services/questionBankStore'), loadRoom(),
+    importWithRetry(() => import('./components/AssessmentHubView')),
+    importWithRetry(() => import('./services/questionBankStore')),
+    loadRoom(),
   ]);
   void bank.loadCustomQuestionsFromFirestore().catch(() => {});
-  return {default: view.AssessmentHubView};
+  return { default: view.AssessmentHubView };
 });
-const loadRoom = () => import('./components/ExamRoom');
-const ExamRoom = React.lazy(() => loadRoom().then(m => ({default:m.ExamRoom})));
-const ExamResultView = React.lazy(() => import('./components/ExamResultView').then(m => ({default: m.ExamResultView})));
-const TeacherDashboard = React.lazy(async () => {
+const ExamRoom = lazyWithRetry(() => loadRoom().then((m) => ({ default: m.ExamRoom })));
+const ExamResultView = lazyWithRetry(() =>
+  import('./components/ExamResultView').then((m) => ({ default: m.ExamResultView }))
+);
+const TeacherDashboard = lazyWithRetry(async () => {
   const [view, bank] = await Promise.all([
-    import('./components/TeacherDashboard'), import('./services/questionBankStore'), loadRoom(),
+    importWithRetry(() => import('./components/TeacherDashboard')),
+    importWithRetry(() => import('./services/questionBankStore')),
+    loadRoom(),
   ]);
   void bank.loadCustomQuestionsFromFirestore().catch(() => {});
-  return {default: view.TeacherDashboard};
+  return { default: view.TeacherDashboard };
 });
-const MathGameView = React.lazy(async () => {
+const MathGameView = lazyWithRetry(async () => {
   const [view, bank] = await Promise.all([
-    import('./components/MathGameView'), import('./services/questionBankStore'), 
+    importWithRetry(() => import('./components/MathGameView')),
+    importWithRetry(() => import('./services/questionBankStore')),
   ]);
   void bank.loadCustomQuestionsFromFirestore().catch(() => {});
-  return {default: view.MathGameView};
+  return { default: view.MathGameView };
 });
 import { FloatingAiTutor } from './components/FloatingAiTutor';
 import { ExternalAiPrompt } from './components/AiTutorView';
@@ -64,6 +75,22 @@ import { SYSTEM_BRAND_NAME } from './utils/branding';
 import { recordAndGetVisitStats, VisitStats } from './utils/visitCounter';
 
 const waiting = <p role="status" className="p-6 text-center text-slate-600">Đang tải nội dung…</p>;
+
+function readRoomCodeFromLocation(): string {
+  try {
+    const searchCode = new URLSearchParams(window.location.search).get('room');
+    if (searchCode) return normalizeRoomCode(searchCode);
+    const hash = window.location.hash || '';
+    const qIdx = hash.indexOf('?');
+    if (qIdx >= 0) {
+      const hashCode = new URLSearchParams(hash.slice(qIdx)).get('room');
+      if (hashCode) return normalizeRoomCode(hashCode);
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
 
 export default function App() {
   const {
@@ -78,14 +105,20 @@ export default function App() {
   } = useAuth();
   const { guardNavigation } = useDraftGuard();
 
+  const [initialRoomCode, setInitialRoomCode] = useState<string>(() => readRoomCodeFromLocation());
+
   // LMS Navigation State (4 primary tabs + role-gated teacher_workspace)
-  const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
+    readRoomCodeFromLocation().length === 6 ? 'assessment' : 'overview'
+  );
   const [lastNonGameTab, setLastNonGameTab] = useState<ActiveTab>('overview');
 
   // Deep-link state for Learning Hub & Assessment Hub
   const [learningChapterId, setLearningChapterId] = useState<string | undefined>(undefined);
   const [learningSubTab, setLearningSubTab] = useState<'theory' | 'sgk'>('theory');
-  const [assessmentSubTab, setAssessmentSubTab] = useState<AssessmentSubTab>('practice');
+  const [assessmentSubTab, setAssessmentSubTab] = useState<AssessmentSubTab>(() =>
+    readRoomCodeFromLocation().length === 6 ? 'exam' : 'practice'
+  );
   const [assessmentChapterId, setAssessmentChapterId] = useState<string>('all');
 
   // Floating AI Tutor contextual prompt state (for "Hỏi Trợ lý AI" on exercises)
@@ -110,14 +143,6 @@ export default function App() {
   const [examCloudSyncState, setExamCloudSyncState] = useState<'syncing' | 'synced' | 'pending'>(
     'synced'
   );
-  const [initialRoomCode, setInitialRoomCode] = useState<string>(() => {
-    try {
-      const code = new URLSearchParams(window.location.search).get('room') || '';
-      return normalizeRoomCode(code);
-    } catch {
-      return '';
-    }
-  });
 
   const isSubmittingExamRef = useRef(false);
   const activeRoomAllowAnswerReviewRef = useRef(false);
@@ -180,13 +205,24 @@ export default function App() {
   // Visit counter (tracked for all visitors; UI strictly restricted to Admin)
   const [visitStats] = useState<VisitStats>(() => recordAndGetVisitStats());
 
-  // Auto-open Assessment Hub when entering with ?room=XXXXXX link
+  // Auto-open Assessment Hub when entering with ?room=XXXXXX link or on popstate
   useEffect(() => {
     if (initialRoomCode.length === 6) {
       setAssessmentSubTab('exam');
       setActiveTab('assessment');
     }
   }, [initialRoomCode]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const code = readRoomCodeFromLocation();
+      if (code.length === 6) {
+        setInitialRoomCode(code);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Listen for teacher ending an active Online Exam Room while a student is taking the test
   useEffect(() => {
