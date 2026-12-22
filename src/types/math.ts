@@ -119,6 +119,7 @@ export interface TrueFalseStatement {
   statement: string;
   isCorrect: boolean;
   explanation?: string;
+  difficulty?: Difficulty;
 }
 
 export interface RubricItem {
@@ -174,6 +175,9 @@ export interface Question {
 
   // Optional metadata for teacher-imported questions stored in Firestore
   sourceTitle?: string;
+  sourceQuestionNumber?: string;
+  /** Mức độ và điểm của từng ý trong câu ghép (Đ/S, tự luận a–b). */
+  assessmentParts?: { label: string; difficulty: Difficulty; points: number }[];
   sourceUrl?: string;
   isCustom?: boolean;
   createdAtMs?: number;
